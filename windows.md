@@ -7,7 +7,7 @@ tags:
   - windows
 ---
 
-# Windows 基础
+# Overview
 
 > [Windows Docs](https://support.microsoft.com/zh-cn/windows)
 
@@ -34,6 +34,7 @@ tags:
 ## 系统
 
 <!-- prettier-ignore -->
+
 | 操作 | [Windows 快捷键](https://support.microsoft.com/zh-cn/windows/windows-%E7%9A%84%E9%94%AE%E7%9B%98%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F-dcc61a57-8ff0-cffe-9796-cb9706c75eec) |
 | :---: | :---: |
 | 锁定计算机 | <kbd>Win</kbd> + <kbd>L</kbd> |
@@ -100,7 +101,7 @@ tags:
 | 下划线 | <kbd>Ctrl</kbd> + <kbd>U</kbd> |
 | 操作 | <kbd>?</kbd> + <kbd>?</kbd> |
 
-# 环境搭建
+# Install
 
 ## 旧系统
 
@@ -316,7 +317,7 @@ tags:
 - **操作方法：** 在这个网站上勾选你需要的设置（如：跳过 TPM 检查、自动创建本地用户、禁用小组件等），下载生成的 `.xml` 文件，直接丢进 U 盘即可。
 - **配合工具：** 使用 **Ventoy** 或 **Rufus** 制作启动盘。Rufus 本身也提供了一键跳过 Windows 11 硬件检测和强制登录微软账号的功能。
 
-# Windows 激活
+# 激活
 
 ## 激活方式
 
@@ -482,6 +483,28 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - 还原后的操作
   - 如果对还原以后的效果不满意，可撤销还原。
   - 如果满意，可再次安装受影响的软件，重新安装软件需要重新登录，但不需要重新配置。
+
+# 目录
+
+<!-- prettier-ignore -->
+
+| 目录路径 | 说明 |
+| :--: | :--: |
+| `C:\Windows` | 系统核心目录，存放系统文件、驱动程序和配置数据 |
+| `C:\Windows\System32` | 64位系统核心库与命令行工具，关键系统组件 |
+| `C:\Windows\SysWOW64` | 32位系统兼容文件库，支持32位程序在64位系统运行 |
+| `C:\Windows\Temp` | 系统更新与安装临时文件，更新完成后可清理 |
+| `C:\Program Files` | 64位应用程序默认安装目录，存储所有64位软件 |
+| `C:\Program Files (x86)` | 32位应用程序默认安装目录，兼容32位软件 |
+| `C:\ProgramData` | 程序公共配置和缓存数据，默认隐藏，所有用户共享 |
+| `C:\Users` | 用户数据目录，包含桌面、文档、下载等个人文件夹 |
+| `C:\Users\用户名\Desktop` | 当前用户桌面文件位置，快速访问常用文件 |
+| `C:\Users\用户名\Downloads` | 浏览器与应用默认下载位置，保存所有下载文件 |
+| `C:\Documents and Settings` | 旧版用户目录，Win7后指向Users，仅作兼容 |
+| `C:\System Volume Information` | 系统还原点与卷信息，默认无权限访问，用于系统恢复 |
+| `C:\Recovery` | 系统修复与恢复环境文件，用于Windows恢复环境(WinRE) |
+| `C:\Boot` | 系统引导和启动配置文件，包含启动加载器和BCD设置 |
+| `C:\Temp` | 系统临时文件目录，可安全清理，重启后可能自动清空 |
 
 # 安装 Office
 

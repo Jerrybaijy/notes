@@ -136,7 +136,7 @@ kubectl version --client
 
 - [在 Windows 上安装 kubectl](https://kubernetes.io/zh-cn/docs/tasks/tools/install-kubectl-windows)，以下是使用 Chocolatey 方法安装 kubectl。
 
-- 已在 Windows 系统中安装 [Chocolatey](windows.md#chocolatey)。
+- 已在 Windows 系统中安装 [Chocolatey](chocolatey.md)。
 
 - 以管理员身份运行 PowerShell 安装，但重启所有终端后可以在 Bash 中使用。
 

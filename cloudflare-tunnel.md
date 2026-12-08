@@ -2,8 +2,8 @@
 title: cloudflare-tunnel
 author: Jerry.Baijy
 tags:
-  - it
-  - it-basics
+  - computer
+  - network
   - web
   - cloudflare
 ```

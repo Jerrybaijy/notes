@@ -49,9 +49,21 @@ tags:
 >
 > [Git Reference](https://git-scm.com/docs)
 
-![git02](assets/git02.png)
+![git-flow](assets/git-flow.svg)
 
 # Quick Start
+
+## 快速上手
+
+![image-20261204153509364](assets/image-20261204153509364.png)
+
+![image-20261204153700702](assets/image-20261204153700702.png)
+
+![image-20261204153729939](assets/image-20261204153729939.png)
+
+![image-20261204153746248](assets/image-20261204153746248.png)
+
+## 具体步骤
 
 - 安装 Git
 
@@ -346,7 +358,7 @@ git add <files>
 git add .
 ```
 
-撤销 `git add .`：`git `
+撤销 `git add .`：`git `
 
 # Commit
 

@@ -1842,3 +1842,13 @@ let person2 = new Person("李四", 22);
   - 登录状态相关的验证
 
 # 其它
+
+## 树形图示例
+
+```
+my-folder1/
+  │
+  ├── my-folder2/
+  └── my-python.py
+```
+
