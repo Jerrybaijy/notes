@@ -32,6 +32,8 @@ killall Finder
 
 # 相关条目
 
-- [gibMacOS](https://github.com/corpnewt/gibMacOS)：可通过执行 `gibMacOS.bat` 脚本下载 MacOS 镜像
-- [QEMU](qemu.md)：可把下载的 MacOS 镜像从 dmg 转成 VMware 能直接用的 vmdk
-- [OC4VM](oc4vm.md)：使用 VMware 安装 MacOS 系统
+- 镜像
+    - [macos-iso-builder](macos-iso-builder.md)：构建 macOS 镜像的构建工具
+    - [gibMacOS](https://github.com/corpnewt/gibMacOS)：可通过执行 `gibMacOS.bat` 脚本下载 MacOS 镜像**组件**
+    - [Releases 聚合页](https://github.com/LongQT-sea/macos-iso-builder/releases)：这个页面会汇总各 Fork 最近的构建产物，可下载各种格式的镜像
+    - [QEMU](qemu.md)：可将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`

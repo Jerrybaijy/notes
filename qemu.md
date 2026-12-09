@@ -2,9 +2,9 @@
 title: qemu
 author: Jerry.Baijy
 tags:
-  - dev
-  - software
   - vm
+  - vmware-workstation
+  - macos
 ---
 
 # Overview
@@ -14,8 +14,8 @@ tags:
 # Install
 
 1. [官网下载安装包](https://www.qemu.org/download/)并安装
-2. 把安装目录 `C:\Program Files\qemu` 加入[用户环境变量](windows.md#用户变量)
+2. 把安装目录 `C:\Program Files\qemu` 加入[用户环境变量](windows.md#用户变量)
 
 # 用途
 
-[OC4VM](oc4vm.md) 会调用 qemu-img 把下载的 MacOS 镜像从 dmg 转成 VMware 能直接用的 vmdk。
+[OC4VM](oc4vm.md) 会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。

@@ -2,9 +2,8 @@
 title: vmware-workstation
 author: Jerry.Baijy
 tags:
-  - dev
-  - software
   - vm
+  - vmware-workstation
 ---
 
 # Overview
@@ -85,87 +84,19 @@ tags:
 - 正常分区、安装系统
 - 系统安装完毕以后，需要关闭客户机，然后在设置里把新添加的硬盘移除。
 
-## 安装 Mac OS
+## 安装 macOS
 
-两种安装方法：
+### 安装方法
 
-- OC4VM
-- Unlocker
-
-### OC4VM
-
-1. 优先使用 [OC4VM](oc4vm.md) 方法安装
-
-2. [下载 OC4VM](https://github.com/DrDonk/OC4VM/releases)并解压
-
-3. 安装 [QEMU](qemu.md)：OC4VM 在下载 macOS 恢复镜像以后，需要调用 qemu，将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。
-
-4. 下载及转换镜像
-
-    1. 双击运行 `tools/windows/recoveryOS.exe`
-
-    2. 下载 macOS 镜像（Vmware workstation 17 及以下建议下载 Sonoma 版本）
-
-    3. 下载完成选择 `VMware VMDK`，它会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。
-
-    4. 转换完成后，这个目录里会有三个文件：
-
-        | 文件               | 说明                            |
-        | ------------------ | ------------------------------- |
-        | `sonoma.dmg`       | 从 Apple 下载的原始镜像         |
-        | `sonoma.chunklist` | 校验清单                        |
-        | `sonoma.vmdk`      | 转换出来的、VMware 要用的恢复盘 |
-
-5. **复制模板**：把 OC4VM 解压包里 `oc4vm/vmware/amd` 整个目录复制到虚拟机根目录，比如 `D:\virtual-machine\vmware\macos`。
-
-6. **导入虚拟机**：`文件` > `打开`，选中 `D:\virtual-machine\vmware\macos\amd\macos.vmx`
-
-7. **虚拟机设置**：
-
-    1. **内存**：32G
-    2. **CPU**：2*4（不要使用1个 CPU，否则无法进入恢复系统）
-    3. **挂载引导盘**：`CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `amd/opencore.iso`
-    4. **挂载恢复盘**：`添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sonoma.vmdk`，弹出转换提示随便选、**别点 Cancel**
-    5. [网络配置](<#Mac 网络配置>)
-
-8. 确认最终硬件列表包含：
-
-    1. 硬盘 (SATA)：`macos.vmdk`（系统盘，用于装系统）
-    2. 硬盘 2 (SATA)：恢复镜像 `.vmdk`（恢复盘，即安装源）
-    3. CD/DVD (SATA)：`opencore.iso`（OpenCore 引导盘）
-
-9. **开机**：启动后 OpenCore 菜单选 **macOS Base System**，进 Recovery 后走“重新安装 macOS”，联网把完整系统装到虚拟硬盘上
-
-10. [安装 VMware Tools](<#在 macOS 中安装 VMware Tools>)
-
-### Unlocker
-
-- 由于 VMware 不自带 Mac OS 系统选项，所以先要添加 `unlocker.exe` 文件。
-  - [下载 Unlocker](https://github.com/DrDonk/unlocker/releases)（网盘中有备份）。
-  - 安装及破解完成以后，关闭科学上网，将 VMware 进程全部结束（注意会自动启动），管理员运行 `unlocker.exe` 文件，读取完成以后，虚拟机系统选项即可看见 Mac OS 系统选项。
-
-- `典型安装` > `安装程序光盘映像文件` > `所有文件` > 选择 Mac os 的 `.cdr` 文件 > 下一步；
-
-  <img src="assets/image-20231124125842980.png" alt="image-20231124125842980" style="zoom:50%;" />
-
-- 选择 `Apple Mac OS`，版本号为系统的版本号；
-
-  <img src="assets/image-20231124131216340.png" alt="image-20231124131216340" style="zoom:50%;" />
-
-- 注意内存至少为 3G；进入虚拟机，开始做系统；
-- 选完语言不要点继续，在空白处单击，客户机屏幕上方给虚拟机分区：`实用工具` > `磁盘工具` > 选择 VM 开头的磁盘 > `抹掉`；
-- `关闭磁盘工具` > `继续`；正常安系统，等进度条走完，开始配置电脑。
-- [网络配置](<#Mac 网络配置>)
-  
-- 如果网络配置成功，则系统可以继续配置，直到进入系统正式界面。
-- [安装 VMware Tools](<#在 macOS 中安装 VMware Tools>)
+- 优先使用 [OC4VM](oc4vm.md) 方法安装，且 AMD 平台的宿主机只能使用此种方法。
+- Intel 平台的宿主机还可以使用 [Unlocker](unlocker.md) 方法安装
 
 ### Mac 网络配置
 
 创建 Mac 客户机时，网络的表现很诡异：
 
 - 安装系统时，有时需要切换到 `仅主机模式` 或 `自定义模式`
-- 安装完以后，有的系统可以切换回 `NAT 模式`，有的需要停留在 `仅主机模式`
+- 安装完以后，有的系统可以切换回 `NAT 模式`，有的需要停留在 `仅主机模式`
 
 #### 仅主机模式
 
@@ -187,11 +118,26 @@ tags:
 
     <img src="assets/image-20261208193733779.png" alt="image-20261208193733779" style="zoom:50%;" />
 
-3. 这种模式在安装完系统以后，进入系统后无法联网，切换回 `NAT 模式` 又能联网了。
+3. 这种模式在安装完系统以后，进入系统后无法联网，切换回 `NAT 模式` 又能联网了。
 
 ### macOS 快照
 
-在 VMware 中创建的 macOS 虚拟机，需要在关机状态下拍摄快照。
+使用 OC4VM 创建的 macOS 虚拟机，需要在关机状态下拍摄及恢复快照。
+
+```
+全新系统
+VMware Tools
+1. 安装 VMware Tools
+2. 授权
+初始化设置
+1. 清理程序扩展坞
+2. 设置 Terminal
+3. 显示隐藏文件
+4. 在访达边栏添加用户目录
+5. 设置休眠
+6. 墙纸
+7. 安装并登录 Chrome
+```
 
 # VMware Tools
 
@@ -230,17 +176,27 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 
 ## 在 macOS 中安装 VMware Tools
 
-- Mac 客户机系统已安装完成，弹出客户机桌面右上角的光驱。
+1. [通过 OC4VM 方法安装的 macOS 客户机可以更方便地安装 VMware Tools](oc4vm.md)
 
-- 在 [`oc4vm/iso`](oc4vm.md) 目录有 `darwin.iso`（网盘有备份）
+2. 以下是通用安装方法
 
-- 将 VMware 光驱设置为 `darwin.iso`
+3. Mac 客户机系统已安装完成，弹出客户机桌面右上角的光驱。
+
+4. 在 [`oc4vm/iso`](oc4vm.md) 目录有 `darwin.iso`（网盘有备份）
+
+5. 将 VMware 光驱设置为 `darwin.iso`
 
   <img src="assets/image-20250114174953709.png" alt="image-20250114174953709" style="zoom:50%;" />
 
-- Mac 客户机自动弹出 VMware Tools 安装，双击安装并授权允许安装；安装完以后 Mac 客户机会重启。
+6. Mac 客户机自动弹出 VMware Tools 安装，双击安装并授权允许安装；安装完以后 Mac 客户机会重启。
 
-- 完成安装以后，将 VMware 光驱设置回 `物理驱动器`
+7. 检查权限
+
+    1. `设置` > `隐私与安全性` > `安全性`，底部是否出现 `已阻止使用来自开发者‘VMware, Inc.’的系统软件`
+    2. `设置` > `隐私与安全性` > `完全磁盘访问权限`，打开 `vmware-tools-daemon`
+    3. 如果遇到无法拖拽文件的现象，重开一下 `vmware-tools-daemon` 可能就好了。
+
+8. 完成安装以后，将 VMware 光驱设置回 `物理驱动器`
 
   <img src="assets/image-20250114175502021.png" alt="image-20250114175502021" style="zoom:50%;" />
 
@@ -375,3 +331,8 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 
 - `编辑` > `首选项` > `输入` > 取消 `自动抓取和取消抓取鼠标`
 - 设置完以后，如果想切换到宿主机，应该按 `Ctrl + Alt` 键。
+
+# 相关条目
+
+- [OC4VM](oc4vm.md)：通过引导的方式，在 VMware 安装 MacOS 系统
+- [Unlocker](unlocker.md)：通过向 VMware 打补丁的方式，在 VMware 安装 MacOS 系统
