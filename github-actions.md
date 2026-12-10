@@ -14,7 +14,7 @@ tags:
 
 > [GitHub Actions Docs](https://docs.github.com/zh/actions)
 
-## GitHub Actions 基础示例
+# GitHub Actions 基础示例
 
 ```yaml
 name: CI/CD Pipeline
@@ -96,31 +96,31 @@ jobs:
         run: rm -rf dist/
 ```
 
-## 推送至云服务器并部署
+# 推送至云服务器并部署
 
 > 此部分参考自 [medi-chatbot-full-stack](https://www.youtube.com/watch?v=KnoVFU0yCUc&list=PLkz_y24mlSJa5JQCRA519psvRqTMqxvMv&index=13) 项目
 
-### 源代码
+## 源代码
 
 - `Dockerfile`
 - `.github/workflows/cicd.yaml`
 
-### 云服务器
+## 云服务器
 
 - 创建实例
     - 升级 `apt`
     - 安装 Docker
 - 创建镜像仓库：用来存储 Docker Image
 
-### GitHub
+## GitHub
 
-#### 创建 Self-hosted Runner
+### 创建 Self-hosted Runner
 
 - 远程仓库 > `Settings` > `Actins` > `Runners`
 - 新建自托管：`New self-hosted runner`
 - 在云服务虚拟机实例中执行 GitHub 推荐的命令，详见具体页面，以连接到 GitHub。
 
-#### 第三方
+### 第三方
 
 - 远程仓库 > `Settings` > `Secrets and variables` > `Actions`
 - 创建各种密钥变量
@@ -128,6 +128,10 @@ jobs:
     - 云服务器镜像仓库
     - 源代码的环境变量
 
-## 下载构建产物
+# 下载构建产物
 
-GitHub Actions 构建产物下载链接的有效期仅有10分钟，而且不适合迅雷那种多线程下载，如果构建产物体积比较大，应使用 [AzCopy](azcopy.md) 进行下载。
+GitHub Actions 构建产物下载链接的有效期仅有10分钟，而且不适合迅雷那种多线程下载，如果构建产物体积比较大，应使用 [AzCopy](azcopy.md) 进行下载。
+
+# 相关条目
+
+- [AzCopy](azcopy.md)

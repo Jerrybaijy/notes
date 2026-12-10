@@ -31,7 +31,7 @@ tags:
 
     1. 双击运行 `tools/windows/recoveryOS.exe`
 
-    2. 下载 macOS 恢复镜像
+    2. 下载 `.dwg` 格式的 macOS 恢复镜像
 
         > [!TIP]
         >
@@ -99,3 +99,9 @@ Darwin 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 C
 | ----------------- | ------------------ | --------------- |
 | `darwin.iso`      | macOS 10.11 及以后 | 新版 macOS 使用 |
 | `darwinPre15.iso` | macOS 10.10 及以前 | 旧版 OS X 使用  |
+
+# 版本说明
+
+## Tahoe
+
+安装期间，鼠标会很卡顿，正式进入系统以后会改善。

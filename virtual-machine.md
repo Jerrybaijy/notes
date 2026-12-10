@@ -17,3 +17,7 @@ tags:
 
 - [Vmware workstation](vmware-workstation.md)
 - [Hyper-V](hyper-v.md)
+- [QEMU](qemu.md)
+- [Docker](docker.md)
+- [Proxmox VE](https://www.proxmox.com/)
+- [VirtualBox](https://www.virtualbox.org/)
