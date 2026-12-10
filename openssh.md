@@ -13,6 +13,8 @@ tags:
 [**OpenSSH**](https://www.openssh.org/) 是 SSH 协议的**免费开源版本**。它是目前 Linux、Unix（包括 macOS）以及现代 Windows 系统中默认使用的 SSH 工具集。
 
 > [OpenSSH Docs](https://www.openssh.org/manual.html)
+>
+> [关于 SSH - GitHub](https://docs.github.com/zh/authentication/connecting-to-github-with-ssh/about-ssh)
 
 # Install
 
@@ -51,7 +53,7 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/my_secret_key -C my-comment
 - `-t rsa`：加密算法类型为 RSA
 - `-b 2048`：指定 RSA 密钥的长度
 - `-f ~/.ssh/my_secret_key`：
-  - `--filename`，密钥路径和基础名称
+  - `~/.ssh/`，密钥存储路径
   - `my_secret_key`：密钥基础名称
 - `-C my-comment`：
   - 给生成的公钥添加注释信息，注意 `C` 是大写。
@@ -150,7 +152,7 @@ Host key verification failed.
 
   错误信息指出有问题的ECDSA密钥位于您本地文件 `/c/Users/jerry/.ssh/known_hosts` 中的第16行。
 
-  这个命令会自动从 `known_hosts`文件中移除IP地址 `47.115.210.245` 对应的所有密钥。
+  这个命令会自动从 `known_hosts`文件中移除IP地址 `47.115.210.245` 对应的所有密钥。
 
   ```bash
   ssh-keygen -R 47.115.210.245

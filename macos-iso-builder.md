@@ -9,7 +9,7 @@ tags:
 
 # Overview
 
-[**macos-iso-builder**](https://github.com/Animo16/macos-iso-builder) 是一个开源的 macOS 构建工具（已 fork 到[私人 GitHub 仓库](https://github.com/Jerrybaijy/macos-iso-builder)），它借助 GitHub Actions 从苹果官方服务器直接拉取 macOS 安装器并打包成可引导的 ISO / DMG 镜像。
+[**macos-iso-builder**](https://github.com/LongQT-sea/macos-iso-builder) 是一个开源的 [macOS](macos.md) 构建工具（已 fork 到[私人 GitHub 仓库](https://github.com/Jerrybaijy/macos-iso-builder)），它借助 GitHub Actions 从苹果官方服务器直接拉取 macOS 安装器并打包成可引导的 ISO / DMG 镜像。
 
 # Quickstart
 
@@ -20,6 +20,6 @@ tags:
     1. 选择镜像版本
     2. 选择镜像格式
     3. 点击菜单底部的 `Run workflow`，开始构建。
-5. 构建时间约1小时
-6. 构建完成后点击工作流，进入工作流页面下载构建的 macOS 镜像。
-7. 如果使用迅雷下载中断，可以改为直接使用浏览器下载。
+5. 构建完整镜像约1小时
+6. 构建完成后点击工作流，进入工作流页面。
+7. 使用 [AzCopy](azcopy.md) 下载 GitHub Actions 的构建产物。
