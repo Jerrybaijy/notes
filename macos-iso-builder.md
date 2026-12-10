@@ -9,7 +9,7 @@ tags:
 
 # Overview
 
-[**macos-iso-builder**](https://github.com/LongQT-sea/macos-iso-builder) 是一个开源的 [macOS](macos.md) 构建工具（已 fork 到[私人 GitHub 仓库](https://github.com/Jerrybaijy/macos-iso-builder)），它借助 GitHub Actions 从苹果官方服务器直接拉取 macOS 安装器并打包成可引导的 ISO / DMG 镜像。
+[**macos-iso-builder**](https://github.com/LongQT-sea/macos-iso-builder) 是一个开源的 [macOS](macos.md) 构建工具（已 fork 到[私人 GitHub 仓库](https://github.com/Jerrybaijy/macos-iso-builder)），它借助 [GitHub Actions](github-actions.md) 从苹果官方服务器直接拉取 macOS 安装器并打包成可引导的 ISO / DMG 镜像。
 
 # Quickstart
 

@@ -819,9 +819,9 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - `Win + R` 输入 `msinfo32` 按 `Enter` 打开系统信息。
 - `BIOS 模式`：`UEFI` / `传统`
 
-## [基于虚拟化的安全性（VBS）](https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11)
+## 基于虚拟化的安全性（VBS）
 
-`基于虚拟化的安全性（VBS）` 使用硬件虚拟化和 Windows 虚拟机监控程序来创建独立的虚拟环境，与虚拟机相关。不同虚拟机关于是否开启 `基于虚拟化的安全性` 要求不同，有多种方法可以关闭该功能。
+[`基于虚拟化的安全性（VBS）`](https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11) 使用硬件虚拟化和 Windows 虚拟机监控程序来创建独立的虚拟环境，与虚拟机相关。不同虚拟机关于是否开启 `基于虚拟化的安全性` 要求不同，有多种方法可以关闭该功能。
 
 ### 查看状态
 

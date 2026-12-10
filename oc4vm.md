@@ -25,9 +25,9 @@ tags:
 
 3. **导入虚拟机**：`文件` > `打开`，选中 `D:\virtual-machine\vmware\macos\amd\macos.vmx`
 
-4. 如果使用**完整镜像**，需要使用 [macos-iso-builder](macos-iso-builder.md) 构建并下载镜像
+4. 如果使用**完整镜像**，需要使用 [macos-iso-builder](macos-iso-builder.md) 构建并下载镜像。
 
-5. 如果使用**恢复镜像**，需要使用 OC4VM 下载镜像并转换镜像格式
+5. 如果使用**恢复镜像**，需要使用 OC4VM 下载镜像并转换镜像格式。
 
     1. 双击运行 `tools/windows/recoveryOS.exe`
 
@@ -36,16 +36,18 @@ tags:
         > [!TIP]
         >
         > [OC4VM 作者建议使用 Sonoma 或 Sequoia 版本，OC4VM 对 Tahoe 的支持将有限。](https://github.com/DrDonk/OC4VM/wiki/Tahoe-Limitations)
+        >
+        > Sequoia 体验最流畅
 
     3. 下载完成选择 `VMware VMDK`，它会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。（需提前安装 [QEMU](qemu.md)）
 
     4. 转换完成后，这个目录里会有三个文件：
 
-        | 文件               | 说明                            |
-        | ------------------ | ------------------------------- |
-        | `sonoma.dmg`       | 从 Apple 下载的原始恢复镜像     |
-        | `sonoma.chunklist` | 校验清单                        |
-        | `sonoma.vmdk`      | 转换出来的、VMware 要用的恢复盘 |
+        | 文件                | 说明                            |
+        | ------------------- | ------------------------------- |
+        | `sequoia.dmg`       | 从 Apple 下载的原始恢复镜像     |
+        | `sequoia.chunklist` | 校验清单                        |
+        | `sequoia.vmdk`      | 转换出来的、VMware 要用的恢复盘 |
 
 6. **虚拟机设置**：
 
@@ -53,10 +55,10 @@ tags:
     2. **CPU**：2*4（不要使用1个 CPU，否则无法进入恢复系统）
     3. **挂载完整镜像**：
         1. 如果使用**完整镜像**，需要将下载的 iso 完整镜像挂载到虚拟机 CD 光驱。
-        2. `CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `macOS_Sonoma_14.8.9.iso`
+        2. `CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `macOS_Sequoia_15.8.3.iso`
     4. **挂载恢复镜像**：
-        1. 如果使用**恢复镜像**，需要向虚拟机添加 `sonoma.vmdk` 虚拟磁盘。
-        2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sonoma.vmdk`，弹出转换提示随便选、**别点 Cancel**
+        1. 如果使用**恢复镜像**，需要向虚拟机添加 `sequoia.vmdk` 虚拟磁盘。
+        2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sequoia.vmdk`，弹出转换提示随便选、**别点 Cancel**
     5. [网络配置](<vmware-workstation.md#Mac 网络配置>)
 
 7. **安装 macOS**
@@ -77,7 +79,7 @@ tags:
 
     2. 如果使用**完整镜像**，可以解除虚拟机 CD 光驱挂载的 iso 完整镜像，设置为 `使用物理驱动器`，并取消 `启动时连接`。
 
-    3. 如果使用**恢复镜像**，可以移除 `sonoma.vmdk` 虚拟磁盘。
+    3. 如果使用**恢复镜像**，可以移除 `sequoia.vmdk` 虚拟磁盘。
 
         <img src="assets/image-20261209220344036.png" alt="image-20261209220344036" style="zoom:50%;" />
 
@@ -101,6 +103,12 @@ Darwin 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 C
 | `darwinPre15.iso` | macOS 10.10 及以前 | 旧版 OS X 使用  |
 
 # 版本说明
+
+使用 OC4VM 方式在 VMware 中安装的 macOS 虚拟机，各个版本体验不同。
+
+## Sequoia
+
+体验最流畅，OC4VM 作者使用此版本演示。
 
 ## Tahoe
 

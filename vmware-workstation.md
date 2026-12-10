@@ -136,7 +136,15 @@ VMware Tools
 4. 在访达边栏添加用户目录
 5. 设置休眠
 6. 墙纸
-7. 安装并登录 Chrome
+7. 桌面
+8. 安装并登录 Chrome：默认浏览器，标签页页脚，取消启动时选择用户
+WorkBuddy
+1. 安装 python 依赖
+2. 切换大模型为快速
+GA
+1. 登录生产 GA
+2. 插件
+3. skill使用方法
 ```
 
 # VMware Tools
@@ -194,7 +202,7 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 
     1. `设置` > `隐私与安全性` > `安全性`，底部是否出现 `已阻止使用来自开发者‘VMware, Inc.’的系统软件`
     2. `设置` > `隐私与安全性` > `完全磁盘访问权限`，打开 `vmware-tools-daemon`
-    3. 如果遇到无法拖拽文件的现象，重开一下 `vmware-tools-daemon` 可能就好了。
+    3. 如果遇到无法拖拽文件的现象，重开一下 `vmware-tools-daemon` 可能就好了。
 
 8. 完成安装以后，将 VMware 光驱设置回 `物理驱动器`
 
@@ -320,7 +328,7 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 
   <img src="assets/image-20250225115608956.png" alt="image-20250225115608956" style="zoom:50%;" />
 
-- 此时应在主机中关闭 `基于虚拟化的安全性`，详见 `Windows` > `基于虚拟化的安全性`。
+- 此时应在宿主机中关闭 [`基于虚拟化的安全性`](<windows.md#基于虚拟化的安全性（VBS）>)。
 - 正常开启 CPU 虚拟化即可。
 
 # FAQ
