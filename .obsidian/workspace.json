@@ -8,21 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "0890d80232cb6f67",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "workbuddy.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "workbuddy"
-            }
-          },
-          {
             "id": "e62fc4b49ffd8747",
             "type": "leaf",
             "state": {
@@ -35,21 +20,6 @@
               },
               "icon": "lucide-file",
               "title": "windows"
-            }
-          },
-          {
-            "id": "8f80077da76f879b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "macos.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "macos"
             }
           },
           {
@@ -68,63 +38,48 @@
             }
           },
           {
-            "id": "462ae36b202cef9f",
+            "id": "44d27d0a1484aed0",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "oc4vm.md",
+                "file": "github.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "oc4vm"
+              "title": "github"
             }
           },
           {
-            "id": "46d45300c0242f8e",
+            "id": "ac3e83d6f789649e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "macos-iso-builder.md",
+                "file": "github-actions.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "macos-iso-builder"
+              "title": "github-actions"
             }
           },
           {
-            "id": "fc713c597ab9b1bd",
+            "id": "ba6492fa0a31f392",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "qemu.md",
+                "file": "github-cli.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "qemu"
-            }
-          },
-          {
-            "id": "bb8ec8b50947f4b1",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "unlocker.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "unlocker"
+              "title": "github-cli"
             }
           },
           {
@@ -143,7 +98,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -177,7 +132,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "ssh",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -222,7 +177,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "macos-iso-builder.md",
+                "file": "github-actions.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -241,7 +196,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "shell.md",
+                "file": "github-actions.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -296,8 +251,13 @@
       "bases:新建数据库": false
     }
   },
-  "active": "46d45300c0242f8e",
+  "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
+    "github.md",
+    "github-actions.md",
+    "vmware-workstation.md",
+    "github-cli.md",
+    "crypto.md",
     "assets/image-20261209220344036.png",
     "assets/image-20261209214959994.png",
     "windows.md",
@@ -305,11 +265,9 @@
     "oc4vm.md",
     "unlocker.md",
     "qemu.md",
-    "vmware-workstation.md",
     "macos.md",
     "assets/image-20261208193733779.png",
     "卫大仑交易法.md",
-    "crypto.md",
     "电子产品.md",
     "assets/git-flow.svg",
     "assets/image-20261204153746248.png",
@@ -321,7 +279,6 @@
     "javascript.md",
     "assets/image-20261204150308425.png",
     "assets/image-20261204150236038.png",
-    "assets/image-20261204150206466.png",
     "http.md",
     "assets/未确认 23208.crdownload",
     "assets/未确认 119159.crdownload",
@@ -334,8 +291,6 @@
     "workbuddy.md",
     "powershell.md",
     "cli.md",
-    "musicbee.md",
-    "minimax.md",
     "其它格式未转换/claude-code/settings.json",
     "其它格式未转换/claude-code",
     "其它格式未转换/新建文件夹",

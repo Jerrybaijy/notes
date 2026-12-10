@@ -21,6 +21,42 @@ MacOS 是苹果电脑的操作系统。
 | :---: | :---: |
 | 显示/隐藏文件 | <kbd>Opt</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd> |
 
+# Versions
+
+**关于版本号，有三个值得注意的地方**：
+
+1. 从 Big Sur（11）开始，苹果不再沿用 10.x 的主版本号体系。
+2. Tahoe 从 26 开始，苹果调整了版本编号，使其与年份体系对应。
+3. Golden Gate 是 macOS 27 的名称，不要与 Big Sur 的内部代号 GoldenGate 混淆。
+
+macOS / Mac OS X **历代版本**
+
+| 系统名称              | 主版本号 | 首次发布日期 | 最新版本号 |
+| --------------------- | -------- | ------------ | ---------- |
+| Mac OS X Cheetah      | 10.0     | 2001-03      | 10.0.4     |
+| Mac OS X Puma         | 10.1     | 2001-09      | 10.1.5     |
+| Mac OS X Jaguar       | 10.2     | 2002-08      | 10.2.8     |
+| Mac OS X Panther      | 10.3     | 2003-10      | 10.3.9     |
+| Mac OS X Tiger        | 10.4     | 2005-04      | 10.4.11    |
+| Mac OS X Leopard      | 10.5     | 2007-10      | 10.5.8     |
+| Mac OS X Snow Leopard | 10.6     | 2009-08      | 10.6.8     |
+| Mac OS X Lion         | 10.7     | 2011-07      | 10.7.5     |
+| OS X Mountain Lion    | 10.8     | 2012-07      | 10.8.5     |
+| OS X Mavericks        | 10.9     | 2013-10      | 10.9.5     |
+| OS X Yosemite         | 10.10    | 2014-10      | 10.10.5    |
+| OS X El Capitan       | 10.11    | 2015-09      | 10.11.6    |
+| macOS Sierra          | 10.12    | 2016-09      | 10.12.6    |
+| macOS High Sierra     | 10.13    | 2017-09      | 10.13.6    |
+| macOS Mojave          | 10.14    | 2018-09      | 10.14.6    |
+| macOS Catalina        | 10.15    | 2019-10      | 10.15.8    |
+| macOS Big Sur         | 11       | 2020-11      | 11.7.11    |
+| macOS Monterey        | 12       | 2021-10      | 12.7.6     |
+| macOS Ventura         | 13       | 2022-10      | 13.7.8     |
+| macOS Sonoma          | 14       | 2023-09      | 14.8.9     |
+| macOS Sequoia         | 15       | 2024-09      | 15.8.3     |
+| macOS Tahoe           | 26       | 2025-09      | 26.7.3     |
+| macOS Golden Gate     | 27       | 2026-09      | 27.2.1     |
+
 # FAQ
 
 ## 显示隐藏文件

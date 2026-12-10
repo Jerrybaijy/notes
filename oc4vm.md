@@ -9,7 +9,7 @@ tags:
 
 # Overview
 
-[**OC4VM**](https://github.com/DrDonk/OC4VM)（OpenCore for VMware），是开发者 DrDonk 维护的一个开源项目，核心定位是——**在 VMware Fusion / Workstation 里跑 macOS 虚拟机的一套 OpenCore 引导方案**。它不是虚拟机软件本身，而是一份打包好的“引导盘 + 模板 + 工具 + 配置”，让你不用给 VMware 打 [Unlocker](unlocker.md) 补丁，就能开 macOS 客户机。
+[**OC4VM**](https://github.com/DrDonk/OC4VM)（OpenCore for VMware），是开发者 DrDonk 维护的一个开源项目，核心定位是——在 VMware Fusion / Workstation 里跑 [macOS](macos.md) 虚拟机的一套 OpenCore 引导方案。它不是虚拟机软件本身，而是一份打包好的“引导盘 + 模板 + 工具 + 配置”，让你不用给 VMware 打 [Unlocker](unlocker.md) 补丁，就能开 macOS 客户机。
 
 > [Docs](https://github.com/DrDonk/OC4VM/wiki)
 
@@ -31,7 +31,11 @@ tags:
 
     1. 双击运行 `tools/windows/recoveryOS.exe`
 
-    2. 下载 macOS 恢复镜像（Vmware workstation 17 及以下建议下载 Sonoma 版本）
+    2. 下载 macOS 恢复镜像
+
+        > [!TIP]
+        >
+        > [OC4VM 作者建议使用 Sonoma 或 Sequoia 版本，OC4VM 对 Tahoe 的支持将有限。](https://github.com/DrDonk/OC4VM/wiki/Tahoe-Limitations)
 
     3. 下载完成选择 `VMware VMDK`，它会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。（需提前安装 [QEMU](qemu.md)）
 
@@ -51,7 +55,7 @@ tags:
         1. 如果使用**完整镜像**，需要将下载的 iso 完整镜像挂载到虚拟机 CD 光驱。
         2. `CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `macOS_Sonoma_14.8.9.iso`
     4. **挂载恢复镜像**：
-        1. 如果使用**恢复镜像**，需要向虚拟机添加 `sonoma.vmdk` 虚拟磁盘。
+        1. 如果使用**恢复镜像**，需要向虚拟机添加 `sonoma.vmdk` 虚拟磁盘。
         2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sonoma.vmdk`，弹出转换提示随便选、**别点 Cancel**
     5. [网络配置](<vmware-workstation.md#Mac 网络配置>)
 
@@ -88,3 +92,10 @@ tags:
 # Darwin
 
 Darwin 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 CD 驱动器安装 VMware Tools。
+
+在 `oc4vm/iso/` 目录中有两个 ISO 文件，这两个都是 VMware Tools 的 macOS 安装镜像，但主要区别在于适用的 [macOS 版本](macos.md#Versions)。
+
+| ISO 文件          | 适用系统           | 说明            |
+| ----------------- | ------------------ | --------------- |
+| `darwin.iso`      | macOS 10.11 及以后 | 新版 macOS 使用 |
+| `darwinPre15.iso` | macOS 10.10 及以前 | 旧版 OS X 使用  |
