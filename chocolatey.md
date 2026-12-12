@@ -9,7 +9,7 @@ tags:
 
 ## Overview
 
-Chocolatey 是一个功能强大的 Windows 包管理工具。
+Chocolatey 是一个功能强大的 Windows 包管理器。
 
 # Install
 

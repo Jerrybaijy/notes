@@ -149,6 +149,20 @@ sudo apt-get install git
 sudo dnf install git
 ```
 
+## MacOS
+
+### Apple Silicon 芯片
+
+通过 [Homebrew](homebrew.md) 包管理器安装
+
+```bash
+brew install git
+```
+
+### Intel 芯片
+
+安装 [Xcode CLT](xcode-clt.md)，自带 Git。
+
 ## 配置
 
 - 配置用户名和邮箱，此处的用户名和邮箱并不是登录用的

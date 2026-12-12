@@ -10,7 +10,7 @@ tags:
 
 # Overview
 
-[**Pip**](https://pip.pypa.io/en/stable/)（package installer for python）是 Python 包管理工具，默认情况下 `pip` 将从 [Python Package Index](https://pypi.org/) 安装软件包。
+[**Pip**](https://pip.pypa.io/en/stable/)（package installer for python）是 Python 包管理器，默认情况下 `pip` 将从 [Python Package Index](https://pypi.org/) 安装软件包。
 
 # Windows 系统
 

@@ -131,13 +131,29 @@ VMware Tools
 2. 授权
 初始化设置
 1. 清理程序扩展坞
-2. 设置 Terminal
+2. 设置 Terminal：光标竖线、闪动光标，背景颜色，配置文件（弹出安装 Xcode CLT，带 Git）
 3. 显示隐藏文件
 4. 在访达边栏添加用户目录
 5. 设置休眠
 6. 墙纸
 7. 桌面
 8. 安装并登录 Chrome：默认浏览器，标签页页脚，取消启动时选择用户
+安装 Xcode CLT
+1. 自带 Git
+设置 Git
+1. 设置 Git 本身
+2. 网页端登录 GitHub 和 GitLab
+3. Git 登录 GitHub 和 GitLab
+VS Code
+1. 安装
+2. 登录同步
+3. 手动复制配置文件
+4. 复制 Claude Code 的 CLAUDE.MD 和 skills
+5. 测试 Claude Code 能连通
+拉取 GA
+1. 切换到 dev 分支
+2. 添加到 VS Code 并信任
+3. 验证 Claude Code 可以识别
 WorkBuddy
 1. 安装 python 依赖
 2. 切换大模型为快速
@@ -145,6 +161,7 @@ GA
 1. 登录生产 GA
 2. 插件
 3. skill使用方法
+4. 跑通一次
 ```
 
 # VMware Tools

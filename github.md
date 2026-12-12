@@ -34,7 +34,7 @@ tags:
   3. 如果自己用，所有选项都打勾（实际经验只勾选 `repo` 大类也没影响目前使用）；
   4. 创建令牌，会得到令牌，注意令牌内容只能看见这一次；
 7. 当在 Bash 中要求输入用户名密码时；
-  1. 用户名依然是原来的用户名；
+  1. 用户名依然是原来的用户名 `Jerrybaijy`；
   2. 密码用令牌代替；
 
 ## 使用 SSH 连接
@@ -58,7 +58,7 @@ tags:
     2. 填写小写连字符文件名；
 3. `Choose visibility *` 选 `Public`；
 4. 不要在这里创建 `README.md`，否则本地无法直接 `push`；
-5. 点击 `Create Repository` 创建仓库。
+5. 点击 `Create Repository` 创建仓库。
 
 ## 修改 Remote Repo 名称
 

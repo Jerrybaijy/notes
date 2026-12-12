@@ -7,13 +7,13 @@ tags:
   - software
 ---
 
-# VS Code
+# Overview
 
 [**VS Code**](https://code.visualstudio.com/)（Visual Studio Code），是一款由微软开发且跨平台的免费**源代码编辑器**。
 
 > [VS Code 文档](https://vscode.github.net.cn/docs)
 
-## 环境搭建
+# Install
 
 [官网下载 VS Code ](https://code.visualstudio.com/Download)
 

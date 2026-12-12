@@ -46,7 +46,7 @@ GitLab 网页创建 Code Repo
 
 这是用户级别的 Token，用于在系统内登录账户：
 
-- 右上角个人头像 > `Edit profile` > 左侧边栏 `Personal access tokens` > `Add new token`
+- 右上角个人头像 > `Edit profile` > 左侧边栏 `Access` > `Personal access tokens` > `Add new token`
 - 名称随意
 - 尽可能给予最大权限
 - 日期尽可能调整到最长（一年）

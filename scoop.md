@@ -9,7 +9,7 @@ tags:
 
 # Overview
 
-[**Scoop**](https://github.com/ScoopInstaller/Scoop/wiki) 是一个开源的 Windows 包管理工具。
+[**Scoop**](https://github.com/ScoopInstaller/Scoop/wiki) 是一个开源的 Windows 包管理器。
 
 Scoop 的设计哲学是**“轻量、绿色、非侵入式”**。
 

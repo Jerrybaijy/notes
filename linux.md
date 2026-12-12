@@ -292,17 +292,17 @@ GRUB 的工作过程大致如下：
   ```
   # 启动 Ubuntu
   Ubuntu
-  
+
   # 选择 Ubuntu 其它内核
   Advanced options for Ubuntu
-  
+
   # 启动内存检测
   Memory test (memtest86+x64.efi)
   Memory test (memtest86+x64.efi, serial console)
-  
+
   # 启动 Windows 引导加载程序
   Windows Boot Manager (ondev/nvme0n1p1) # 启动 Windows
-  
+
   # 进入固件
   UEFI Firmware Settings
   ```
@@ -389,27 +389,27 @@ GRUB 的工作过程大致如下：
   ```bash
   # 查看当前用户
   whoami
-  
+
   # 创建用户
   sudo useradd -m jerry
-  
+
   # 设置密码
   sudo passwd jerry
-  
+
   # 将 jerry 添加到 sudo 组
   usermod -aG sudo jerry
-  
+
   # 切换用户
   su - jerry
   ```
 
-# 包管理工具
+# 包管理器
 
-Linux 包管理工具用于简化和管理软件包的安装、更新、卸载和依赖管理。不同的 Linux 发行版采用不同的包管理工具和格式，但它们的目标是相同的，即简化系统和应用软件的管理。
+Linux 包管理器用于简化和管理软件包的安装、更新、卸载和依赖管理。不同的 Linux 发行版采用不同的包管理器和格式，但它们的目标是相同的，即简化系统和应用软件的管理。
 
-- 包管理工具
-  - 分发行版默认包管理工具，如 Ubuntu 的 `apt`
-  - 跨发行版包管理工具，如 `snap`
+- 包管理器
+  - 分发行版默认包管理器，如 Ubuntu 的 `apt`
+  - 跨发行版包管理器，如 `snap`
 
 ## apt
 
@@ -497,9 +497,9 @@ apt show <package_name>
 - **自动更新**：虽然自动更新是方便的，但有些用户可能不喜欢不受控制的自动更新，尤其是在带宽有限的情况下。
 - **支持度不如传统包**：尽管 Snap 得到了广泛的支持，但一些发行版的用户并不完全接受 Snap，尤其是那些有自定义软件包管理系统的发行版，如 Fedora 或 Arch Linux。
 
-### Snap 与传统包管理工具的比较
+### Snap 与传统包管理器的比较
 
-- **APT / DPKG (Debian / Ubuntu)**：这些传统的包管理工具更依赖于操作系统的软件仓库和软件源，包通常不包含依赖，依赖库必须单独处理。
+- **APT / DPKG (Debian / Ubuntu)**：这些传统的包管理器更依赖于操作系统的软件仓库和软件源，包通常不包含依赖，依赖库必须单独处理。
 - **Snap**：相比之下，Snap 包包含所有必需的依赖，并且是跨发行版的兼容格式。Snap 的安装、更新和沙箱化提供了更高的便捷性和安全性，但可能在性能上有所牺牲。
 
 # `grep`
