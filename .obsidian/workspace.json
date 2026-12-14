@@ -101,7 +101,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "linux",
+                "query": "vim",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -194,7 +194,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "http.md",
+                "file": "vmware-workstation.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -203,7 +203,8 @@
               "title": "大纲"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -222,6 +223,9 @@
   },
   "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
+    "assets/image-20261214052056883.png",
+    "assets/image-20261214033943493.png",
+    "assets/image-20261214033638440.png",
     "crypto.md",
     "homebrew.md",
     "xcode-clt.md",
@@ -253,11 +257,8 @@
     "assets/git-flow.svg",
     "assets/image-20261204153746248.png",
     "assets/image-20261204153729939.png",
-    "assets/image-20261204153700702.png",
-    "assets/image-20261204153509364.png",
     "computer.md",
     "kubernetes.md",
-    "javascript.md",
     "assets/未确认 23208.crdownload",
     "assets/未确认 119159.crdownload",
     "其它格式未转换/claude-code/settings.json",

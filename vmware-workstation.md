@@ -8,17 +8,48 @@ tags:
 
 # Overview
 
-的[虚拟机平台](virtual-machine.md)
+[**VMware Workstation**](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/17-0.html) 是一个[虚拟机平台](virtual-machine.md)。
+
+> [VMware Workstation Pro 17.0 Docs](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/17-0.html)
+>
+> [VMware Workstation Pro 17.0 Docs/zh-cn](https://techdocs.broadcom.com/cn/zh-cn/vmware-cis/desktop-hypervisors/workstation-pro/17-0.html)
+
+
 
 # Install
 
-- [官网下载 `Vmware workstation`](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)
-- 主板最好开启 `CSM` 功能，否则 `Linux` 可能进不去系统。
-- 以下是从网上找的 VMware Workstation Pro 密钥
-  - 17 秘钥：`MC60H-DWHD5-H80U9-6V85M-8280D`
-  - 15.5 秘钥：`YG5H2-ANZ0H-M8ERY-TXZZZ-YKRV8`
+1. [官网下载 VMware Workstation Pro](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)
 
-- 设置客户机存储位置：`编辑` > `首选项` > `虚拟机默认存储位置`
+    1. 登录 Broadcom
+
+    2. 需要先点击 `Terms and Conditions` 打开协议页面，然后回到下载页面选中复选框才可下载。
+
+        > [!CAUTION]
+        >
+        > 不要使用鼠标中键点击，要使用鼠标左键正常点击，否则无法选中复选框。
+
+        <img src="assets/image-20261214052056883.png" alt="image-20261214052056883" style="zoom: 33%;" />
+
+2. 主板最好开启 `CSM` 功能，否则 `Linux` 可能进不去系统。
+
+3. 以下是从网上找的 VMware Workstation Pro 密钥
+  - 15.5 秘钥：`YG5H2-ANZ0H-M8ERY-TXZZZ-YKRV8`
+  - 17 秘钥：`MC60H-DWHD5-H80U9-6V85M-8280D`
+  - 17.5.2 之后不再需要密钥即可正常使用
+
+4. 设置客户机存储位置：`编辑` > `首选项` > `虚拟机默认存储位置`
+
+# 汉化
+
+从 25H2 开始，VMware Workstation 官方移除了对中文的支持，可以使用 [VMware-Workstation-Chinese-Localization](https://github.com/BoHe-dev/VMware-Workstation-Chinese-Localization)（已 fork 至[自己仓库](https://github.com/Jerrybaijy/VMware-Workstation-Chinese-Localization)）进行汉化。
+
+> [Release & Docs](https://github.com/BoHe-dev/VMware-Workstation-Chinese-Localization/releases)
+
+1. 完全退出 VMware（含任务栏托盘图标）
+2. 双击 `一键安装中文.cmd`，如果弹出UAC 提示就点「是」
+3. 启动 VMware
+
+脚本会：找到安装目录 → 检查版本 → 校验文件 → 备份已有的 `messages\zh_CN` → 复制三个文件 → 在 `%APPDATA%\VMware\preferences.ini` 写入 `pref.locale = "zh_CN"`。
 
 # 创建虚拟机
 
@@ -91,7 +122,7 @@ tags:
 - 优先使用 [OC4VM](oc4vm.md) 方法安装，且 AMD 平台的宿主机只能使用此种方法。
 - Intel 平台的宿主机还可以使用 [Unlocker](unlocker.md) 方法安装
 
-### Mac 网络配置
+### macOS 网络配置
 
 创建 Mac 客户机时，网络的表现很诡异：
 
@@ -166,7 +197,9 @@ GA
 
 # VMware Tools
 
-VMware Tools 是 Vmware workstation 的一组实用程序：
+[**VMware Tools**](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools.html) 是 VMware Workstation 的一组实用程序：
+
+> [下载官方 VMware Tools](https://packages-prod.broadcom.com/tools/frozen/)
 
 - **提升图形性能**：调整屏幕分辨率，全屏， 3D 加速。
 - **更好的鼠标集成**：可以在虚拟机和主机之间无缝移动鼠标，而不需要点击或按键来捕获或释放鼠标指针。
@@ -182,7 +215,7 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 - Windows 客户机系统已安装完成
 - **挂载光驱**：
     - 点击虚拟机界面的 `虚拟机`，安装 VMware Tools，下方有提示
-    - 新版 VMware 不再随软件自带 VMware Tools，需按官方提示下载（个人网盘有备份）
+    - 新版 VMware 不再随软件自带 VMware Tools，需按官方提示[下载](https://packages-prod.broadcom.com/tools/frozen/)（个人网盘有备份）
     - 下载之后需把 iso 文件挂载到虚拟机光驱。
 - 然后进客户机，我的电脑，光盘那个磁盘就是，双击安装
     - 如果客户机安装的是 Windows XP 系统
@@ -201,15 +234,18 @@ VMware Tools 是 Vmware workstation 的一组实用程序：
 
 ## 在 macOS 中安装 VMware Tools
 
-1. [通过 OC4VM 方法安装的 macOS 客户机可以更方便地安装 VMware Tools](oc4vm.md)
+`darwin.iso` 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 CD 驱动器安装 VMware Tools。
 
-2. 以下是通用安装方法
+[官方目录](https://packages-prod.broadcom.com/tools/frozen/darwin/)中有两个 `.iso` 文件，这两个都是 VMware Tools 的 macOS 安装镜像，主要区别在于适用的 [macOS 版本](macos.md#Versions)。
 
+| ISO 文件          | 适用系统           | 说明            |
+| ----------------- | ------------------ | --------------- |
+| `darwin.iso`      | macOS 10.11 及以后 | 新版 macOS 使用 |
+| `darwinPre15.iso` | macOS 10.10 及以前 | 旧版 OS X 使用  |
+
+1. [下载官方 `darwin.iso`](https://packages-prod.broadcom.com/tools/frozen/darwin/darwin.iso)（网盘有备份）
 3. Mac 客户机系统已安装完成，弹出客户机桌面右上角的光驱。
-
-4. 在 [`oc4vm/iso`](oc4vm.md) 目录有 `darwin.iso`（网盘有备份）
-
-5. 将 VMware 光驱设置为 `darwin.iso`
+4. 将 VMware 光驱设置为 `darwin.iso`
 
   <img src="assets/image-20250114174953709.png" alt="image-20250114174953709" style="zoom:50%;" />
 

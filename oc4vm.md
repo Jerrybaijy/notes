@@ -9,7 +9,9 @@ tags:
 
 # Overview
 
-[**OC4VM**](https://github.com/DrDonk/OC4VM)（OpenCore for VMware），是开发者 DrDonk 维护的一个开源项目，核心定位是——在 VMware Fusion / Workstation 里跑 [macOS](macos.md) 虚拟机的一套 OpenCore 引导方案。它不是虚拟机软件本身，而是一份打包好的“引导盘 + 模板 + 工具 + 配置”，让你不用给 VMware 打 [Unlocker](unlocker.md) 补丁，就能开 macOS 客户机。
+[**OC4VM**](https://github.com/DrDonk/OC4VM)（OpenCore for VMware），是 [DrDonk](https://github.com/DrDonk) 维护的一个开源项目，可用于通过 [VMware Workstation/Fusion](vmware-workstation.md) 启动一个基于 **Intel** 芯片的 [macOS](macos.md) 虚拟机。
+
+它提供了一个 OpenCore 磁盘镜像，一份打包好的“引导盘 + 模板 + 工具 + 配置”，让你不用给 VMware 打 [Unlocker](unlocker.md) 补丁，就能开 macOS 客户机。
 
 > [Docs](https://github.com/DrDonk/OC4VM/wiki)
 
@@ -59,7 +61,7 @@ tags:
     4. **挂载恢复镜像**：
         1. 如果使用**恢复镜像**，需要向虚拟机添加 `sequoia.vmdk` 虚拟磁盘。
         2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sequoia.vmdk`，弹出转换提示随便选、**别点 Cancel**
-    5. [网络配置](<vmware-workstation.md#Mac 网络配置>)
+    5. [网络配置](<vmware-workstation.md#macOS 网络配置>)
 
 7. **安装 macOS**
 
@@ -85,22 +87,12 @@ tags:
 
 9. **安装 VMware Tools**
 
-    1. 在 `访达` 的侧边栏中有 `OPENCORE`，是 OC4VM 的工具
-    2. `OC4VM/iso/darwin.iso` 即 VMware Tools，双击即可正常安装。
-    3. [设置权限同 macOS 通用安装方法](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)
+    1. 通过 OC4VM 方法安装的 macOS 客户机可以更方便地安装 VMware Tools，但未必是[官方最新版](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)。
+    2. 在 `访达` 的侧边栏中有 `OPENCORE`，是 OC4VM 的工具。
+    3. `OC4VM/iso/darwin.iso` 即 VMware Tools，双击即可正常安装。
+    4. 设置权限同 [macOS 通用安装方法](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)
 
 10. [设置快照](<vmware-workstation.md#macOS 快照>)
-
-# Darwin
-
-Darwin 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 CD 驱动器安装 VMware Tools。
-
-在 `oc4vm/iso/` 目录中有两个 ISO 文件，这两个都是 VMware Tools 的 macOS 安装镜像，但主要区别在于适用的 [macOS 版本](macos.md#Versions)。
-
-| ISO 文件          | 适用系统           | 说明            |
-| ----------------- | ------------------ | --------------- |
-| `darwin.iso`      | macOS 10.11 及以后 | 新版 macOS 使用 |
-| `darwinPre15.iso` | macOS 10.10 及以前 | 旧版 OS X 使用  |
 
 # 版本说明
 
