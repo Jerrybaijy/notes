@@ -18,12 +18,19 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 ## 在 Windows 中安装
 
-- 在 Windows 中安装 Linux 有以下方法：虚拟机、WSL、Live CD/USB、远程服务器。
-- 接下来使用 WSL 方法。
-- 确保 WSL 已安装，详见 [`Windows` > `WSL`](../windows/windows.md#WSL)。
-- 在 Microsoft Store 中选择的 Linux 发行版，例如 "Ubuntu 20.04 LTS"。
-- 安装完成后，点击启动，设置用户名和密码。
-  - **注意**：即使你输入密码，也不会在屏幕上显示，就像没输入一样。
+1. 在 Windows 中安装 Linux 有以下方法：虚拟机、WSL、Live CD/USB、远程服务器。
+
+2. 接下来使用 WSL 方法。
+
+3. 确保 [WSL](../windows/windows.md#WSL) 已安装。
+
+4. 在 Microsoft Store 中选择的 Linux 发行版，例如 "Ubuntu 20.04 LTS"。
+
+5. 安装完成后，点击启动，设置用户名和密码。
+
+  > [!CAUTION]
+  >
+  > 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
 
 ## 在物理机上安装
 
@@ -65,61 +72,9 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 - VPN，Chrome，VSCode，Git，python，docker
 
-# Zsh
-
-- Zsh（Z Shell）是一种命令行解释器，也是一种交互式的 Unix shell，它是 Bash 的替代品。
-- 安装 Zsh
-
-  ```bash
-  # 安装
-  sudo apt install zsh
-  # 设置 Zsh 为默认 shell
-  chsh -s $(which zsh)
-  ```
-
-- 安装 Oh-My-Zsh 插件
-
-  ```bash
-  # 下载
-  wget https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh
-  # 安装
-  sh install.sh
-  ```
-
-- 安装 Zsh 主题和插件
-
-  ```bash
-  # PowerLevel10k主题
-  git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
-  # zsh-autosuggestions自动提示插件
-  git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-  # zsh-syntax-highlighting语法高亮插件
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-  ```
-
-- 编辑 `~/.zshrc` 文件启用插件和主题
-
-  ```shell
-  # 修改主题
-  ZSH_THEME="powerlevel10k/powerlevel10k"
-
-  # 启用插件
-  plugins=(
-    git
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-  )
-  ```
-
-- 重启终端，启动 PowerLevel10k 配置向导
-
-  ```bash
-  p10k configure
-  ```
-
 # 安装软件
 
-- 优先使用 `apt` 或 `snap` 在线安装
+- 优先使用 `apt` 或 `snap` 包管理器在线安装
 
 - 其次官网下载 `.deb` 包至本地，使用 `apt` 安装
 
@@ -176,7 +131,7 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 # 特殊目录
 
-- Linux 目录的常用操作详见 `cli | 目录` 笔记
+- Linux 目录的常用操作详见 [Shell 笔记](shell.md#路径)
 - **Linux 目录结构**：`/Home/USER_NAME/...`
 - **Linux Home 目录（区别于 Windows）**
   - **Linux**：`/Home`
@@ -562,69 +517,11 @@ grep "^I" test.txt
 
 ## Ubuntu Dock 栏最小化
 
-- 使用 Ubuntu LTS 时，点击 Dock 栏上已打开的应用图标时，无法最小化
+- 使用 Ubuntu LTS 时，点击 Dock 栏上已打开的应用图标时，无法最小化。
 - 终端运行如下代码
 
   ```bash
   gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize'
-  ```
-
-## 用户 Shell 环境设置
-
-用户登录后，命令行提示符只有一个 `$`，没有其它信息，是因为该用户默认的 Shell 环境为 sh。
-
-- **检查当前 Shell**：如果显示的是 `/bin/sh`，说明 Shell 环境为 sh
-
-  ```bash
-  echo $SHELL
-  ```
-
-- **永久更改 Shell**：
-
-  ```bash
-  chsh -s /bin/bash jerry
-  ```
-
-- 退出终端，重新登录。
-
-- 再次检查当前 Shell，如果显示的是 `/bin/bash`，说明 Shell 环境为 bash。
-
-## 命令提示符设置
-
-- 用户登录后，命令提示符是默认黑色。
-
-  <img src="assets/image-20260518152350834.png" alt="image-20260518152350834" style="zoom:50%;" />
-
-- 需要修改 `~/.bashrc` 中的 `PS1` 变量。
-
-- 使用 nano 修改 `~/.bashrc` 文件，将这一行取消注释：
-
-  ```shell
-  #force_color_prompt=yes
-  ```
-
-- 让配置立刻生效
-
-  ```bash
-  source ~/.bashrc
-  ```
-
-- 如果想修改颜色
-
-  修改第一个分支中的 PS1：
-
-  ```shell
-  if [ "$color_prompt" = yes ]; then
-      PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
-  else
-      PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
-  fi
-  ```
-
-  可以修改为：
-
-  ```shell
-  PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
   ```
 
 ## 查看系统信息
@@ -674,3 +571,92 @@ grep "^I" test.txt
 ```bash
 cat system_config.txt
 ```
+
+## 在 Ubuntu 中安装 Zsh
+
+- 安装 [Zsh](zsh.md)
+
+    ```bash
+    # 安装
+    sudo apt install zsh
+    # 设置 Zsh 为默认 shell
+    chsh -s $(which zsh)
+    ```
+
+- 安装 [Oh-My-Zsh](zsh.md#Oh-My-Zsh) 插件
+
+    ```bash
+    # 下载
+    wget https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh
+    # 安装
+    sh install.sh
+    ```
+
+- 安装 Zsh 主题和插件
+
+    ```bash
+    # PowerLevel10k主题
+    git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
+    # zsh-autosuggestions自动提示插件
+    git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+    # zsh-syntax-highlighting语法高亮插件
+    git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+    ```
+
+- 编辑 `~/.zshrc` 文件启用插件和主题
+
+    ```shell
+    # 修改主题
+    ZSH_THEME="powerlevel10k/powerlevel10k"
+    
+    # 启用插件
+    plugins=(
+      git
+      zsh-autosuggestions
+      zsh-syntax-highlighting
+    )
+    ```
+
+- 重启终端，启动 PowerLevel10k 配置向导
+
+    ```bash
+    p10k configure
+    ```
+
+## 在 Ubuntu 中修改命令提示符
+
+- 用户登录后，[命令提示符](shell.md#命令提示符)是默认黑色。
+
+    <img src="assets/image-20260518152350834.png" alt="image-20260518152350834" style="zoom:50%;" />
+
+- 需要修改 Bash 启动脚本 `~/.bashrc` 中的 `PS1` 变量。
+
+- 使用 nano 修改 `~/.bashrc` 文件，将这一行取消注释：
+
+    ```shell
+    #force_color_prompt=yes
+    ```
+
+- 让配置立刻生效
+
+    ```bash
+    source ~/.bashrc
+    ```
+
+- 如果想修改颜色
+
+    修改第一个分支中的 PS1：
+
+    ```shell
+    if [ "$color_prompt" = yes ]; then
+        PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+    else
+        PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+    fi
+    ```
+
+    可以修改为：
+
+    ```shell
+    PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
+    ```

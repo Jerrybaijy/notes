@@ -6,13 +6,14 @@ tags:
   - computer
   - code-language
   - script
+  - shell
 ---
 
 # Overview
 
 **Shell 语言**（Shell Scripting Language）是用于编写 Shell 脚本的编程语言。
 
-Shell 语言不是一种单一的、规范的语言，而是一系列 **Unix-like 操作系统命令行解释器**所使用的编程语言的总称。最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 **Bash**、**Zsh**、**Ksh** 等。
+Shell 语言不是一种单一的、规范的语言，而是一系列 Unix-like 操作系统**命令行解释器**所使用的编程语言的总称。最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 **Bash**、**Zsh**、**Ksh** 等。
 
 # Shell 命令
 
@@ -136,15 +137,128 @@ Shell 传递参数实例！
 
 ### 特殊参数
 
-| 参数处理 |                             说明                             |
-| :------: | :----------------------------------------------------------: |
-|    $#    |                     传递到脚本的参数个数                     |
-|    $*    | 以一个单字符串显示所有向脚本传递的参数。<br />如 `$*` 用「"」括起来的情况、以"$1 $2 … $n"的形式输出所有参数。 |
-|    $$    |                   脚本运行的当前进程 ID 号                   |
-|    $!    |                后台运行的最后一个进程的 ID 号                |
+| 参数处理 |                                                                说明                                                                |
+| :------: | :--------------------------------------------------------------------------------------------------------------------------------: |
+|    $#    |                                                        传递到脚本的参数个数                                                        |
+|   $\*    |           以一个单字符串显示所有向脚本传递的参数。<br />如 `$*` 用「"」括起来的情况、以"$1 $2 … $n"的形式输出所有参数。            |
+|    $$    |                                                      脚本运行的当前进程 ID 号                                                      |
+|    $!    |                                                   后台运行的最后一个进程的 ID 号                                                   |
 |    $@    | 与 `$*` 相同，但是使用时加引号，并在引号中返回每个参数。<br />如 `$@` 用「"」括起来的情况、以"$1" "$2" … "$n" 的形式输出所有参数。 |
-|    $-    | 显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。 |
-|    $?    | 显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。 |
+|    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
+|    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
+
+# 交互 Shell
+
+**交互 Shell**（Interactive Shell）就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 Shell。
+
+- sh
+- Bash
+- [Zsh](zsh.md)
+- ...
+
+## 默认交互 Shell
+
+**默认交互 Shell**（default login shell），是用户登录系统时默认使用的 Shell。
+
+### 修改默认交互 Shell
+
+如果用户登录后，命令提示符只有一个 `$`，没有其它信息，是因为该用户默认的 Shell 环境为 sh。
+
+- **检查当前默认交互 Shell**：如果显示的是 `/bin/sh`，说明默认交互 Shell 为 sh
+
+  ```bash
+  echo $SHELL
+  ```
+
+- 如果想将交互 Shell 临时修改为 Bash：
+
+  ```bash
+  bash
+  ```
+
+- 如果想将默认交互 Shell 永久修改为 Bash：
+
+  ```bash
+  chsh -s /bin/bash jerry
+  ```
+
+- 重启终端
+
+- 再次检查当前默认交互 Shell，如果显示的是 `/bin/bash`，说明默认交互 Shell 为 Bash。
+
+## 命令提示符
+
+**命令提示符**（Prompt），广义上指交互 Shell 的整行提示符文本，如 `user@host:~$`。
+
+**启动脚本文件**：简单理解为命令提示符的配置文件。
+
+## 修改命令提示符
+
+可以通过修改交互 Shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 Shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
+
+1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
+
+    ```bash
+    nano ~/.bashrc
+    ```
+
+2. 在文件末尾添加以下内容并保存
+
+    ```bash
+    # ============================================================
+    #  Git 分支显示
+    # ============================================================
+    
+    # 加载 git-prompt.sh，提供 __git_ps1
+    for _f in \
+        /usr/share/git-core/contrib/completion/git-prompt.sh \
+        /usr/local/share/git-core/contrib/completion/git-prompt.sh \
+        /etc/bash_completion.d/git-prompt \
+        "$HOME/.git-prompt.sh"
+    do
+        [ -r "$_f" ] && . "$_f" && break
+    done
+    unset _f
+    
+    # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
+    # GIT_PS1_SHOWDIRTYSTATE=1
+    
+    # 分支段：青色；不在 Git 仓库时输出空串
+    # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
+    # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
+    __git_branch_ps1() {
+        local branch
+        branch=$(__git_ps1 "%s")
+        [ -n "$branch" ] && printf ' %s(%s)%s' \
+            $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
+    }
+    
+    # 兜底：系统没有 __git_ps1 时自行读取分支名
+    if ! declare -F __git_ps1 >/dev/null 2>&1; then
+        __git_branch_ps1() {
+            local ref
+            ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+                || ref=$(git rev-parse --short HEAD 2>/dev/null) \
+                || return
+            printf ' %s(%s)%s' \
+                $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
+        }
+    fi
+    
+    # ============================================================
+    #  命令行提示符
+    #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
+    # ============================================================
+    PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
+    ```
+
+3. 重置生效
+
+    ```bash
+    source ~/.bashrc
+    ```
+
+4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
 # 变量
 
@@ -193,21 +307,21 @@ export PATH="/usr/local/bin:$PATH"
 
 - 设置环境变量
 
-    ```bash
-    export GL_USERNAME="<Your_GitLab_Username>"
-    export GL_TOKEN="<Your_Personal_Access_Token>"
-    ```
+  ```bash
+  export GL_USERNAME="<Your_GitLab_Username>"
+  export GL_TOKEN="<Your_Personal_Access_Token>"
+  ```
 
 - 使用环境变量
 
-    ```bash
-    helm registry login registry.gitlab.com \
-      --username "${GL_USERNAME}" \
-      --password-stdin <<< "${GL_TOKEN}"
-    # 如果您没有使用环境变量，您可以直接输入：
-    # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
-    # (然后会提示您输入密码/PAT)
-    ```
+  ```bash
+  helm registry login registry.gitlab.com \
+    --username "${GL_USERNAME}" \
+    --password-stdin <<< "${GL_TOKEN}"
+  # 如果您没有使用环境变量，您可以直接输入：
+  # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
+  # (然后会提示您输入密码/PAT)
+  ```
 
 # 数据类型
 
@@ -217,21 +331,21 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
 
 - **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
 
-    ```bash
-    # 在字符串中引用变量
-    NAME="World"
-    echo "Hello, ${NAME}!" # Hello, World!
-    
-    # 转义
-    echo "Hello, \"World\"!" # Hello, "World"!
-    ```
+  ```bash
+  # 在字符串中引用变量
+  NAME="World"
+  echo "Hello, ${NAME}!" # Hello, World!
+
+  # 转义
+  echo "Hello, \"World\"!" # Hello, "World"!
+  ```
 
 - **单引号**：会**完全保留**其中的字符，不进行任何特殊的处理。
 
-    ```bash
-    NAME="World"
-    echo 'Hello, ${NAME}!' # Hello, ${NAME}!
-    ```
+  ```bash
+  NAME="World"
+  echo 'Hello, ${NAME}!' # Hello, ${NAME}!
+  ```
 
 ## Array
 
@@ -276,8 +390,8 @@ mkdir a b
 # 路径
 
 - **命令**：`cd`
-    - Linux：`cd /Home/$USER_NAME`
-    - Windows：`cd C:/Users/$USER_NAME`
+  - Linux：`cd /Home/$USER_NAME`
+  - Windows：`cd C:/Users/$USER_NAME`
 - **分隔符**
   - `/`：Linux、Unix、Windows、macOS、Android、IOS、URL 等都支持
   - `\`：仅 Windows PowerShell 支持，且为默认
@@ -302,6 +416,7 @@ mkdir a b
   - 当前目录：`cd .` （在当前目录操作可省略路径）
   - 上级目录：`cd ..`
   - 上一次工作目录：`cd -`
+
 - **引用文件**
   - 上级：`../my-image.jpg`
   - 同级：`./my-image.jpg` 或 `my-image.jpg`（基于当前目录的相对路径可省略 `./`）
@@ -320,11 +435,10 @@ mkdir a b
 
 - 使用边界标记
 
-    ```bash
-    # 使用引号标记
-    cd '/media/jerry/VMware Tools'
-    ```
-    
+  ```bash
+  # 使用引号标记
+  cd '/media/jerry/VMware Tools'
+  ```
 
 # 文件
 
@@ -537,3 +651,5 @@ db/{sql,migrations,backup}
 
 - 不适用引号的字符串
 - 使用双引号的字符串
+
+# 相关条目

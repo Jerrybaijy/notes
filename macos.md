@@ -11,64 +11,104 @@ tags:
 
 MacOS 是苹果电脑的操作系统。
 
-# 快捷键
+# Shortcut Key
 
 ## 系统
 
 <!-- prettier-ignore -->
-
 | 操作 | macOS 快捷键 |
 | :---: | :---: |
 | 显示/隐藏文件 | <kbd>Opt</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd> |
 
 # Terminal
 
+## 默认交互 Shell
+
+从 macOS Catalina 起，macOS 的[默认交互 Shell](shell.md#默认交互 Shell) 是 [Zsh](zsh.md)。
+
+### 在 macOS 中修改 Bash 的命令提示符
+
+1. [修改默认交互 Shell](<shell.md#修改默认交互 Shell>) 为 Bash
+
+2. 以下为[修改命令提示符](<shell.md#修改命令提示符>)
+
+3. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
+
+    ```bash
+    nano ~/.bashrc
+    ```
+
+4. 在文件末尾添加以下内容并保存
+
+    ```bash
+    # ============================================================
+    #  Git 分支显示
+    # ============================================================
+    
+    # 加载 git-prompt.sh，提供 __git_ps1
+    for _f in \
+        /usr/share/git-core/contrib/completion/git-prompt.sh \
+        /usr/local/share/git-core/contrib/completion/git-prompt.sh \
+        /etc/bash_completion.d/git-prompt \
+        "$HOME/.git-prompt.sh"
+    do
+        [ -r "$_f" ] && . "$_f" && break
+    done
+    unset _f
+    
+    # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
+    # GIT_PS1_SHOWDIRTYSTATE=1
+    
+    # 分支段：青色；不在 Git 仓库时输出空串
+    # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
+    # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
+    __git_branch_ps1() {
+        local branch
+        branch=$(__git_ps1 "%s")
+        [ -n "$branch" ] && printf ' %s(%s)%s' \
+            $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
+    }
+    
+    # 兜底：系统没有 __git_ps1 时自行读取分支名
+    if ! declare -F __git_ps1 >/dev/null 2>&1; then
+        __git_branch_ps1() {
+            local ref
+            ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+                || ref=$(git rev-parse --short HEAD 2>/dev/null) \
+                || return
+            printf ' %s(%s)%s' \
+                $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
+        }
+    fi
+    
+    # ============================================================
+    #  命令行提示符
+    #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
+    # ============================================================
+    PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
+    ```
+
+5. 重置生效
+
+    ```bash
+    source ~/.bashrc
+    ```
+
+6. macOS 的终端默认启动的是 **login shell**。bash 作为登录 shell 启动时，只会依次查找 `~/.bash_profile`、`~/.bash_login`、`~/.profile`，读完第一个存在的就停，根本不会去读 `~/.bashrc`。所以手动 `source` 有效，重开窗口就丢。因此需要执行以下命令，创建并配置 `~/.bash_profile`
+
+    ```bash
+    cat > ~/.bash_profile <<'EOF'
+    # 登录 shell 启动时读取本文件，转发到 ~/.bashrc
+    if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+    fi
+    EOF
+    ```
+
 ## 终端光标
 
 1. 打开 `终端` > 菜单栏 `终端` > `设置` > `描述文件`
 2. 选中 `竖线` 和 `闪动光标`
-
-## 命令提示行
-
-让 macOS 的终端命令提示行像 GitBash 那样
-
-1. 创建或编辑 `~/.zshrc` 文件
-
-    ```bash
-    nano ~/.zshrc
-    ```
-
-2. 在文件末尾添加以下内容并保存
-
-    ```bash
-    # 显示 Git 分支
-    autoload -Uz vcs_info
-    precmd_vcs_info() {
-        vcs_info
-    }
-    precmd_functions+=( precmd_vcs_info )
-    
-    # Git 分支显示格式（蓝绿色/青色）
-    zstyle ':vcs_info:git:*' formats '%F{cyan}(%b)%f'
-    zstyle ':vcs_info:git:*' actionformats '%F{cyan}(%b|%a)%f'
-    
-    # 启用提示符变量替换
-    setopt prompt_subst
-    
-    # 自定义命令行提示符
-    # 用户名@主机：绿色
-    # 路径：橙黄色 (214)
-    # 分支：蓝绿色 (cyan)
-    # %# 换行显示在行首
-    PROMPT='%F{green}%n@%m%f %F{214}%/ %f${vcs_info_msg_0_}
-    %# '
-    ```
-
-3. 重置生效
-
-    ```bash
-    source ~/.zshrc
-    ```
 
 # Versions
 
@@ -117,12 +157,12 @@ killall Finder
 
 # 相关条目
 
-- 镜像
-    - [macos-iso-builder](macos-iso-builder.md)：构建 macOS 镜像的构建工具
-    - [gibMacOS](https://github.com/corpnewt/gibMacOS)：可通过执行 `gibMacOS.bat` 脚本下载 MacOS 镜像**组件**
-    - [Releases 聚合页](https://github.com/LongQT-sea/macos-iso-builder/releases)：这个页面会汇总各 Fork 最近的构建产物，可下载各种格式的镜像
-    - [QEMU](qemu.md)：可将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`
-- 包管理器
-    - [Homebrew](homebrew.md)
-    - [MacPorts](macports.md)
+- OS Images
+  - [macos-iso-builder](macos-iso-builder.md)：构建 macOS 镜像的构建工具
+  - [gibMacOS](https://github.com/corpnewt/gibMacOS)：可通过执行 `gibMacOS.bat` 脚本下载 MacOS 镜像**组件**
+  - [Releases 聚合页](https://github.com/LongQT-sea/macos-iso-builder/releases)：这个页面会汇总各 Fork 最近的构建产物，可下载各种格式的镜像
+  - [QEMU](qemu.md)：可将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`
+- Package Managers
+  - [Homebrew](homebrew.md)
+  - [MacPorts](macports.md)
 - [Xcode](xcode.md)
