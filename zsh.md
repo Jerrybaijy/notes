@@ -8,7 +8,7 @@ tags:
 
 # Overview
 
-**Zsh**（Z Shell）是一种 Unix [shell](shell.md)，既能当交互式登录 shell，也能当脚本解释器。它最早由 Paul Falstad 在普林斯顿读书时写出，现在由 zsh-workers 邮件列表维护。它最大的价值在交互体验：可编程补全、拼写纠正、强大的 glob、主题和插件生态，这也是为什么它成了 macOS 从 Catalina 起的默认 shell。
+**Zsh**（Z Shell）是一种[ Unix Shell](shell.md)，既能当交互式登录 shell，也能当脚本解释器。它最早由 Paul Falstad 在普林斯顿读书时写出，现在由 zsh-workers 邮件列表维护。它最大的价值在交互体验：可编程补全、拼写纠正、强大的 glob、主题和插件生态，这也是为什么它成了 macOS 从 Catalina 起的默认 shell。
 
 # Oh-My-Zsh
 

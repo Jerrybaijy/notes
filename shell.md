@@ -46,7 +46,7 @@ Shell 语言不是一种单一的、规范的语言，而是一系列 Unix-like 
 
 # Shell 脚本
 
-**Shell 脚本** 是一个包含了一系列 **Shell 命令**的文本文件。
+**Shell 脚本**是一个包含了一系列 **Shell 命令**的文本文件。
 
 ```shell
 #!/bin/bash
@@ -147,36 +147,40 @@ Shell 传递参数实例！
 |    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
 |    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
 
-# 交互 Shell
+# Shell 解释器
 
-**交互 Shell**（Interactive Shell）就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 Shell。
+**Shell 解释器**是一个命令行程序，负责读取你输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给你。它是用户与内核之间的“翻译层”。
+
+常用 shell 解释器：
 
 - sh
-- Bash
+- [Bash](bash.md)
 - [Zsh](zsh.md)
 - ...
 
-## 默认交互 Shell
+## Interactive Shell
 
-**默认交互 Shell**（default login shell），是用户登录系统时默认使用的 Shell。
+**Interactive Shell**（交互 Shell），就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 shell。
 
-### 修改默认交互 Shell
+## Login Shell
 
-如果用户登录后，命令提示符只有一个 `$`，没有其它信息，是因为该用户默认的 Shell 环境为 sh。
+**Login shell** 是用户登录系统时默认使用的 shell 解释器。
 
-- **检查当前默认交互 Shell**：如果显示的是 `/bin/sh`，说明默认交互 Shell 为 sh
+### 修改 Login Shell
+
+- 查看 login shell
 
   ```bash
   echo $SHELL
   ```
 
-- 如果想将交互 Shell 临时修改为 Bash：
+- 如果想将 shell 解释器临时修改为 bash：
 
   ```bash
   bash
   ```
 
-- 如果想将默认交互 Shell 永久修改为 Bash：
+- 如果想将 login shell 永久修改为 bash：
 
   ```bash
   chsh -s /bin/bash jerry
@@ -184,17 +188,17 @@ Shell 传递参数实例！
 
 - 重启终端
 
-- 再次检查当前默认交互 Shell，如果显示的是 `/bin/bash`，说明默认交互 Shell 为 Bash。
+- 再次检查 login shell，如果显示的是 `/bin/bash`，说明  login shell  为 bash。
 
 ## 命令提示符
 
-**命令提示符**（Prompt），广义上指交互 Shell 的整行提示符文本，如 `user@host:~$`。
+**命令提示符**（Prompt），广义上指交互 shell 的整行提示符文本，如 `user@host:~$`。
 
 **启动脚本文件**：简单理解为命令提示符的配置文件。
 
-## 修改命令提示符
+### 修改命令提示符
 
-可以通过修改交互 Shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 Shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
+可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
 
 1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
 
@@ -259,6 +263,53 @@ Shell 传递参数实例！
     ```
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
+
+## 查看系统中的 Shell 解释器
+
+- **查看 login shell**：如果显示的是 `/bin/sh`，说明 login shell 为 sh
+
+  ```bash
+  echo $SHELL
+  ```
+
+- 查看系统允许作为 `login shell` 的 shell 解释器，这个文件就是“合法登录 shell 白名单”，`chsh` 只允许切到该文件里的路径。以 Ubuntu 为例：
+
+  ```bash
+  cat /etc/shells
+  ```
+
+  ```
+  # /etc/shells: valid login shells
+  /bin/sh
+  /usr/bin/sh
+  /bin/bash
+  /usr/bin/bash
+  /bin/rbash
+  /usr/bin/rbash
+  /usr/bin/dash
+  /usr/bin/tmux
+  ```
+
+- 查看系统中是否装了以下 shell 解释器，以 Ubuntu 为例：
+
+  ```bash
+  for s in bash zsh fish dash ksh tcsh csh ash; do
+    command -v $s && $s --version 2>&1 | head -1
+  done
+  ```
+  
+  ```
+  /usr/bin/bash
+  GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+  /usr/bin/dash
+  dash: 0: Illegal option --
+  ```
+  
+  > [!CAUTION]
+  >
+  > 虽然有些系统中的输出会有 `/bin/sh`，但这未必是真的 sh 解释器，也许它会软连接至 `/bin/bash`。
+
+
 
 # 变量
 

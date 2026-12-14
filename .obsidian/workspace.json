@@ -111,8 +111,24 @@
               "icon": "lucide-file",
               "title": "zsh"
             }
+          },
+          {
+            "id": "ebb28bb6121bb008",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "bash.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "bash"
+            }
           }
-        ]
+        ],
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -146,7 +162,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "git",
+                "query": "markd",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -170,8 +186,7 @@
               "title": "书签"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -191,7 +206,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "vmware-workstation.md",
+                "file": "zsh.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -265,12 +280,14 @@
       "bases:新建数据库": false
     }
   },
-  "active": "b7f8989d35ed3ef0",
+  "active": "fd3e7722ab194457",
   "lastOpenFiles": [
-    "shell.md",
-    "linux.md",
+    "bash.md",
     "zsh.md",
+    "macos.md",
+    "shell.md",
     "vmware-workstation.md",
+    "linux.md",
     "assets/image-20261214052056883.png",
     "assets/image-20261214033943493.png",
     "assets/image-20261214033638440.png",
@@ -280,7 +297,6 @@
     "xcode.md",
     "macports.md",
     "anaconda.md",
-    "macos.md",
     "chocolatey.md",
     "node-js.md",
     "其它格式未转换/claude-code/CLAUDE.md",
@@ -300,7 +316,6 @@
     "qemu.md",
     "assets/image-20261208193733779.png",
     "卫大仑交易法.md",
-    "电子产品.md",
     "assets/git-flow.svg",
     "assets/image-20261204153746248.png",
     "assets/未确认 23208.crdownload",
