@@ -183,7 +183,7 @@ Shell 传递参数实例！
 - 如果想将 login shell 永久修改为 bash：
 
   ```bash
-  chsh -s /bin/bash jerry
+  chsh -s /bin/bash
   ```
 
 - 重启终端

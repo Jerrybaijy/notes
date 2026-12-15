@@ -128,7 +128,7 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -206,7 +206,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "zsh.md",
+                "file": "shell.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -280,10 +280,10 @@
       "bases:新建数据库": false
     }
   },
-  "active": "fd3e7722ab194457",
+  "active": "fc29e7929ce22b2e",
   "lastOpenFiles": [
-    "bash.md",
     "zsh.md",
+    "bash.md",
     "macos.md",
     "shell.md",
     "vmware-workstation.md",
