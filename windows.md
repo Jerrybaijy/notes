@@ -18,7 +18,7 @@ tags:
   - GitBash：`/c/Users/jerry` 或 `c:/Users/jerry`
 
 - **路径分隔符**：PowerShell 默认支持反斜杠 `\`，但绝大多数时候也支持正斜杠 `/`
-- 其它详见 [Shell 笔记](shell.md#路径)
+- 其它详见 [Shell Command Language](shell-command-language.md#路径)
 
 ## 包管理器
 

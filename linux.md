@@ -131,7 +131,7 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 # 特殊目录
 
-- Linux 目录的常用操作详见 [Shell 笔记](shell.md#路径)
+- Linux 目录的常用操作详见 [Shell Command Language](shell-command-language.md#路径)
 - **Linux 目录结构**：`/Home/USER_NAME/...`
 - **Linux Home 目录（区别于 Windows）**
   - **Linux**：`/Home`
