@@ -32,7 +32,7 @@ tags:
 
 | 类型                    | 本质                       | 例子                                 | 特点                                                         |
 | ----------------------- | -------------------------- | ------------------------------------ | ------------------------------------------------------------ |
-| **Shell 内置命令**      | 代码就在 shell 程序内部    | `cd`、`echo`、`pwd`、`alias`、`exit` | 不产生新进程，速度最快，`cd` 必须是内建（否则改不了父进程工作目录） |
+| **Shell 内建命令**      | 代码就在 shell 程序内部    | `cd`、`echo`、`pwd`、`alias`、`exit` | 不产生新进程，速度最快，`cd` 必须是内建（否则改不了父进程工作目录） |
 | **外部命令 / 独立程序** | 磁盘上一个独立的可执行文件 | `ls`、`grep`、`sed`、`awk`、`cat`    | 有独立路径（如 `/bin/ls`），通过 fork+exec 运行              |
 | **Shell 关键字/函数**   | 语法或用户定义             | `if`、`for`、自定义函数              | 属于 shell 语法层面                                          |
 
@@ -46,8 +46,8 @@ tags:
 2. [**System Interfaces**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xsh.html)（系统接口）：C 语言 API，例如 `open`、`read`、`write`、`fork`、`pthread`、信号、文件、进程、时间等；
 3. [**Shell & Utilities**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)（Shell 和工具）：标准 sh 脚本语义、`ls`、`grep`、`awk` 等常用命令行为；
     1. [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html)
-    2. [Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)（Shell 命令语言）：语法
-    3. [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)（工具）：工具命令，包含 **shell 内置命令**和**外部程序**
+    2. [Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)（Shell 命令语言）：包含**语法**、**特殊 Shell 内建命令**...
+    3. [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)（工具）：独立命令，包含**普通 Shell 内建命令**和**外部命令**
 4. [**Rationale**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)（理由）：说明设计理由。
 
 其它链接：
@@ -311,7 +311,47 @@ Shell 传递参数实例！
 |    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
 |    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
 
+## 脚本其它
+
+创建并进入目录
+
+```bash
+DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
+```
+
+# 路径
+
+## 路径符号
+
+| 符号 |      名称      |                       备注                        |
+| :--: | :------------: | :-----------------------------------------------: |
+| `/`  |   路径分隔符   |                                                   |
+| `/`  |     根目录     |                                                   |
+| `~`  |    用户目录    | 绝对路径 `/home/<username>`<br />环境变量 `$HOME` |
+| `.`  |    当前目录    |         大多数情况都可以省略当前目录路径          |
+| `..` |    上级目录    |                                                   |
+| `-`  | 上一次工作目录 |                                                   |
+
+## 路径中的特殊字符
+
+如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
+
+- 使用转义字符 `\` 进行转义
+
+    ```bash
+    # 使用反斜杠 \ 转义
+    cd /media/jerry/VMware\ Tools
+    ```
+
+- 使用边界标记
+
+    ```bash
+    # 使用引号标记
+    cd '/media/jerry/VMware Tools'
+    ```
+
 # 相关条目
 
 - [Shell Command Language](shell-command-language.md)
 - [Shell Commands](shell-commands.md)
+

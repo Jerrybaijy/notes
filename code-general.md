@@ -62,7 +62,7 @@ tags:
   - **构造函数名**：首字母大写，例 `Person`。
   - **对象名**：小驼峰，例 `maxLength`。
   - **环境变量**：大蛇形，例 `MAX_LENGTH`。
-  - **占位符**：大蛇形
+  - [**占位符**](computer.md#占位符)：连字符小写，尖括号包围，例 `<my-placeholder>`。
   - **接口名**：大驼峰，例 `MyInterface`。
   - **包名**：全部使用小写字母，多个单词之间用点号分隔，如 `com.example.myapp`。
 

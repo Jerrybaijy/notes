@@ -36,6 +36,18 @@ tags:
 
 - 以 `.` 开头的文件和目录为隐藏文件
 
+# 路径
+
+| 符号 |      名称      |                             备注                             |
+| :--: | :------------: | :----------------------------------------------------------: |
+|      |  文件名大小写  | **敏感**：Linux、Unix、Android、iOS<br />**不敏感**：Windows、macOS |
+| `/`  |   路径分隔符   | `/`：Linux、Unix、Windows、macOS、Android、IOS、URL 等都支持<br />`\`：仅 Windows PowerShell 支持，且为默认 |
+| `/`  |     根目录     | Unix-like：`/home/<username>`<br />Windows PowerShell ：当前磁盘分区根目录，如 `C:\`<br />Windows GitBash 特殊 |
+| `~`  |    用户目录    | Unix-like：`/home/<username>`<br />Windows：`C:\Users\<username>`<br />环境变量 `$HOME` |
+| `.`  |    当前目录    | Unix-like：支持<br />Windows GitBash：支持<br />Windows PowerShell：支持 |
+| `..` |    上级目录    | Unix-like：支持<br />Windows GitBash：支持<br />Windows PowerShell：支持 |
+| `-`  | 上一次工作目录 | Unix-like：支持<br />Windows GitBash：支持<br />Windows PowerShell：不支持 |
+
 # 通配符
 
 ## 概述
@@ -69,11 +81,13 @@ tags:
 
 **占位符**（Placeholder）是一种**临时表示**的符号或文本，用于占据待输入的字符位置。
 
-各种环境的占位符风格并不绝对统一，个人按以下习惯进行书写：
+各种环境的占位符风格并不绝对统一，个人按 `<my-placeholder>` 进行书写：
 
-- 一般情况：`<container_name>`
-- Shell 脚本或环境变量：`$DOCKER_HUB_TOKEN`
-- 可选参数：`[option]`
+- 尖括号包围
+- 全小写
+- 多个单词使用连字符 `-`
+- 可选参数使用 `[]` 包围：`[option]`
+- 多个可选参数使用 `|` 分隔：`[option1 | option2]`
 
 # Unicode 字符
 

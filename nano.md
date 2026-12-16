@@ -10,7 +10,7 @@ tags:
 
 # Overview
 
-**nano** 是 Linux 和类 Unix 系统中最易上手的**命令行文本编辑器**。
+**nano** 是 Unix-like 系统中最易上手的**命令行文本编辑器**，它不是 [POSIX 标准工具](<shell-commands.md#POSIX 标准命令>)。
 
 ```bash
 nano <file>

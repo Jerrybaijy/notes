@@ -11,25 +11,7 @@ tags:
 
 > [Windows Docs](https://support.microsoft.com/zh-cn/windows)
 
-## 路径
-
-- **目录结构**：`C:\Users\jerry`
-  - PowerShell：`C:\Users\jerry`
-  - GitBash：`/c/Users/jerry` 或 `c:/Users/jerry`
-
-- **路径分隔符**：PowerShell 默认支持反斜杠 `\`，但绝大多数时候也支持正斜杠 `/`
-- 其它详见 [Shell Command Language](shell-command-language.md#路径)
-
-## 包管理器
-
-- **winget**：Windows 原生，和手动安装软件的区别就是不用一直点下一步，静默安装。
-- [**Scoop**](scoop.md)
-  - 社区维护
-  - **不污染系统**：默认安装在用户目录（`~/scoop`）绿色版本便携，不产生注册表，卸载干净。
-  - 专注于开发者工具。
-- [**Chocolatey**](chocolatey.md)：社区维护，历史最悠久。
-
-# 快捷键
+# Shortcut Keys
 
 ## 系统
 
@@ -486,6 +468,23 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 
 # 目录
 
+## 路径
+
+与其它系统对比见[路径对比](computer.md#路径)
+
+| 符号  |        名称        |                             备注                             |
+| :---: | :----------------: | :----------------------------------------------------------: |
+|       |    文件名大小写    |                            不敏感                            |
+|  `\`  |     路径分隔符     |               PowerShell 默认 `\`，也支持 `/`                |
+|  `\`  | 当前磁盘分区根目录 | 默认 `\`，也支持 `/`<br />GitBash 仅支持 `/`，为 Git Bash 的虚拟根目录 |
+| `C:\` |     C 盘根目录     |                     GitBash 也支持 `/c`                      |
+|  `~`  |      用户目录      |     绝对路径 `C:\Users\<username>`<br />环境变量 `$HOME`     |
+|  `.`  |      当前目录      |               大多数情况都可以省略当前目录路径               |
+| `..`  |      上级目录      |                                                              |
+|  `-`  |   上一次工作目录   |    Windows GitBash：支持<br />Windows PowerShell：不支持     |
+
+## C 盘常见目录
+
 <!-- prettier-ignore -->
 
 | 目录路径 | 说明 |
@@ -498,8 +497,8 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 | `C:\Program Files (x86)` | 32位应用程序默认安装目录，兼容32位软件 |
 | `C:\ProgramData` | 程序公共配置和缓存数据，默认隐藏，所有用户共享 |
 | `C:\Users` | 用户数据目录，包含桌面、文档、下载等个人文件夹 |
-| `C:\Users\用户名\Desktop` | 当前用户桌面文件位置，快速访问常用文件 |
-| `C:\Users\用户名\Downloads` | 浏览器与应用默认下载位置，保存所有下载文件 |
+| `C:\Users\<username>\Desktop` | 当前用户桌面文件位置，快速访问常用文件 |
+| `C:\Users\<username>\Downloads` | 浏览器与应用默认下载位置，保存所有下载文件 |
 | `C:\Documents and Settings` | 旧版用户目录，Win7后指向Users，仅作兼容 |
 | `C:\System Volume Information` | 系统还原点与卷信息，默认无权限访问，用于系统恢复 |
 | `C:\Recovery` | 系统修复与恢复环境文件，用于Windows恢复环境(WinRE) |
@@ -1008,3 +1007,10 @@ reg delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" 
 ## Windows Hello
 
 关闭 Windows Hello：`设置` > `账户` > `登录选项` > `为了提高安全性，仅允许对此设备上的 Microsoft 账户使用 Windows Hello 登录(推荐)`
+
+# 相关条目
+
+- **包管理器**
+    - **winget**：Windows 原生，和手动安装软件的区别就是不用一直点下一步，静默安装。
+    - [**Scoop**](scoop.md)：社区维护
+    - [**Chocolatey**](chocolatey.md)：社区维护

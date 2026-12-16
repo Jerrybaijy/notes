@@ -7,9 +7,7 @@ tags:
   - markdown
 ---
 
-# Typora
-
-## Typora 概述
+# Overview
 
 [**Typora**](https://typora.io/) 是一款 Markdown 编辑器，结合了 Markdown 编辑和实时预览功能。Typora 采用 _所见即所得_ 模式，意味着你在编辑 Markdown 文件时，实时看到渲染后的效果。
 
@@ -25,18 +23,18 @@ tags:
 >
 > 本地参考文件：C:\Program Files\Typora\resources\Docs
 
-## 环境搭建
+# Install
 
-- [官网下载安装 Typora](https://typora.io/)
+[官网下载安装 Typora](https://typora.io/)
 
-### 配置服务器
+## 配置服务器
 
 - **服务器**：无论激活还是使用，都应使用**国内服务器**。
 - **路径**：`File` - `Preferences` - `General` - `Use Typora server in China`
 - **E-mail**：3933
 - **激活码**：QFW7SN-VHN2CC-SU7UJ5-XJ5S3S
 
-### 偏好设置
+## 偏好设置
 
 - `文件` - `偏好设置`
 - **文件**
@@ -61,15 +59,15 @@ tags:
 
   ![image-20260603135828284](assets/image-20260603135828284.png)
 
-### 其它设置
+## 其它设置
 
 - **单换行符**：`编辑` - `空格与换行` - 取消 `保留单换行符`
 
-### 主题设置
+## 主题设置
 
 将代码仓库中所有主题文件（夹）复制到[主题目录](C:\Users\jerry\AppData\Roaming\Typora\themes)。
 
-# 快捷键
+# Shortcut Keys
 
 ## 快捷键列表
 
@@ -117,17 +115,17 @@ tags:
 
 # Markdown
 
-Markdown 的语法因不同的解析器或编辑器而异，Typora 使用 [GitHub Flavored Markdown](markdown.md#GFM)。
+## 扩展
+
+[Markdown](markdown.md) 的语法因不同的解析器或编辑器而异，Typora 使用 [GitHub Flavored Markdown](markdown.md#GFM)。
 
 > [Typora 中 Markdown 语法](https://support.typoraio.cn/zh/Markdown-Reference/)：`帮助` > `Markdown Reference`
 
-Typora 仅支持 GFM 中的围栏代码块。不支持 Markdown 中的原始代码块。
-
 # HTML
 
-此部分是 [Typora 对 HTML 特殊渲染](https://support.typora.io/HTML/)的说明。
+Typora 支持大部分 [HTML](html.md) 元素。
 
-Typora 支持大部分 HTML 元素。
+此部分是 [Typora 对 HTML 特殊渲染](https://support.typora.io/HTML/)的说明。
 
 ## HTML 块
 
@@ -783,6 +781,16 @@ Typora 支持使用 HTML 注释的方法对内容注释，在 Typora 中可见�
 | 主要浅色 |          |  `#2d333b`  |
 |   文本   |          |  `#adbac7`  |
 |   代码   |          | `#ffffff1a` |
+
+# 围栏代码块
+
+Typora 仅支持 [GFM](markdown.md#GFM) 中的[围栏代码块](markdown.md#围栏代码块)。不支持原生 [Markdown](markdown.md) 中的[缩进代码块](markdown.md#缩进代码块)。
+
+> [围栏代码块](https://support.typoraio.cn/Code-Fences/)
+
+## 语言支持
+
+> [围栏代码块中的语言支持](https://support.typoraio.cn/Code-Fences-Language-Support/)
 
 # 图片
 

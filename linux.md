@@ -129,15 +129,13 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 - 最后，使用 `dpkg` 离线安装本地 `deb` 包，手动处理依赖，手动更新升级。
 
-# 特殊目录
+# 路径
 
-- Linux 目录的常用操作详见 [Shell Command Language](shell-command-language.md#路径)
-- **Linux 目录结构**：`/Home/USER_NAME/...`
-- **Linux Home 目录（区别于 Windows）**
-  - **Linux**：`/Home`
-  - **Windows**：`/c/Users/USER_NAME`
+- **文件名大小写**：敏感
+- 其它详见 [Shell 路径](shell.md#路径)
+- 与其它系统对比见[路径对比](computer.md#路径)
 
-# Ubuntu 快捷键
+# Ubuntu Shortcut Keys
 
 <!-- prettier-ignore -->
 | 操作 | 快捷键 |

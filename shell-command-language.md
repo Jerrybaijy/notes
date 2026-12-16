@@ -44,48 +44,20 @@ echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
 
 ## 环境变量
 
-使用 `export` 关键字将变量提升为环境变量。仅在当前的 **Shell 会话**（或当前终端窗口）及其派生出的子进程中有效。
-
-```bash
-export PATH="/usr/local/bin:$PATH"
-```
-
-### 用户名和密码
-
-避免在历史记录 (Shell History) 或脚本中直接暴露敏感的用户名和 Token。虽然它们不是永久的，但对于单次会话中的多次操作非常实用。
-
-以下是一个 Helm 登录 GitLab Container Registry 的示例：
-
-**慎用！！！第一次用就导致网页端无法登录！！！**
-
-- 设置环境变量
-
-    ```bash
-    export GL_USERNAME="<Your_GitLab_Username>"
-    export GL_TOKEN="<Your_Personal_Access_Token>"
-    ```
-
-- 使用环境变量
-
-    ```bash
-    helm registry login registry.gitlab.com \
-      --username "${GL_USERNAME}" \
-      --password-stdin <<< "${GL_TOKEN}"
-    # 如果您没有使用环境变量，您可以直接输入：
-    # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
-    # (然后会提示您输入密码/PAT)
-    ```
+> [`export`](<shell-commands.md#`export`>)
 
 # 数据类型
 
 ## String
+
+### 边界标记
 
 Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引号，也可以用双引号，也可以不用引号。
 
 - **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
 
     ```bash
-    # 在字符串中引用变量
+    # 引用变量
     NAME="World"
     echo "Hello, ${NAME}!" # Hello, World!
     
@@ -100,6 +72,21 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
     echo 'Hello, ${NAME}!' # Hello, ${NAME}!
     ```
 
+### 转义
+
+在 Shell 中可以使用转义字符 `\` 对**不以单引号为边界标记**的字符串中的内容进行转义。
+
+```sh
+# 转义双引号字符串中的双引号
+echo "Hello, \"World\"!" # Hello, "World"!
+
+# 转义无边界标记字符串中的双引号
+echo Hello, \"World\"! # Hello, "World"!
+
+# 不能转义单引号字符串中的双引号
+echo 'Hello, \"World\"!' # Hello, \"World\"!
+```
+
 ## Array
 
 > [Shell 数组](https://www.runoob.com/linux/linux-shell-array.html)
@@ -107,141 +94,6 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
 # 运算符
 
 > [Shell 运算符](https://www.runoob.com/linux/linux-shell-basic-operators.html)
-
-# 目录
-
-## 目录命令
-
-```bash
-# 进入目录
-cd $DIR
-# 创建目录
-mkdir $DIR/$FOLDER_NAME
-# 创建并进入目录
-DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
-# 删除空目录
-rmdir $DIR/$FOLDER_NAME
-# 删除非空目录
-rm -r $DIR/$FOLDER_NAME
-# 列出目录内容
-ls [-al] # -al列出隐藏内容
-```
-
-## 创建目录
-
-```bash
-# 创建 b 目录（必须有 a）
-mkdir a/b
-
-# 递归创建缺失的目录（缺哪个创建哪个）
-mkdir -p a/b
-
-# 创建多个目录：a 和 b
-mkdir a b
-```
-
-# 路径
-
-- **命令**：`cd`
-    - Linux：`cd /Home/$USER_NAME`
-    - Windows：`cd C:/Users/$USER_NAME`
-- **分隔符**
-    - `/`：Linux、Unix、Windows、macOS、Android、IOS、URL 等都支持
-    - `\`：仅 Windows PowerShell 支持，且为默认
-- **大小写敏感**
-    - 敏感：Linux、Unix、Android、iOS
-    - 不敏感：Windows、macOS
-- **路径符号**
-    - 显示当前工作目录的绝对路径：`pwd`
-    - 根目录：
-        - Linux：`cd /`
-        - Windows PowerShell（也支持 `/`）
-            - `cd \`（当前磁盘根目录）
-            - `cd C:\`（C 盘根目录）
-        - Windows GitBash
-            - `cd /`（Git Bash 的虚拟根目录）
-            - `cd /c`（C 盘根目录）
-
-    - User 目录：
-        - Linux：`cd ~` 或 `home/用户名`
-        - Windows：`cd ~` 或 `cd /c/Users/jerry` 或 `cd $HOME`
-
-    - 当前目录：`cd .` （在当前目录操作可省略路径）
-    - 上级目录：`cd ..`
-    - 上一次工作目录：`cd -`
-
-- **引用文件**
-    - 上级：`../my-image.jpg`
-    - 同级：`./my-image.jpg` 或 `my-image.jpg`（基于当前目录的相对路径可省略 `./`）
-    - 子目录：`./subdirectory/my-image.jpg` 或 `subdirectory/my-image.jpg`
-
-## 路径中的特殊字符
-
-如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
-
-- 使用转义字符 `\` 进行转义
-
-    ```bash
-    # 使用反斜杠 \ 转义
-    cd /media/jerry/VMware\ Tools
-    ```
-
-- 使用边界标记
-
-    ```bash
-    # 使用引号标记
-    cd '/media/jerry/VMware Tools'
-    ```
-
-# 文件
-
-## 文件基础
-
-- **基础命令**
-
-    ```bash
-    # 查看文件
-    cat $FILE
-    # 创建文件
-    touch $FILE
-    # 编辑文件
-    nano $FILE
-    vim $FILE
-    # 删除文件
-    rm $FILE
-    # 复制文件
-    cp $FILE $DES_PATH
-    ```
-
-- **文本搜索**
-
-    ```bash
-    grep $CONTENT
-    ```
-
-- 替换
-
-    ```bash
-    sed -i 's/SOURCE_CONTENT/NEW_CONTENT/g' 'PATH/FILE'
-    # e.g.
-    sed -i 's/aaa/bbb/g' './html.py' # 将当前目录下的html.py文件中的aaa替换成bbb
-    ```
-
-- 快速向文件添加内容
-
-    ```bash
-    echo "[CONTENT]" > [FILE]
-    # e.g.
-    echo "Hello World!" > demo.txt
-    ```
-
-- 查找文件
-
-    ```bash
-    find PATH OPTION COMMAND
-    # e.g.
-    find . -name jquery* -print # 查找当前目录下所有文件名以jquery开头的文件，并打印路径
-    ```
 
 # 管道符
 
@@ -373,10 +225,3 @@ frontend/{public/{static/{css,js,images},favicon.ico},src/{components,hooks,page
 backend/{app/{api,models,config,logs},src,requirements.txt} \
 db/{sql,migrations,backup}
 ```
-
-# 转义字符
-
-在 Shell 中可以使用转义字符 `\` 对以下字符串进行转义：
-
-- 不适用引号的字符串
-- 使用双引号的字符串
