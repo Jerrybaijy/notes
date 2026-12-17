@@ -2,16 +2,19 @@
 title: word
 author: Jerry.Baijy
 tags:
-  - dev
   - software
-  - 办公
+  - office
+  - microsoft-office
+  - microsoft
 ---
 
-# Word 基础
+# Overview
 
-## 环境搭建
+**Microsoft Word** 是 Microsoft 开发的办公软件，是 [Microsoft Office](microsoft-office.md) 的一部分。
 
-- 详见 `Windows笔记` 中的 `安装Office`。
+# Install
+
+> [Microsoft Office Install](microsoft-office.md#Install)
 
 # 格式
 
@@ -294,9 +297,9 @@ word 里的表格的边框需要用笔画。
 
 **页码范围**：8表明打第8页
 
-​ 2.8表明打第2和第8页
+ 2.8表明打第2和第8页
 
-​ 2-8表明打第2至第8页
+ 2-8表明打第2至第8页
 
 竖排文字：格式——文字方向，这个适用于表格。如果想在文本里输入竖排文字，用文本框会比较好
 

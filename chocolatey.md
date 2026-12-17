@@ -1,5 +1,5 @@
 ---
-title: win-chocolatey
+title: chocolatey
 author: Jerry.Baijy
 tags:
   - dev
@@ -9,7 +9,7 @@ tags:
 
 # Overview
 
-**Chocolatey** 是一个功能强大的 Windows 包管理器。
+**Chocolatey** 是一个功能强大的 [Windows](windows.md) 包管理器。
 
 # Install
 

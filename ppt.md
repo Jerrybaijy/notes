@@ -2,16 +2,19 @@
 title: ppt
 author: Jerry.Baijy
 tags:
-  - dev
+  - office
   - software
-  - 办公
+  - microsoft-office
+  - microsoft
 ---
 
-# PPT 基础
+# Overview
 
-## 环境搭建
+**Microsoft PowerPoint** 是 Microsoft 开发的办公软件，是 [Microsoft Office](microsoft-office.md) 的一部分。
 
-- 详见 `Windows笔记` 中的 `安装Office`。
+# Install
+
+> [Microsoft Office Install](microsoft-office.md#Install)
 
 # 其它
 

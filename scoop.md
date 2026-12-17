@@ -29,7 +29,7 @@ Scoop 的设计哲学是**“轻量、绿色、非侵入式”**。
 
   ```powershell
   # PowerShell 临时授权
-  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  Set-ExecutionPolicy Bypass -Scope Process
 
   # 安装
   irm get.scoop.sh | iex
@@ -39,7 +39,7 @@ Scoop 的设计哲学是**“轻量、绿色、非侵入式”**。
 
   ```bash
   # 查看版本
-  scoop --version
+  scoop -v
   # 查看已安装软件
   scoop list
   ```
@@ -63,20 +63,21 @@ rm -rf ~/scoop
   scoop bucket add dorado https://github.com/chawyehsu/dorado.git
   ```
 
+- 搜索软件
+
+  ```bash
+  scoop search <app-name>
+  ```
+  
 - 安装软件
 
   ```bash
-  scoop install qqmusic
+  scoop install <app-name>
   ```
 
 # Bucket
 
-建议你的 Scoop 桶组合保持在3-4个即可，太多会影响 `scoop search` 的速度：
-
-1. **`main`**: 核心开发工具（默认已装）。
-2. **`extras`**: 国外桌面软件。
-3. **`scoopcn`**: **核心推荐**，搞定所有国产软件。`scoop bucket add scoopcn https://github.com/scoopcn/scoopcn.git`
-4. **`dorado`**: 可选，如果你在 `scoopcn` 里找不到某个软件，这里通常有惊喜。
+建议 Scoop 桶组合保持在3-4个即可，太多会影响 `scoop search` 的速度。
 
 ```bash
 # 添加
@@ -85,3 +86,13 @@ scoop bucket add scoopcn https://github.com/scoopcn/scoopcn.git
 
 scoop bucket list
 ```
+
+| Bucket   | 来源                                      | 地区                                         | 添加命令                                           | 用途                                 |
+| :------- | :------------------------------------------------- | :----------------------------------- | ------------------------------------ | ------------------------------------ |
+| `main`   | 官方 | 国外 | `scoop bucket add main` | 默认主仓库，开发工具、命令行软件为主 |
+| `extras` | 官方                        | 国外                        | `scoop bucket add extras`                          | 官方扩展库，大量 GUI 软件、常用工具  |
+| `scoopcn`     | 第三方 | 国内 | `scoop bucket add scoopcn https://gitee.com/scoop-installer/scoopcn` | 国内软件镜像 / 合集，如 WPS、腾讯会议、向日葵等     |
+| `dorado`      | 第三方 | 国内 | `scoop bucket add dorado https://github.com/chawyehsu/dorado` | 中文用户维护，收录大量国内常用软件、绿色版 / 便携版 |
+| `scoopet`     | 第三方 | 国内 | `scoop bucket add scoopet https://github.com/ivaquero/scoopet` | 学术科研、办公、国产软件等                          |
+| `scoop-zapps` | 第三方 | 国内 | `scoop bucket add scoop-zapps https://gitee.com/scoop-installer/scoop-zapps` | 国产软件、工具、便携应用合集                        |
+| `Extras-CN`   | 第三方 |  | `scoop bucket add Extras-CN https://github.com/Scoopforge/Extras-CN` | 面向中文用户的 Extras 扩展库                        |

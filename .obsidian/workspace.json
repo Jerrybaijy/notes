@@ -38,6 +38,21 @@
             }
           },
           {
+            "id": "d855e49ef3bdfff8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "shell-commands.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "shell-commands"
+            }
+          },
+          {
             "id": "82d0b3f753cc0123",
             "type": "leaf",
             "state": {
@@ -53,22 +68,22 @@
             }
           },
           {
-            "id": "d855e49ef3bdfff8",
+            "id": "268bedc97c553c2b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "shell-commands.md",
+                "file": "powershell.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "shell-commands"
+              "title": "powershell"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -102,7 +117,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "code",
+                "query": "python",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -147,7 +162,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "shell-command-language.md",
+                "file": "powershell.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -223,10 +238,23 @@
   },
   "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
+    "my-dock-finder.md",
+    "wallpaper-engine.md",
+    "rainmeter.md",
+    "revo-uninstaller.md",
+    "nexus.md",
+    "translucent-tb.md",
+    "microsoft-office.md",
     "windows.md",
-    "shell.md",
-    "shell-command-language.md",
     "shell-commands.md",
+    "ppt.md",
+    "excel.md",
+    "word.md",
+    "pandoc.md",
+    "winget.md",
+    "chocolatey.md",
+    "shell-command-language.md",
+    "shell.md",
     "sql.md",
     "dev-ops.md",
     "code-general.md",
@@ -236,24 +264,11 @@
     "crypto.md",
     "zsh.md",
     "macos.md",
-    "vmware-workstation.md",
     "assets/image-20261214052056883.png",
     "assets/image-20261214033943493.png",
     "assets/image-20261214033638440.png",
-    "homebrew.md",
-    "xcode-clt.md",
-    "xcode.md",
-    "macports.md",
-    "anaconda.md",
-    "chocolatey.md",
-    "node-js.md",
-    "其它格式未转换/claude-code/CLAUDE.md",
-    "azcopy.md",
-    "github.md",
     "assets/image-20261211015001743.png",
     "assets/image-20261211014906933.png",
-    "everything.md",
-    "github-cli.md",
     "assets/image-20261209220344036.png",
     "assets/image-20261209214959994.png",
     "assets/image-20261208193733779.png",

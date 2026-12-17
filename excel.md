@@ -2,15 +2,21 @@
 title: excel
 author: Jerry.Baijy
 tags:
-  - dev
-  - 办公
+  - software
+  - office
+  - microsoft-office
+  - microsoft
 ---
 
-# Excel 基础
+# Overview
 
-## 环境搭建
+**Microsoft Excel** 是 Microsoft 开发的办公软件，是 [Microsoft Office](microsoft-office.md) 的一部分。
 
-- 详见 `Windows笔记` 中的 `安装Office`。
+# Install
+
+> [Microsoft Office Install](microsoft-office.md#Install)
+
+# 基础
 
 ## 工作界面
 

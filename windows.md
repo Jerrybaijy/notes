@@ -2,14 +2,18 @@
 title: windows
 author: Jerry.Baijy
 tags:
-  - dev
   - os
   - windows
+  - microsoft
 ---
 
 # Overview
 
-> [Windows Docs](https://support.microsoft.com/zh-cn/windows)
+**Windows** 是 Microsoft 开发的操作系统。
+
+> [Windows Support](https://support.microsoft.com/zh-cn/windows)：普通用户
+>
+> [Windows Learn](https://learn.microsoft.com/zh-cn/windows/)：技术文档
 
 # Shortcut Keys
 
@@ -320,6 +324,7 @@ KMS 是一种通过本地服务器管理激活的方式，通常用于企业环�
   ```
 
   **在以上代码中**：
+
   - 密钥为：[微软官方产品密钥（半年）专业版](https://learn.microsoft.com/zh-cn/windows-server/get-started/kms-client-activation-keys?tabs=server2025%2Cwindows1110ltsc%2Cversion1803%2Cwindows81)
   - KMS 服务器为非官方
 
@@ -429,43 +434,6 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 
 - 电话激活获取 `激活 ID`，然后输入即可激活。
 
-# 还原点
-
-- **注意**
-  - 还原点只是对系统配置的保存，并不是对 C 盘文件的保存
-  - 系统会定期覆盖最前面的还原点
-
-## 创建还原点
-
-- 创建还原点准备
-  - 在敏感操作之前最好创建还原点
-  - 在磁盘管理中清除系统垃圾
-  - 重启电脑
-
-- 开始图标 > 右键 > 系统 > 系统保护 > 选择 C 盘 > 配置
-
-  ![image-20231214143238980](assets/image-20231214143238980.png)
-
-- 创建
-  - 创建还原点之前，应该在系统还原中扫描一下受影响的程序，并将它们和 C 盘可用空间标记在新还原点的描述中
-
-    ![image-20231214145650223](assets/image-20231214145650223.png)
-
-## 恢复还原点
-
-- 开始图标 > 右键 > 系统 > 系统保护 > 选择 C 盘 > 系统还原
-- 如果还原至 Typora 授权以前，应取消 Typora 授权
-- 扫描可能因为还原受影响的软件，以便还原以后再次安装（仅供参考，以还原点描述为准）
-
-  ![image-20231214150307485](assets/image-20231214150307485.png)
-
-  ![image-20231214150505681](assets/image-20231214150505681.png)
-
-- 恢复系统至还原点
-- 还原后的操作
-  - 如果对还原以后的效果不满意，可撤销还原。
-  - 如果满意，可再次安装受影响的软件，重新安装软件需要重新登录，但不需要重新配置。
-
 # 目录
 
 ## 路径
@@ -505,50 +473,68 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 | `C:\Boot` | 系统引导和启动配置文件，包含启动加载器和BCD设置 |
 | `C:\Temp` | 系统临时文件目录，可安全清理，重启后可能自动清空 |
 
-# 安装 Office
+# 还原点
 
-## 正常安装
+- **注意**
+    - 还原点只是对系统配置的保存，并不是对 C 盘文件的保存
+    - 系统会定期覆盖最前面的还原点
 
-- `设置` > `账户` > `查看产品详细信息` > 跳转到网页 `Windows 账户` > `订阅`
+## 创建还原点
 
-  <img src="assets/image-20250223133617559.png" alt="image-20250223133617559" style="zoom:50%;" />
+- 创建还原点准备
 
-- 下载 `Office 安装器` 并运行，系统会自动安装。
-- 安装成功后登录 `Windows 账户` 可自动激活。
-- 验证激活：`任一 Office 软件` > `文件` > `更多` > `账户`。
+    - 在敏感操作之前最好创建还原点
+    - 在磁盘管理中清除系统垃圾
+    - 重启电脑
 
-## 激活码激活
+- 开始图标 > 右键 > 系统 > 系统保护 > 选择 C 盘 > 配置
 
-- [网上下载](https://www.123pan.com/s/XYTUVv-4ejLH.html) Office 的 ISO 文件，或者网盘下载。
-  - cn_office_professional_plus_2019_x86_x64_dvd_5e5be643.iso（Office 专业增强版2019）
+    ![image-20231214143238980](assets/image-20231214143238980.png)
 
-- 直接双击安装 Office
-- 安装完成以后，在开始菜单里打开一个 word，输入激活码即可激活。
-  - Office 专业增强版2019秘钥：XT9KH-CNYTP-MGJXH-3B7GW-RYBCT，拼多多12元购买，本台式机无限重装。
+- 创建
 
-- 如果激活没成功，出现以前激活的版本，比如2016，应 Office Tool Plus 工具卸载清理，然后电话激活。
+    - 创建还原点之前，应该在系统还原中扫描一下受影响的程序，并将它们和 C 盘可用空间标记在新还原点的描述中
 
-## [Office Tool Plus](https://otp.landian.vip/zh-cn/) 工具
+        ![image-20231214145650223](assets/image-20231214145650223.png)
 
-- 如果多次安装导致混乱 ，应使用 Office Tool Plus 安装
-- [`官网`](https://otp.landian.vip/zh-cn/) 或者网盘下载 Office Tool Plus，解压放入 D 盘正常软件文件夹。
-- 运行 Office Tool Plus.exe
-- 需要先将之前的 Office 卸载干净
-  - 优先使用控制面板卸载
-  - 如果还是不行，用 Office Tool Plus 里工具箱卸载。
+## 恢复还原点
 
-- 配置安装程序
+- 开始图标 > 右键 > 系统 > 系统保护 > 选择 C 盘 > 系统还原
 
-  ![image-20231211123717950](assets/image-20231211123717950.png)
+- 如果还原至 Typora 授权以前，应取消 Typora 授权
 
-- 点击“开始部署”，下载及安装 Office，全自动安装，2MB/S 网速下耗时大概2小时。
+- 扫描可能因为还原受影响的软件，以便还原以后再次安装（仅供参考，以还原点描述为准）
 
-## 电话激活
+    ![image-20231214150307485](assets/image-20231214150307485.png)
 
-- 地区选“中国”，拨打电话 400-820-3800 激活
-- 下次重装记得把 ID 截图
+    ![image-20231214150505681](assets/image-20231214150505681.png)
 
-  ![微信图片_20231211124449](assets/微信图片_20231211124449.jpg)
+- 恢复系统至还原点
+
+- 还原后的操作
+
+    - 如果对还原以后的效果不满意，可撤销还原。
+    - 如果满意，可再次安装受影响的软件，重新安装软件需要重新登录，但不需要重新配置。
+
+# 环境变量
+
+## 用户变量
+
+在终端执行软件操作时，正常需填写软件路径（如 `C:\...Programs\Python\Python311\python.exe test.py`），为了方便输入，可直接填写 `python test.py`，但前提是必须将 Python 加入系统环境变量，其它软件同理。
+
+具体方法如下：
+
+- 在 Windows 搜索栏输入 `环境变量`，选择 `编辑系统环境变量` > 点击 `环境变量` 按钮。
+- 在 `用户变量` 中选中 `Path`，点击 `编辑` > `新建` > 在输入框填入软件执行文件（.exe）所在文件夹路径 `C:\...Programs\Python\Python311`；
+- 所有窗口点击确定。
+
+## 系统变量
+
+系统在命令行中识别到的变量顺序与此有关
+
+- 在 Windows 搜索栏输入 `环境变量`，选择 `编辑系统环境变量` > 点击 `环境变量` 按钮。
+- 在 `系统变量` 中选中 `Path` 变量，双击编辑。
+- 哪个变量在上面，系统就会先识别哪个。
 
 # 局域网共享
 
@@ -638,15 +624,6 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - 点击 `权限`，选择 `Everyone`，并设置你的权限。
 - 点击 `确定`，并依次点击 `确定` 就可以了。这时局域网中的电脑就可以访问你共享的文件夹了。如果别人在网络中发现了你的电脑名称，直接双击打开就可以看到你共享的文件夹，并根据你分配的权限可以对此文件夹进行读写操作。
 
-# Windows 美化
-
-- **TranslucentTB**：任务栏透明
-- **Nexus**：Dock 栏
-- **MyDockFinder**：更强大的
-- **Rainmeter**：桌面
-- **Steam**：Wallpaper Engine 依赖
-- **Wallpaper Engine**：动态壁纸
-
 # 远程桌面连接
 
 ## Overview
@@ -664,6 +641,14 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - **完整主机名**：如 `computer.fabrikam.com`
 
 **用户名 **：远程计算机上的**账户名**（如 `Administrator`或您的微软账户）
+
+# Windows 美化
+
+- [**TranslucentTB**](translucent-tb.md)：任务栏透明
+- [**Nexus**](nexus.md)：Dock 栏
+- [**MyDockFinder**](my-dock-finder.md)：模仿 macOS
+- [**Rainmeter**](rainmeter.md)：桌面
+- [**Wallpaper Engine**](wallpaper-engine.md)：动态壁纸
 
 # FAQ
 
@@ -683,26 +668,6 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - 接着勾选所有者下的“替换子容器和对象的所有者”，并点击“确定”按钮；
 - 点击确定后，这个时候会弹出 Windows 安全对话框，进行更改所有权；
 - 更改所有权完成后，这个时候就能正常访问“WindowsApps”文件夹了。
-
-## 环境变量
-
-### 用户变量
-
-在终端执行软件操作时，正常需填写软件路径（如 `C:\...Programs\Python\Python311\python.exe test.py`），为了方便输入，可直接填写 `python test.py`，但前提是必须将 Python 加入系统环境变量，其它软件同理。
-
-具体方法如下：
-
-- 在 Windows 搜索栏输入 `环境变量`，选择 `编辑系统环境变量` > 点击 `环境变量` 按钮。
-- 在 `用户变量` 中选中 `Path`，点击 `编辑` > `新建` > 在输入框填入软件执行文件（.exe）所在文件夹路径 `C:\...Programs\Python\Python311`；
-- 所有窗口点击确定。
-
-### 系统变量
-
-系统在命令行中识别到的变量顺序与此有关
-
-- 在 Windows 搜索栏输入 `环境变量`，选择 `编辑系统环境变量` > 点击 `环境变量` 按钮。
-- 在 `系统变量` 中选中 `Path` 变量，双击编辑。
-- 哪个变量在上面，系统就会先识别哪个。
 
 ## 卓越性能
 
@@ -1011,6 +976,10 @@ reg delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" 
 # 相关条目
 
 - **包管理器**
-    - **winget**：Windows 原生，和手动安装软件的区别就是不用一直点下一步，静默安装。
-    - [**Scoop**](scoop.md)：社区维护
-    - [**Chocolatey**](chocolatey.md)：社区维护
+    - [WinGet](winget.md)：Windows 原生
+    - [Scoop](scoop.md)：社区维护
+    - [Chocolatey](chocolatey.md)：社区维护
+- [Microsoft Office](microsoft-office.md)
+- [PowerShell](powershell.md)
+- [Windows Terminal](windows-terminal.md)
+- [PowerToys](power-toys.md)

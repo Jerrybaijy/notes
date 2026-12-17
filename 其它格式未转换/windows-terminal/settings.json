@@ -79,6 +79,10 @@
     // 各个终端环境配置
     "list": [
       {
+        "colorScheme": {
+          "dark": "One Half Dark",
+          "light": "VSCode Light Modern"
+        },
         "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
         "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
         "hidden": false,
@@ -101,6 +105,13 @@
         "hidden": false,
         "name": "Azure Cloud Shell",
         "source": "Windows.Terminal.Azure"
+      },
+      {
+        "cursorShape": "bar",
+        "guid": "{605c7898-7fba-58fb-a44f-589a4bc64d16}",
+        "hidden": false,
+        "name": "Ubuntu-24.04",
+        "source": "Microsoft.WSL"
       }
     ]
   }
