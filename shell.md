@@ -11,15 +11,11 @@ tags:
 
 # Overview
 
-[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个命令解释器和脚本语言，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
+[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个**命令解释器**和**脚本语言**，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
 
 > [POSIX Docs](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)
->
-> [Shell Command Language](shell-command-language.md)
->
-> [Shell Commands](shell.md)
 
-它是一系列 Unix-like 操作系统 Shell 的规范，最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
+它是一系列 Unix-like 操作系统的 Shell 规范，最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
 
 常用 shell 解释器：
 
@@ -36,7 +32,7 @@ tags:
 | **外部命令 / 独立程序** | 磁盘上一个独立的可执行文件 | `ls`、`grep`、`sed`、`awk`、`cat`    | 有独立路径（如 `/bin/ls`），通过 fork+exec 运行                     |
 | **Shell 关键字/函数**   | 语法或用户定义             | `if`、`for`、自定义函数              | 属于 shell 语法层面                                                 |
 
-## POSIX
+# POSIX
 
 [**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称，是一系列 Unix-like 操作系统 Shell 的规范。
 
@@ -51,22 +47,17 @@ POSIX 的文档分为四大部分：
 3. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)：Shell 和 Standard Utilities
 4. [Rationale](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)：设计理由
 
-### 待学习
+# Shell 解释器
 
-- [Shell Commands](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
-- [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
-
-## Shell 解释器
-
-### Interactive Shell
+## Interactive Shell
 
 **Interactive Shell**（交互 Shell），就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 shell。
 
-### Login Shell
+## Login Shell
 
 **Login shell** 是用户登录系统时默认使用的 shell 解释器。
 
-#### 修改 Login Shell
+### 修改 Login Shell
 
 - 查看 login shell
 
@@ -90,7 +81,7 @@ POSIX 的文档分为四大部分：
 
 - 再次检查 login shell，如果显示的是 `/bin/bash`，说明 login shell 为 bash。
 
-### 查看系统中的 Shell 解释器
+## 查看系统中的 Shell 解释器
 
 - **查看 login shell**：如果显示的是 `/bin/sh`，说明 login shell 为 sh
 
@@ -135,13 +126,13 @@ POSIX 的文档分为四大部分：
   >
   > 虽然有些系统中的输出会有 `/bin/sh`，但这未必是真的 sh 解释器，也许它会软连接至 `/bin/bash`。
 
-## 命令提示符
+# 命令提示符
 
 **命令提示符**（Prompt），广义上指交互 shell 的整行提示符文本，如 `user@host:~$`。
 
 **启动脚本文件**：简单理解为命令提示符的配置文件。
 
-### 修改命令提示符
+## 修改命令提示符
 
 可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
 
@@ -209,7 +200,7 @@ POSIX 的文档分为四大部分：
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
-## Shell 脚本
+# Shell 脚本
 
 **Shell 脚本**是一个包含了一系列 **Shell 命令**的文本文件。
 
@@ -222,7 +213,7 @@ echo "Hello World!"
 - `#`，注释，可以在行尾注释。
 - **`exec $SHELL`**：执行完毕保持窗口。
 
-### 注释
+## 注释
 
 ```sh
 #!/bin/bash
@@ -247,7 +238,7 @@ main() {
 main
 ```
 
-### 执行 Shell 脚本
+## 执行 Shell 脚本
 
 执行 shell 脚本有三种方法：
 
@@ -255,7 +246,7 @@ main
 - 作为解释器参数
 - 直接双击 `.sh` 文件
 
-#### 作为可执行程序
+### 作为可执行程序
 
 ```sh
 ./my-sh.sh
@@ -263,7 +254,7 @@ main
 
 注意，一定要写成 `./my-sh.sh`，而不是 `my-sh.sh`，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./my-sh.sh` 告诉系统说，就在当前目录找。
 
-#### 作为解释器参数
+### 作为解释器参数
 
 直接运行解释器，其参数就是 shell 脚本的文件名。
 
@@ -271,11 +262,11 @@ main
 /bin/bash my-sh.sh
 ```
 
-#### 直接双击 `.sh` 文件
+### 直接双击 `.sh` 文件
 
 在 Windows 中可直接双击执行 Shell 脚本。
 
-### 传递参数
+## 传递参数
 
 在执行 Shell 脚本时，可向脚本传递参数。脚本内获取参数的格式为 `$n`，**n** 代表第几个参数，`$0` 代表脚本文件名。
 
@@ -300,7 +291,7 @@ Shell 传递参数实例！
 第三个参数为：3
 ```
 
-#### 特殊参数
+### 特殊参数
 
 | 参数处理 |                                                                说明                                                                |
 | :------: | :--------------------------------------------------------------------------------------------------------------------------------: |
@@ -312,7 +303,7 @@ Shell 传递参数实例！
 |    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
 |    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
 
-### 脚本其它
+## 脚本其它
 
 创建并进入目录
 
@@ -320,20 +311,20 @@ Shell 传递参数实例！
 DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 ```
 
-## Shell 模式
+# Shell 模式
 
-### POSIX 模式
+## POSIX 模式
 
 **POSIX 模式**是 shell 的一组兼容开关，用于让 shell 的行为尽量符合 POSIX 标准。
 
-#### 主要影响
+### 主要影响
 
 - 调整内建命令、变量、展开、错误处理等行为，使其更接近 POSIX 规范。
 - 可能禁用或改变 shell 自身的扩展特性。
 - 影响启动文件、命令查找、脚本退出和部分语法解析。
 - 不同 shell 的具体实现和选项可能存在差异。
 
-#### 不同 shell 的 POSIX 支持程度不同
+### 不同 shell 的 POSIX 支持程度不同
 
 Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
 
@@ -342,11 +333,11 @@ Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
 - 某些非标准特性在 POSIX 模式下会被禁用或改变；
 - 即使开启 POSIX 模式，也不一定能消除所有实现差异。
 
-#### 生效范围
+### 生效范围
 
 仅影响当前 shell 进程；重启终端后默认恢复，除非写入启动配置文件。
 
-#### 常用命令
+### 常用命令
 
 ```sh
 # 查看状态
@@ -356,37 +347,6 @@ set -o posix
 # 关闭
 set +o posix
 ```
-
-# 路径
-
-## 路径符号
-
-| 符号 |      名称      |                       备注                        |
-| :--: | :------------: | :-----------------------------------------------: |
-| `/`  |   路径分隔符   |                                                   |
-| `/`  |     根目录     |                                                   |
-| `~`  |    用户目录    | 绝对路径 `/home/<username>`<br />环境变量 `$HOME` |
-| `.`  |    当前目录    |         大多数情况都可以省略当前目录路径          |
-| `..` |    上级目录    |                                                   |
-| `-`  | 上一次工作目录 |                                                   |
-
-## 路径中的特殊字符
-
-如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
-
-- 使用转义字符 `\` 进行转义
-
-  ```sh
-  # 使用反斜杠 \ 转义
-  cd /media/jerry/VMware\ Tools
-  ```
-
-- 使用边界标记
-
-  ```sh
-  # 使用引号标记
-  cd '/media/jerry/VMware Tools'
-  ```
 
 # Shell Utilities
 
@@ -619,7 +579,7 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 ## `export`
 
-[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
+[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
 
 ### 基础实现
 
@@ -935,6 +895,250 @@ i
 - `:set nu`: show line number
 - `:set nonu`: close line number
 
+# 变量
+
+## 赋值
+
+变量名和等号之间不能有空格。
+
+```sh
+NAME="World"
+AGE=30
+```
+
+## 引用变量
+
+使用 `$` 符号来引用变量的值。
+
+```sh
+NAME="World"
+echo "Hello, $NAME"
+```
+
+使用 `{}` 可规定变量的边界
+
+```sh
+NAME="World"
+
+echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
+echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
+```
+
+## 环境变量
+
+> [`export`](shell.md#`export`)
+
+# 数据类型
+
+## String
+
+### 边界标记
+
+Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引号，也可以用双引号，也可以不用引号。
+
+- **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
+
+    ```sh
+    # 引用变量
+    NAME="World"
+    echo "Hello, ${NAME}!" # Hello, World!
+    
+    # 转义
+    echo "Hello, \"World\"!" # Hello, "World"!
+    ```
+
+- **单引号**：会**完全保留**其中的字符，不进行任何特殊的处理。
+
+    ```sh
+    NAME="World"
+    echo 'Hello, ${NAME}!' # Hello, ${NAME}!
+    ```
+
+### 转义
+
+在 Shell 中可以使用转义字符 `\` 对**不以单引号为边界标记**的字符串中的内容进行转义。
+
+```sh
+# 转义双引号字符串中的双引号
+echo "Hello, \"World\"!" # Hello, "World"!
+
+# 转义无边界标记字符串中的双引号
+echo Hello, \"World\"! # Hello, "World"!
+
+# 不能转义单引号字符串中的双引号
+echo 'Hello, \"World\"!' # Hello, \"World\"!
+```
+
+## Array
+
+> [Shell 数组](https://www.runoob.com/linux/linux-shell-array.html)
+
+# 运算符
+
+> [Shell 运算符](https://www.runoob.com/linux/linux-shell-basic-operators.html)
+
+# 管道符
+
+**`|`**：管道符，命令输出传递；e.g.：打开 `tmp` 目录中的 `html.py` 文件，然后找出字符串 `jquery-1.11.3.min.js`
+
+```sh
+cat /tmp/html.py | grep jquery-1.11.3.min.js
+```
+
+# 控制结构
+
+## 选择结构
+
+使用方括号 `[ ... ]` 或双层方括号 `[[ ... ]]` 进行条件测试。
+
+```sh
+if [ -f "venv/bin/activate" ]; then
+    # Linux/macOS/Git Bash
+    source venv/bin/activate
+elif [ -f "venv/Scripts/activate" ]; then
+    # Windows (WSL 或部分环境可能需要)
+    source venv/Scripts/activate
+else
+    echo "错误：无法找到虚拟环境激活脚本。"
+    exit 1
+fi
+```
+
+## 循环结构
+
+```sh
+for file in *.log; do
+    echo "Processing $file"
+done
+
+i=0
+while [ $i -lt 5 ]; do
+    echo $i
+    i=$((i + 1)) # Bash 算术扩展
+done
+```
+
+# 函数
+
+```sh
+my_function() {
+    echo "Executing function with argument: $1"
+    return 0
+}
+
+my_function "test_value"
+```
+
+# Shell 花括号扩展
+
+**花括号扩展**是 Shell 语言（特指 Bash、Zsh 等）提供的一种**字符串生成机制**，它主要用于方便地创建文件列表、路径或一系列命令参数。它在 Shell **解析命令行时**发生在变量替换和命令执行**之前**。
+
+**注意**：花括号内的元素间不能有空格，否则 Shell 会视为普通字符（例：`{a, b}` 会被解析为 `{a,` 和 `b}` 两个错误字符串）。
+
+## 基本语法
+
+```sh
+# 花括号扩展
+前缀{项1,项2,项3...}后缀
+
+# 扩展之后
+前缀项1后缀 前缀项2后缀 前缀项3后缀 ...
+```
+
+## 创建多个同级目录/文件
+
+```sh
+# 目录：等价于 mkdir -p a b c（生成3个同级目录）
+mkdir -p {a,b,c}
+
+# 文件：等价于 touch file1.txt file2.txt file3.txt（生成3个文件）
+touch file{1,2,3}.txt
+```
+
+## 共享前缀/后缀
+
+```sh
+# 目录：等价于 mkdir -p a/b a/c a/d（a下创建b、c、d子目录）
+mkdir -p a/{b,c,d}
+
+# 文件：等价于 touch src/index.js src/app.js src/utils.js（src目录下生成3个JS文件）
+touch src/{index,app,utils}.js
+```
+
+## 嵌套扩展
+
+```sh
+# 目录：生成 a/b/x、a/b/y、a/c（嵌套+平级结合）
+mkdir -p a/{b/{x,y},c}
+
+# 最终结构：
+a/
+├── b/
+│   ├── x/
+│   └── y/
+└── c/
+
+# 扩展为: a1 a2 b1 b2
+echo {a,b}{1,2}
+```
+
+## 范围扩展
+
+```sh
+# 数字范围：生成 dir1~dir5（5个目录）
+mkdir -p dir{1..5}
+
+# 字母范围：生成 file_a~file_e（5个文件）
+touch file_{a..e}.txt
+
+# 逆序范围：生成10~6（倒序目录）
+mkdir -p num{10..6}
+
+# 步长扩展（Bash 4.0+支持）：生成2、4、6（步长为2）
+mkdir -p step{2..6..2}
+```
+
+## 综合示例
+
+```sh
+# 前端（React）+ 后端（Flask）+ 数据库（MySQL）目录一次性创建
+mkdir -p \
+frontend/{public/{static/{css,js,images},favicon.ico},src/{components,hooks,pages,utils}} \
+backend/{app/{api,models,config,logs},src,requirements.txt} \
+db/{sql,migrations,backup}
+```
+
+# 路径
+
+## 路径符号
+
+| 符号 |      名称      |                       备注                        |
+| :--: | :------------: | :-----------------------------------------------: |
+| `/`  |   路径分隔符   |                                                   |
+| `/`  |     根目录     |                                                   |
+| `~`  |    用户目录    | 绝对路径 `/home/<username>`<br />环境变量 `$HOME` |
+| `.`  |    当前目录    |         大多数情况都可以省略当前目录路径          |
+| `..` |    上级目录    |                                                   |
+| `-`  | 上一次工作目录 |                                                   |
+
+## 路径中的特殊字符
+
+如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
+
+- 使用转义字符 `\` 进行转义
+
+    ```sh
+    # 使用反斜杠 \ 转义
+    cd /media/jerry/VMware\ Tools
+    ```
+
+- 使用边界标记
+
+    ```sh
+    # 使用引号标记
+    cd '/media/jerry/VMware Tools'
+    ```
+
 # FAQ
 
 ## 文本
@@ -954,5 +1158,10 @@ echo "<content>" > <file>
 # e.g.
 echo "Hello World!" > my-file.txt
 ```
+
+# 待学习
+
+- [Shell Commands](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
+- [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
 
 # 相关条目
