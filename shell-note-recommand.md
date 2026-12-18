@@ -2,8 +2,6 @@
 
 本文以 POSIX.1-2024（Issue 8）的 XCU Chapter 2 — Shell Command Language 为组织依据。
 
-[11](shell-note-recommand.md)
-
 ## Shell Introduction（Shell 简介）
 
 **主要讲什么：**

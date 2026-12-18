@@ -3,6 +3,7 @@ title: nano
 author: Jerry.Baijy
 tags:
   - dev
+  - 
   - linux
   - os-tools
   - text-editor
@@ -10,7 +11,7 @@ tags:
 
 # Overview
 
-**nano** 是 Unix-like 系统中最易上手的**命令行文本编辑器**，它不是 [POSIX 标准工具](<shell.md#POSIX 标准命令>)。
+**nano** 是 Unix-like 系统中最易上手的**命令行文本编辑器**，它不是 [POSIX Standard Utility](<shell.md#Standard Utility>)。
 
 ```bash
 nano <file>

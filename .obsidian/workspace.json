@@ -68,7 +68,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -102,7 +102,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "bash",
+                "query": "vim",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -126,7 +126,8 @@
               "title": "书签"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -146,7 +147,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "shell-note-recommand.md",
+                "file": "shell-command-language.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -220,11 +221,11 @@
       "bases:新建数据库": false
     }
   },
-  "active": "35bd90492a9ae740",
+  "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
+    "shell-note-recommand.md",
     "windows.md",
     "shell-commands.md",
-    "shell-note-recommand.md",
     "shell-command-language.md",
     "新建 Markdown File.md",
     "shell.md",

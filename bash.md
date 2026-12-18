@@ -22,7 +22,7 @@ Bash 能解析全部 [POSIX Shell](shell.md)，但语义有已知偏差，它在
 
 # Bash 命令
 
-除 [POSIX 标准命令](<shell.md#POSIX 标准命令>)以外，Bash 有很多扩展的命令，此处列出常用的一部分。
+除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](<shell.md#Utility>)，此处列出常用 utilities。
 
 <!-- prettier-ignore -->
 |   命令   |        操作        |      类型      |

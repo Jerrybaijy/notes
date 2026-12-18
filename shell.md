@@ -545,7 +545,7 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 
 ## `cat`
 
-[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) 命令用于链接并打印文件内容，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) 命令用于链接并打印文件内容。
 
 ### 基础实现
 
@@ -557,7 +557,7 @@ cat my-file.txt # 在终端打印 my-file.txt 的内容
 
 ## `cd`
 
-[`cd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html) 命令用于切换工作目录，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`cd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html) 命令用于切换工作目录。
 
 ### 基础实现
 
@@ -573,7 +573,7 @@ cd my-dir
 
 ## `cp`
 
-[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) 命令用于复制文件或目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) 命令用于复制文件或目录。
 
 ### 基础实现
 
@@ -597,7 +597,7 @@ cp -R my-dir my-dir2
 
 ## `echo`
 
-[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 命令用于为标准输出写入参数，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 命令用于为标准输出写入参数。
 
 ### 基础实现
 
@@ -619,7 +619,7 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 ## `export`
 
-[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于[特殊 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
 
 ### 基础实现
 
@@ -657,7 +657,7 @@ export PATH="/usr/local/bin:$PATH"
 
 ## `find`
 
-[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 命令用于查找文件，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 命令用于查找文件。
 
 ### 基础实现
 
@@ -669,11 +669,11 @@ find . -name jquery* -print # 查找当前目录下所有文件名以jquery开�
 
 ## `grep`
 
-[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本。
 
 ## `ls`
 
-[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) 命令用于列出目录中的内容，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) 命令用于列出目录中的内容。
 
 ### 基础实现
 
@@ -708,7 +708,7 @@ ls -l my-dir
 
 ## `mkdir`
 
-[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) 命令用于创建目录，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) 命令用于创建目录。
 
 ### 基础实现
 
@@ -733,7 +733,7 @@ mkdir a b
 
 ## `mv`
 
-[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) 命令用于移动文件或目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) 命令用于移动文件或目录。
 
 ### 基础实现
 
@@ -765,7 +765,7 @@ cp -R my-dir my-dir2
 
 ## `pwd`
 
-[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) 命令用于返回当前工作目录的绝对路径，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) 命令用于返回当前工作目录的绝对路径。
 
 ### 基础实现
 
@@ -776,7 +776,7 @@ pwd
 
 ## `rm`
 
-[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) 命令用于删除文件或非空目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) 命令用于删除文件或非空目录。
 
 ### 基础实现
 
@@ -800,7 +800,7 @@ rmdir -r my-dir # 删除非空目录 my-dir
 
 ## `rmdir`
 
-[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) 命令用于删除**空目录**，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) 命令用于删除**空目录**。
 
 ### 基础实现
 
@@ -812,7 +812,7 @@ rmdir my-dir
 
 ## `sed`
 
-[`sed`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html) 命令是一个流编辑器，用于对文本进行流式处理，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`sed`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html) 命令是一个流编辑器，用于对文本进行流式处理。
 
 ### 基础实现
 
@@ -826,7 +826,7 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 
 ## `touch`
 
-[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) 命令用于创建或修改文件，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) 命令用于创建或修改文件。
 
 ### 基础实现
 
@@ -841,7 +841,7 @@ touch my-file.txt
 
 ## `type`
 
-[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 命令用于获取一个命令的类型，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 命令用于获取一个命令的类型。
 
 ### 基础实现
 
@@ -868,7 +868,7 @@ type -a grep
 
 ## `vi`
 
-[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) 命令用于启动 vi 文本编辑器，属于[外部命令](<shell.md#POSIX 标准命令>)。
+[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) 命令用于启动 vi 文本编辑器。
 
 ### 基础实现
 
