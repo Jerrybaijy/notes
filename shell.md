@@ -11,13 +11,13 @@ tags:
 
 # Overview
 
-[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html) 是一个命令解释器和脚本语言，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
+[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个命令解释器和脚本语言，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
 
 > [POSIX Docs](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)
 >
 > [Shell Command Language](shell-command-language.md)
 >
-> [Shell Commands](shell-commands.md)
+> [Shell Commands](shell.md)
 
 它是一系列 Unix-like 操作系统 Shell 的规范，最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
 
@@ -30,13 +30,13 @@ tags:
 
 在命令行里敲一个名字，它可能是以下三类之一：
 
-| 类型                    | 本质                       | 例子                                 | 特点                                                         |
-| ----------------------- | -------------------------- | ------------------------------------ | ------------------------------------------------------------ |
+| 类型                    | 本质                       | 例子                                 | 特点                                                                |
+| ----------------------- | -------------------------- | ------------------------------------ | ------------------------------------------------------------------- |
 | **Shell 内建命令**      | 代码就在 shell 程序内部    | `cd`、`echo`、`pwd`、`alias`、`exit` | 不产生新进程，速度最快，`cd` 必须是内建（否则改不了父进程工作目录） |
-| **外部命令 / 独立程序** | 磁盘上一个独立的可执行文件 | `ls`、`grep`、`sed`、`awk`、`cat`    | 有独立路径（如 `/bin/ls`），通过 fork+exec 运行              |
-| **Shell 关键字/函数**   | 语法或用户定义             | `if`、`for`、自定义函数              | 属于 shell 语法层面                                          |
+| **外部命令 / 独立程序** | 磁盘上一个独立的可执行文件 | `ls`、`grep`、`sed`、`awk`、`cat`    | 有独立路径（如 `/bin/ls`），通过 fork+exec 运行                     |
+| **Shell 关键字/函数**   | 语法或用户定义             | `if`、`for`、自定义函数              | 属于 shell 语法层面                                                 |
 
-# POSIX
+## POSIX
 
 [**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称，是一系列 Unix-like 操作系统 Shell 的规范。
 
@@ -44,172 +44,172 @@ POSIX 的文档分为四大部分：
 
 > [!NOTE]
 >
-> 每部分的任意章节顶部，点击 `Home` 都会进入到该部分的完整索引目录。
+> 每部分的任意章节顶部，点击 `Home` 都会进入到该部分的完整索引目录。
 
 1. [Base Definitions](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xbd.html)：基础定义
 2. [System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xsh.html)：系统接口
 3. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)：Shell 和 Standard Utilities
 4. [Rationale](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)：设计理由
 
-## 待学习
+### 待学习
 
 - [Shell Commands](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
 - [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
 
-# Shell 解释器
+## Shell 解释器
 
-## Interactive Shell
+### Interactive Shell
 
 **Interactive Shell**（交互 Shell），就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 shell。
 
-## Login Shell
+### Login Shell
 
 **Login shell** 是用户登录系统时默认使用的 shell 解释器。
 
-### 修改 Login Shell
+#### 修改 Login Shell
 
 - 查看 login shell
 
-    ```sh
-    echo $SHELL
-    ```
+  ```sh
+  echo $SHELL
+  ```
 
 - 如果想将 shell 解释器临时修改为 bash：
 
-    ```sh
-    bash
-    ```
+  ```sh
+  bash
+  ```
 
 - 如果想将 login shell 永久修改为 bash：
 
-    ```sh
-    chsh -s /bin/bash
-    ```
+  ```sh
+  chsh -s /bin/bash
+  ```
 
 - 重启终端
 
-- 再次检查 login shell，如果显示的是 `/bin/bash`，说明  login shell  为 bash。
+- 再次检查 login shell，如果显示的是 `/bin/bash`，说明 login shell 为 bash。
 
-## 查看系统中的 Shell 解释器
+### 查看系统中的 Shell 解释器
 
 - **查看 login shell**：如果显示的是 `/bin/sh`，说明 login shell 为 sh
 
-    ```sh
-    echo $SHELL
-    ```
+  ```sh
+  echo $SHELL
+  ```
 
 - 查看系统允许作为 `login shell` 的 shell 解释器，这个文件就是“合法登录 shell 白名单”，`chsh` 只允许切到该文件里的路径。以 Ubuntu 为例：
 
-    ```sh
-    cat /etc/shells
-    ```
+  ```sh
+  cat /etc/shells
+  ```
 
-    ```
-    # /etc/shells: valid login shells
-    /bin/sh
-    /usr/bin/sh
-    /bin/bash
-    /usr/bin/bash
-    /bin/rbash
-    /usr/bin/rbash
-    /usr/bin/dash
-    /usr/bin/tmux
-    ```
+  ```
+  # /etc/shells: valid login shells
+  /bin/sh
+  /usr/bin/sh
+  /bin/bash
+  /usr/bin/bash
+  /bin/rbash
+  /usr/bin/rbash
+  /usr/bin/dash
+  /usr/bin/tmux
+  ```
 
 - 查看系统中是否装了以下 shell 解释器，以 Ubuntu 为例：
 
-    ```sh
-    for s in bash zsh fish dash ksh tcsh csh ash; do
-      command -v $s && $s --version 2>&1 | head -1
-    done
-    ```
+  ```sh
+  for s in bash zsh fish dash ksh tcsh csh ash; do
+    command -v $s && $s --version 2>&1 | head -1
+  done
+  ```
 
-    ```
-    /usr/bin/bash
-    GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
-    /usr/bin/dash
-    dash: 0: Illegal option --
-    ```
+  ```
+  /usr/bin/bash
+  GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+  /usr/bin/dash
+  dash: 0: Illegal option --
+  ```
 
-    > [!CAUTION] 
-    >
-    > 虽然有些系统中的输出会有 `/bin/sh`，但这未必是真的 sh 解释器，也许它会软连接至 `/bin/bash`。
+  > [!CAUTION]
+  >
+  > 虽然有些系统中的输出会有 `/bin/sh`，但这未必是真的 sh 解释器，也许它会软连接至 `/bin/bash`。
 
-# 命令提示符
+## 命令提示符
 
 **命令提示符**（Prompt），广义上指交互 shell 的整行提示符文本，如 `user@host:~$`。
 
 **启动脚本文件**：简单理解为命令提示符的配置文件。
 
-## 修改命令提示符
+### 修改命令提示符
 
 可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
 
 1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
 
-    ```sh
-    nano ~/.bashrc
-    ```
+   ```sh
+   nano ~/.bashrc
+   ```
 
 2. 在文件末尾添加以下内容并保存
 
-    ```sh
-    # ============================================================
-    #  Git 分支显示
-    # ============================================================
-    
-    # 加载 git-prompt.sh，提供 __git_ps1
-    for _f in \
-        /usr/share/git-core/contrib/completion/git-prompt.sh \
-        /usr/local/share/git-core/contrib/completion/git-prompt.sh \
-        /etc/bash_completion.d/git-prompt \
-        "$HOME/.git-prompt.sh"
-    do
-        [ -r "$_f" ] && . "$_f" && break
-    done
-    unset _f
-    
-    # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
-    # GIT_PS1_SHOWDIRTYSTATE=1
-    
-    # 分支段：青色；不在 Git 仓库时输出空串
-    # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
-    # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
-    __git_branch_ps1() {
-        local branch
-        branch=$(__git_ps1 "%s")
-        [ -n "$branch" ] && printf ' %s(%s)%s' \
-            $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
-    }
-    
-    # 兜底：系统没有 __git_ps1 时自行读取分支名
-    if ! declare -F __git_ps1 >/dev/null 2>&1; then
-        __git_branch_ps1() {
-            local ref
-            ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
-                || ref=$(git rev-parse --short HEAD 2>/dev/null) \
-                || return
-            printf ' %s(%s)%s' \
-                $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
-        }
-    fi
-    
-    # ============================================================
-    #  命令行提示符
-    #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
-    # ============================================================
-    PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
-    ```
+   ```sh
+   # ============================================================
+   #  Git 分支显示
+   # ============================================================
+
+   # 加载 git-prompt.sh，提供 __git_ps1
+   for _f in \
+       /usr/share/git-core/contrib/completion/git-prompt.sh \
+       /usr/local/share/git-core/contrib/completion/git-prompt.sh \
+       /etc/bash_completion.d/git-prompt \
+       "$HOME/.git-prompt.sh"
+   do
+       [ -r "$_f" ] && . "$_f" && break
+   done
+   unset _f
+
+   # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
+   # GIT_PS1_SHOWDIRTYSTATE=1
+
+   # 分支段：青色；不在 Git 仓库时输出空串
+   # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
+   # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
+   __git_branch_ps1() {
+       local branch
+       branch=$(__git_ps1 "%s")
+       [ -n "$branch" ] && printf ' %s(%s)%s' \
+           $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
+   }
+
+   # 兜底：系统没有 __git_ps1 时自行读取分支名
+   if ! declare -F __git_ps1 >/dev/null 2>&1; then
+       __git_branch_ps1() {
+           local ref
+           ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+               || ref=$(git rev-parse --short HEAD 2>/dev/null) \
+               || return
+           printf ' %s(%s)%s' \
+               $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
+       }
+   fi
+
+   # ============================================================
+   #  命令行提示符
+   #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
+   # ============================================================
+   PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
+   ```
 
 3. 重置生效
 
-    ```sh
-    source ~/.bashrc
-    ```
+   ```sh
+   source ~/.bashrc
+   ```
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
-# Shell 脚本
+## Shell 脚本
 
 **Shell 脚本**是一个包含了一系列 **Shell 命令**的文本文件。
 
@@ -222,7 +222,7 @@ echo "Hello World!"
 - `#`，注释，可以在行尾注释。
 - **`exec $SHELL`**：执行完毕保持窗口。
 
-## 注释
+### 注释
 
 ```sh
 #!/bin/bash
@@ -247,7 +247,7 @@ main() {
 main
 ```
 
-## 执行 Shell 脚本
+### 执行 Shell 脚本
 
 执行 shell 脚本有三种方法：
 
@@ -255,7 +255,7 @@ main
 - 作为解释器参数
 - 直接双击 `.sh` 文件
 
-### 作为可执行程序
+#### 作为可执行程序
 
 ```sh
 ./my-sh.sh
@@ -263,7 +263,7 @@ main
 
 注意，一定要写成 `./my-sh.sh`，而不是 `my-sh.sh`，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./my-sh.sh` 告诉系统说，就在当前目录找。
 
-### 作为解释器参数
+#### 作为解释器参数
 
 直接运行解释器，其参数就是 shell 脚本的文件名。
 
@@ -271,11 +271,11 @@ main
 /bin/bash my-sh.sh
 ```
 
-### 直接双击 `.sh` 文件
+#### 直接双击 `.sh` 文件
 
 在 Windows 中可直接双击执行 Shell 脚本。
 
-## 传递参数
+### 传递参数
 
 在执行 Shell 脚本时，可向脚本传递参数。脚本内获取参数的格式为 `$n`，**n** 代表第几个参数，`$0` 代表脚本文件名。
 
@@ -300,7 +300,7 @@ Shell 传递参数实例！
 第三个参数为：3
 ```
 
-### 特殊参数
+#### 特殊参数
 
 | 参数处理 |                                                                说明                                                                |
 | :------: | :--------------------------------------------------------------------------------------------------------------------------------: |
@@ -312,7 +312,7 @@ Shell 传递参数实例！
 |    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
 |    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
 
-## 脚本其它
+### 脚本其它
 
 创建并进入目录
 
@@ -320,20 +320,20 @@ Shell 传递参数实例！
 DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 ```
 
-# Shell 模式
+## Shell 模式
 
-## POSIX 模式
+### POSIX 模式
 
 **POSIX 模式**是 shell 的一组兼容开关，用于让 shell 的行为尽量符合 POSIX 标准。
 
-### 主要影响
+#### 主要影响
 
 - 调整内建命令、变量、展开、错误处理等行为，使其更接近 POSIX 规范。
 - 可能禁用或改变 shell 自身的扩展特性。
 - 影响启动文件、命令查找、脚本退出和部分语法解析。
 - 不同 shell 的具体实现和选项可能存在差异。
 
-### 不同 shell 的 POSIX 支持程度不同
+#### 不同 shell 的 POSIX 支持程度不同
 
 Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
 
@@ -342,11 +342,11 @@ Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
 - 某些非标准特性在 POSIX 模式下会被禁用或改变；
 - 即使开启 POSIX 模式，也不一定能消除所有实现差异。
 
-### 生效范围
+#### 生效范围
 
 仅影响当前 shell 进程；重启终端后默认恢复，除非写入启动配置文件。
 
-### 常用命令
+#### 常用命令
 
 ```sh
 # 查看状态
@@ -376,20 +376,583 @@ set +o posix
 
 - 使用转义字符 `\` 进行转义
 
-    ```sh
-    # 使用反斜杠 \ 转义
-    cd /media/jerry/VMware\ Tools
-    ```
+  ```sh
+  # 使用反斜杠 \ 转义
+  cd /media/jerry/VMware\ Tools
+  ```
 
 - 使用边界标记
 
+  ```sh
+  # 使用引号标记
+  cd '/media/jerry/VMware Tools'
+  ```
+
+# Shell Utilities
+
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)
+>
+> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+>
+> [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)
+
+## Utility Definitions
+
+### Utility
+
+[**Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_410)（实用程序），是可以从 shell 中按名称调用的实用程序。
+
+> [!CAUTION]
+>
+> [官方定义](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_410)中有提到 Utility 不包括 [Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html) 中的 [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)。
+
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：含 [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06) 及其它 Standard Utility，不含 [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html) 和 [Declaration Utility](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)
+
+### Built-In Utility
+
+[**Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_54)（内建实用程序），是在 shell 内实现的 [Utility](shell.md#Utility)，包含两种类型：
+
+- [Special Built-In Utility](<shell.md#Special Built-In Utility>)
+- [Regular Built-In Utility](<shell.md#Regular Built-In Utility>)
+
+### Special Built-In Utility
+
+[**Special Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)（特殊内建实用程序），是具有特殊性质的 [Utility](shell.md#Utility)，属于 [Built-In Utility](<shell.md#Built-In Utility>)。
+
+> [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15) | [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+
+它与 [Regular Built-In Utility](<shell.md#Regular Built-In Utility>) 在两个方面有所[不同](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)：
+
+1. Special Built-In Utility 发生错误时，可能导致执行该 utility 的 shell 中止；而 Regular Built-In Utility 发生错误时，不允许导致执行该 utility 的 shell 中止。
+2. 在调用 Special Built-In Utility 之前出现的变量赋值会保留在当前 shell 环境中；而 Regular Built-In Utility 或其他 utility 则不会如此。
+
+### Regular Built-In Utility
+
+[**Regular Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)（常规内建实用程序），可以通过大多数 [Standard Utility](<shell.md#Standard Utility>) 在命令语言解释器中实现，但不包括：
+
+1. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的 [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)
+2. [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tagtcjh_13) 中的 intrinsic utilities，不含 [kill](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/kill.html)。
+
+Regular Built-In Utility 属于 [Built-In Utility](<shell.md#Built-In Utility>)，但[不一定必须内建在 shell 中](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_54)。
+
+> [Regular Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)：POSIX.1-2024 没有具体清单，且表述和 [POSIX.1-2017](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap01.html#tag_17_06) 差很多。
+
+### Standard Utility
+
+[**Standard Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_356)（标准实用程序），是 [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的 [Utility](shell.md#Utility)。
+
+### Intrinsic Utility
+
+[**Intrinsic Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_178)（内禀实用程序），是一种在命令查找过程中不需要进行 `PATH` 搜索的 [Utility](shell.md#Utility)，通常以 [Regular Built-In Utility](<shell.md#Regular Built-In Utility>) 的形式实现。
+
+> [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)
+
+### Declaration Utility
+
+[**Declaration Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)（声明实用程序），是一种用于声明的 [Utility](shell.md#Utility)，它可以接收会产生变量赋值的参数，并且这些赋值会保留在当前 shell 环境中。
+
+以下 Standard Utility 属于 Declaration Utility：：[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/export.html)、[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/readonly.html)，以及在特定条件下的 [`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html)。
+
+## Utility Argument Syntax
+
+[Utility Argument Syntax](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12) 是 [Standard Utility](<shell.md#Standard Utility>) 的参数语法。
+
+### 基础实现
+
+```sh
+utility_name [-a] [-b] [-c option_argument]
+ [-d|-e] [-f[option_argument]] [operand...]
+```
+
+- `utility_name`：utility 名称
+- `option`：选项
+- `option_argument`：选项的参数
+- `operand`：操作数
+- `[]`：可选
+- `|`：互斥
+- `...`：允许出现一个或多个
+
+### 组合 `option`
+
+可以将所有不带 `option_argument` 的独立 `option` 组合在一起
+
+```sh
+utility_name [-abcDxyz]
+# e.g.
+ls -al
+```
+
+### `option` 的位置
+
+虽然一部分 Shell 对选项的位置兼容宽松，但 POSIX 标准是选项应当放在操作数前面：
+
+```sh
+# POSIX 标准，选项放在操作数前面
+ls -a my-dir
+
+# 部分 Shell 兼容，选项放在操作数后面
+ls my-dir -a
+```
+
+### 不同命令的 `option`
+
+POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含义是什么，不同命令的同名选项含义可能不同，比如 `-y`：
+
+- `--yes`
+- `--year`
+
+## Utility Lists
+
+此处列出常用的 utilities
+
+### Directory and File
+
+<!-- prettier-ignore -->
+|                   命令                   |                  操作                   |
+| :--------------------------------------: | :-------------------------------------: |
+|     [`cd`](<shell.md#`cd`>)     |                切换目录                 |
+|    [`pwd`](<shell.md#`pwd`>)    |       返回当前工作目录的绝对路径        |
+|  [`mkdir`](<shell.md#`mkdir`>)  |                创建目录                 |
+|  [`rmdir`](<shell.md#`rmdir`>)  |               删除空目录                |
+|     [`ls`](<shell.md#`ls`>)     |              列出目录内容               |
+|  [`touch`](<shell.md#`touch`>)  |             创建或修改文件              |
+|     [`rm`](<shell.md#`rm`>)     | `rm` 删除文件<br />`rm -r` 删除非空目录 |
+|     [`cp`](<shell.md#`cp`>)     |   `cp` 复制文件<br />`cp -R` 复制目录   |
+|     [`mv`](<shell.md#`mv`>)     |             移动文件或目录              |
+|    [`sed`](<shell.md#`sed`>)    |                流编辑器                 |
+|   [`find`](<shell.md#`find`>)   |                查找文件                 |
+|   [`cat`](<shell.md#``cat``>)   |           连接并打印文件内容            |
+|    [`vi`](<shell.md#``vi``>)    |                vi 编辑器                |
+
+### Text
+
+<!-- prettier-ignore -->
+
+|                   命令                   |                  操作                   |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`grep`](<shell.md#`grep`>)   |                文本搜索                 |
+|   [`sed`](<shell.md#``sed``>)   |                流编辑器                 |
+
+### Others
+
+<!-- prettier-ignore -->
+
+|                   命令                   |                  操作                   |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`type`](<shell.md#`type`>)   |              获取命令类型               |
+|   [`echo`](<shell.md#`echo`>)   |                  输出                   |
+| [`export`](<shell.md#`export`>) |          将变量导出为环境变量           |
+
+## `cat`
+
+[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) 命令用于链接并打印文件内容，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+cat <file>
+# e.g.
+cat my-file.txt # 在终端打印 my-file.txt 的内容
+```
+
+## `cd`
+
+[`cd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html) 命令用于切换工作目录，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+cd <dir>
+# e.g.
+cd my-dir
+```
+
+### `cd` 技巧
+
+不指定 `<dir>` 时将进入 user 目录，等同于 `cd ~`。
+
+## `cp`
+
+[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) 命令用于复制文件或目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+`cp` 用于复制文件
+
+```sh
+cp <file> <target-dir>
+# e.g.
+cp my-file.txt my-dir
+```
+
+### `cp -R`
+
+`cp -R` 用于复制目录
+
+```sh
+cp -R <dir> <target-dir>
+# e.g.
+cp -R my-dir my-dir2
+```
+
+## `echo`
+
+[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 命令用于为标准输出写入参数，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+`echo` 命令用于在标准输出（终端）上打印文本。
+
+```sh
+echo "输出文本"
+```
+
+### `echo -e`
+
+`-e` 选项用于启用 `echo` 命令的**转义功能**。以下是改变输出文本样式的示例：
+
+```sh
+echo -e "\033[1;32m输出文本\033[0m"
+```
+
+![image-20261113205258042](assets/image-20261113205258042.png)
+
+## `export`
+
+[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于[特殊 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+使用 `export` 关键字将变量提升为环境变量。仅在当前的 **Shell 会话**（或当前终端窗口）及其派生出的子进程中有效。
+
+```sh
+export PATH="/usr/local/bin:$PATH"
+```
+
+### 用户名和密码
+
+避免在历史记录 (Shell History) 或脚本中直接暴露敏感的用户名和 Token。虽然它们不是永久的，但对于单次会话中的多次操作非常实用。
+
+以下是一个 Helm 登录 GitLab Container Registry 的示例：
+
+**慎用！！！第一次用就导致网页端无法登录！！！**
+
+- 设置环境变量
+
     ```sh
-    # 使用引号标记
-    cd '/media/jerry/VMware Tools'
+    export GL_USERNAME="<Your_GitLab_Username>"
+    export GL_TOKEN="<Your_Personal_Access_Token>"
     ```
 
+- 使用环境变量
+
+    ```sh
+    helm registry login registry.gitlab.com \
+      --username "${GL_USERNAME}" \
+      --password-stdin <<< "${GL_TOKEN}"
+    # 如果您没有使用环境变量，您可以直接输入：
+    # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
+    # (然后会提示您输入密码/PAT)
+    ```
+
+## `find`
+
+[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 命令用于查找文件，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+find <dir> <option> <matching-text> <action>
+# e.g.
+find . -name jquery* -print # 查找当前目录下所有文件名以jquery开头的文件，并打印路径
+```
+
+## `grep`
+
+[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+## `ls`
+
+[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) 命令用于列出目录中的内容，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+`ls` 用于列出目录中的非隐藏内容
+
+```sh
+ls <dir>
+# e.g.
+ls my-dir
+```
+
+### `ls -a`
+
+`ls -a` 用于列出目录中的全部内容（含隐藏）
+
+```sh
+ls -a <dir>
+ls -a my-dir
+# .  ..  .env
+```
+
+### `ls -l`
+
+`ls -l` 用于以详细长格式列出目录中的内容
+
+```sh
+ls -l <dir>
+ls -l my-dir
+# total 4
+# drwxr-xr-x 2 jerry jerry 4096 Dec 16 18:22 test
+```
+
+## `mkdir`
+
+[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) 命令用于创建目录，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+mkdir <dir>
+# e.g.
+mkdir my-dir
+```
+
+多种创建目录
+
+```sh
+# 创建 b 目录（必须有 a）
+mkdir a/b
+
+# 递归创建缺失的目录（缺哪个创建哪个）
+mkdir -p a/b
+
+# 创建多个目录：a 和 b
+mkdir a b
+```
+
+## `mv`
+
+[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) 命令用于移动文件或目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+**跨文件系统**：`mv` 用于**移动**文件或目录
+
+```sh
+mv <file> <target-dir>
+# e.g.
+mv my-file.txt my-dir
+```
+
+**同文件系统**：`mv` 用于**重命名**文件或目录
+
+```sh
+mv <file> <file1>
+# e.g.
+mv my-file.txt my-file1.txt
+```
+
+### `cp -R`
+
+`cp -R` 用于复制目录
+
+```sh
+cp -R <dir> <target-dir>
+# e.g.
+cp -R my-dir my-dir2
+```
+
+## `pwd`
+
+[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) 命令用于返回当前工作目录的绝对路径，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+pwd
+# /home/jerry
+```
+
+## `rm`
+
+[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) 命令用于删除文件或非空目录，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+`rm` 用于删除文件
+
+```sh
+rm <file>
+# e.g.
+rmdir my-file.txt
+```
+
+### `rm -r`
+
+`rm -r` 用于删除非空目录
+
+```sh
+rm -r <dir>
+# e.g.
+rmdir -r my-dir # 删除非空目录 my-dir
+```
+
+## `rmdir`
+
+[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) 命令用于删除**空目录**，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+rmdir <dir>
+# e.g.
+rmdir my-dir
+```
+
+## `sed`
+
+[`sed`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html) 命令是一个流编辑器，用于对文本进行流式处理，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+`-i`：在原文件修改；`s`：替换；`g` ：全局替换
+
+```sh
+sed -i 's/<source-content>/<new-content>/g' '<file>'
+# e.g.
+sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件中的 aaa 替换成 bbb
+```
+
+## `touch`
+
+[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) 命令用于创建或修改文件，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+1. **文件不存在**：新建一个空文件，同时设置时间戳。
+2. **文件已存在**：更新它的时间戳（默认同时更新访问时间 `atime`、修改时间 `mtime`；注意一般不能直接改 `ctime`）。
+
+```sh
+touch <file>
+# e.g.
+touch my-file.txt
+```
+
+## `type`
+
+[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 命令用于获取一个命令的类型，属于[普通 Shell 内建命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+type <command-name>
+# e.g.
+type echo
+# echo is a shell builtin
+```
+
+### `type -a`
+
+`-a` 选项可列出全部定义
+
+```sh
+type grep
+# grep is aliased to `grep --color=auto'
+
+type -a grep
+# grep is aliased to `grep --color=auto'
+# grep is /usr/bin/grep
+# grep is /bin/grep
+```
+
+## `vi`
+
+[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) 命令用于启动 vi 文本编辑器，属于[外部命令](<shell.md#POSIX 标准命令>)。
+
+### 基础实现
+
+```sh
+vi <file>
+# e.g.
+vi my-file.txt # 启动 vi 文本编辑器编辑 my-file.txt
+```
+
+### Basics
+
+```sh
+# show version
+vi
+# open / create file
+vi <file>
+# into insert mode
+i
+# back to command mode
+`Esc`
+# exit
+:q
+# save and exit
+:wq
+```
+
+### Command mode
+
+- Default enter into command mode.
+
+  ![image-20240406160608629](assets/image-20240406160608629.png)
+
+- `Esc`: Back to command mode
+
+- `dd`: Cut cursor line. `2dd`: Cut cursor and next line
+
+- `yy`: Copy cursor line. `2yy`: Copy cursor and next line
+
+- `p`: Paste at next line of cursor. `2p`: Paste at next line of cursor 2 times
+
+- `Ctrl + F`: Page Up. `Ctrl + U`: Page Up Half.
+
+- `Ctrl + B`: Page Down. `Ctrl + D`: Page Down Half.
+
+### Insert mode
+
+- Into insert mode
+  - `i`: before cursor
+  - `I`: line beginning
+  - `a`: after cursor
+  - `A`: line end
+  - `o`: next new line
+  - `O`: previous new line
+
+- Edit
+  - `^`: jump to line beginning
+  - `$`: jump to line end
+
+### Last line mode
+
+- `:`: Into last line mode
+- `:q`: exit
+- `:wq`: save and exit
+- `:set nu`: show line number
+- `:set nonu`: close line number
+
+# FAQ
+
+## 文本
+
+### 替换
+
+```sh
+sed -i 's/<source-content>/<new-content>/g' '<file>'
+# e.g.
+sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件中的 aaa 替换成 bbb
+```
+
+### 快速向文件添加内容
+
+```sh
+echo "<content>" > <file>
+# e.g.
+echo "Hello World!" > my-file.txt
+```
+
 # 相关条目
-
-- [Shell Command Language](shell-command-language.md)
-- [Shell Commands](shell-commands.md)
-

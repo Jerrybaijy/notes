@@ -44,7 +44,7 @@ echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
 
 ## 环境变量
 
-> [`export`](<shell-commands.md#`export`>)
+> [`export`](shell.md#`export`)
 
 # 数据类型
 
@@ -56,21 +56,21 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
 
 - **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
 
-    ```sh
-    # 引用变量
-    NAME="World"
-    echo "Hello, ${NAME}!" # Hello, World!
-    
-    # 转义
-    echo "Hello, \"World\"!" # Hello, "World"!
-    ```
+  ```sh
+  # 引用变量
+  NAME="World"
+  echo "Hello, ${NAME}!" # Hello, World!
+
+  # 转义
+  echo "Hello, \"World\"!" # Hello, "World"!
+  ```
 
 - **单引号**：会**完全保留**其中的字符，不进行任何特殊的处理。
 
-    ```sh
-    NAME="World"
-    echo 'Hello, ${NAME}!' # Hello, ${NAME}!
-    ```
+  ```sh
+  NAME="World"
+  echo 'Hello, ${NAME}!' # Hello, ${NAME}!
+  ```
 
 ### 转义
 
