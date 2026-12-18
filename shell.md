@@ -38,22 +38,23 @@ tags:
 
 # POSIX
 
-[**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称。POSIX 是一系列 Unix-like 操作系统 Shell 的规范。
+[**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称，是一系列 Unix-like 操作系统 Shell 的规范。
 
-分为四大部分，其中第3部分 `Shell & Utilities` 可作为日常查询使用：
+POSIX 的文档分为四大部分：
 
-1. [**Base Definitions**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xbd.html)（基础定义）：术语、常量、头文件、通用约定；
-2. [**System Interfaces**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xsh.html)（系统接口）：C 语言 API，例如 `open`、`read`、`write`、`fork`、`pthread`、信号、文件、进程、时间等；
-3. [**Shell & Utilities**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)（Shell 和工具）：标准 sh 脚本语义、`ls`、`grep`、`awk` 等常用命令行为；
-    1. [Introduction](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html)
-    2. [Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)（Shell 命令语言）：包含**语法**、**特殊 Shell 内建命令**...
-    3. [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)（工具）：独立命令，包含**普通 Shell 内建命令**和**外部命令**
-4. [**Rationale**](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)（理由）：说明设计理由。
+> [!NOTE]
+>
+> 每部分的任意章节顶部，点击 `Home` 都会进入到该部分的完整索引目录。
 
-其它链接：
+1. [Base Definitions](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xbd.html)：基础定义
+2. [System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xsh.html)：系统接口
+3. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)：Shell 和 Standard Utilities
+4. [Rationale](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)：设计理由
 
-- [Shell & Utilities 的完整目录](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/contents.html)
-- [Alphabetic Index](https://pubs.opengroup.org/onlinepubs/9799919799/idx/index.html)：按字母索引
+## 待学习
+
+- [Shell Commands](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
+- [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
 
 # Shell 解释器
 
@@ -69,19 +70,19 @@ tags:
 
 - 查看 login shell
 
-    ```bash
+    ```sh
     echo $SHELL
     ```
 
 - 如果想将 shell 解释器临时修改为 bash：
 
-    ```bash
+    ```sh
     bash
     ```
 
 - 如果想将 login shell 永久修改为 bash：
 
-    ```bash
+    ```sh
     chsh -s /bin/bash
     ```
 
@@ -93,13 +94,13 @@ tags:
 
 - **查看 login shell**：如果显示的是 `/bin/sh`，说明 login shell 为 sh
 
-    ```bash
+    ```sh
     echo $SHELL
     ```
 
 - 查看系统允许作为 `login shell` 的 shell 解释器，这个文件就是“合法登录 shell 白名单”，`chsh` 只允许切到该文件里的路径。以 Ubuntu 为例：
 
-    ```bash
+    ```sh
     cat /etc/shells
     ```
 
@@ -117,7 +118,7 @@ tags:
 
 - 查看系统中是否装了以下 shell 解释器，以 Ubuntu 为例：
 
-    ```bash
+    ```sh
     for s in bash zsh fish dash ksh tcsh csh ash; do
       command -v $s && $s --version 2>&1 | head -1
     done
@@ -146,13 +147,13 @@ tags:
 
 1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
 
-    ```bash
+    ```sh
     nano ~/.bashrc
     ```
 
 2. 在文件末尾添加以下内容并保存
 
-    ```bash
+    ```sh
     # ============================================================
     #  Git 分支显示
     # ============================================================
@@ -202,7 +203,7 @@ tags:
 
 3. 重置生效
 
-    ```bash
+    ```sh
     source ~/.bashrc
     ```
 
@@ -212,18 +213,18 @@ tags:
 
 **Shell 脚本**是一个包含了一系列 **Shell 命令**的文本文件。
 
-```shell
+```sh
 #!/bin/bash
 echo "Hello World!"
 ```
 
-- `#!/bin/bash`：Shebang，指定解释器。
+- `#!/bin/bash`：Shebang，指定 shell 解释器。
 - `#`，注释，可以在行尾注释。
 - **`exec $SHELL`**：执行完毕保持窗口。
 
 ## 注释
 
-```shell
+```sh
 #!/bin/bash
 
 # /**
@@ -248,7 +249,7 @@ main
 
 ## 执行 Shell 脚本
 
-执行 Shell 脚本有三种方法：
+执行 shell 脚本有三种方法：
 
 - 作为可执行程序
 - 作为解释器参数
@@ -256,17 +257,17 @@ main
 
 ### 作为可执行程序
 
-```bash
+```sh
 ./my-sh.sh
 ```
 
-注意，一定要写成 **./my-sh.sh**，而不是 **my-sh.sh**，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./test.sh` 告诉系统说，就在当前目录找。
+注意，一定要写成 `./my-sh.sh`，而不是 `my-sh.sh`，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./my-sh.sh` 告诉系统说，就在当前目录找。
 
 ### 作为解释器参数
 
 直接运行解释器，其参数就是 shell 脚本的文件名。
 
-```bash
+```sh
 /bin/bash my-sh.sh
 ```
 
@@ -280,7 +281,7 @@ main
 
 > [Shell 传递参数](https://www.runoob.com/linux/linux-shell-passing-arguments.html)
 
-```shell
+```sh
 #!/bin/bash
 
 echo "Shell 传递参数实例！";
@@ -290,7 +291,7 @@ echo "第二个参数为：$2";
 echo "第三个参数为：$3";
 ```
 
-```bash
+```sh
 $ ./my-sh.sh 1 2 3
 Shell 传递参数实例！
 执行的文件名：./test.sh
@@ -315,8 +316,45 @@ Shell 传递参数实例！
 
 创建并进入目录
 
-```bash
+```sh
 DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
+```
+
+# Shell 模式
+
+## POSIX 模式
+
+**POSIX 模式**是 shell 的一组兼容开关，用于让 shell 的行为尽量符合 POSIX 标准。
+
+### 主要影响
+
+- 调整内建命令、变量、展开、错误处理等行为，使其更接近 POSIX 规范。
+- 可能禁用或改变 shell 自身的扩展特性。
+- 影响启动文件、命令查找、脚本退出和部分语法解析。
+- 不同 shell 的具体实现和选项可能存在差异。
+
+### 不同 shell 的 POSIX 支持程度不同
+
+Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
+
+- 不是所有 shell 都有完全相同的选项；
+- 某些 shell 可能默认就更接近 POSIX；
+- 某些非标准特性在 POSIX 模式下会被禁用或改变；
+- 即使开启 POSIX 模式，也不一定能消除所有实现差异。
+
+### 生效范围
+
+仅影响当前 shell 进程；重启终端后默认恢复，除非写入启动配置文件。
+
+### 常用命令
+
+```sh
+# 查看状态
+set -o | grep posix
+# 开启
+set -o posix
+# 关闭
+set +o posix
 ```
 
 # 路径
@@ -338,14 +376,14 @@ DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 
 - 使用转义字符 `\` 进行转义
 
-    ```bash
+    ```sh
     # 使用反斜杠 \ 转义
     cd /media/jerry/VMware\ Tools
     ```
 
 - 使用边界标记
 
-    ```bash
+    ```sh
     # 使用引号标记
     cd '/media/jerry/VMware Tools'
     ```

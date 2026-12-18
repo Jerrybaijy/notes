@@ -8,11 +8,99 @@ tags:
 
 # Overview
 
-[**Shell 命令**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap03.html)，官方称为 **Utilities**，是 Shell 中调用程序的命令。
+[**Shell 命令**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap03.html)，官方称为 [**Utility**](shell-commands.md#Utility)，是 Shell 中调用程序的命令。
 
-> [Utilities - POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：独立命令（普通 Shell 内建命令、外部命令）
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)
 >
-> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)：特殊 Shell 内建命令
+> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+>
+> [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)
+
+# Utility Definitions
+
+## Utility
+
+[**Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_410)（实用程序），是可以从 shell 中按名称调用的实用程序。
+
+> [!CAUTION]
+>
+> [官方定义](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_410)中有提到 Utility 不包括 [Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html) 中的 [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)。
+
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：含 [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06) 及其它 Standard Utility，不含 [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html) 和 [Declaration Utility](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)
+
+## Built-In Utility
+
+[**Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_54)（内建实用程序），是在 shell 内实现的 [Utility](shell-commands.md#Utility)，包含两种类型：
+
+- [Special Built-In Utility](<shell-commands.md#Special Built-In Utility>)
+- [Regular Built-In Utility](<shell-commands.md#Regular Built-In Utility>)
+
+## Special Built-In Utility
+
+[**Special Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)（特殊内建实用程序），是具有特殊性质的 [Utility](shell-commands.md#Utility)，属于 [Built-In Utility](<shell-commands.md#Built-In Utility>)。
+
+> [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15) | [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+
+它与 [Regular Built-In Utility](<shell-commands.md#Regular Built-In Utility>) 在两个方面有所[不同](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)：
+
+1. Special Built-In Utility 发生错误时，可能导致执行该 utility 的 shell 中止；而 Regular Built-In Utility 发生错误时，不允许导致执行该 utility 的 shell 中止。
+2. 在调用 Special Built-In Utility 之前出现的变量赋值会保留在当前 shell 环境中；而 Regular Built-In Utility 或其他 utility 则不会如此。
+
+## Regular Built-In Utility
+
+[**Regular Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)（常规内建实用程序），可以通过大多数 [Standard Utility](<shell-commands.md#Standard Utility>) 在命令语言解释器中实现，但不包括：
+
+1. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的 [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)
+2. [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tagtcjh_13) 中的 intrinsic utilities，不含 [kill](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/kill.html)。
+
+Regular Built-In Utility 属于 [Built-In Utility](<shell-commands.md#Built-In Utility>)，但[不一定必须内建在 shell 中](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_54)。
+
+> [Regular Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)：POSIX.1-2024 没有具体清单，且表述和 [POSIX.1-2017](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap01.html#tag_17_06) 差很多。
+
+## Standard Utility
+
+[**Standard Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_356)（标准实用程序），是 [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的 [Utility](shell-commands.md#Utility)。
+
+## Intrinsic Utility
+
+[**Intrinsic Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_178)（内禀实用程序），是一种在命令查找过程中不需要进行 `PATH` 搜索的 [Utility](shell-commands.md#Utility)，通常以 [Regular Built-In Utility](<shell-commands.md#Regular Built-In Utility>) 的形式实现。
+
+> [Intrinsic Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)
+
+## Declaration Utility
+
+[**Declaration Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)（声明实用程序），是一种用于声明的 [Utility](shell-commands.md#Utility)，它可以接收会产生变量赋值的参数，并且这些赋值会保留在当前 shell 环境中。
+
+以下 Standard Utility 属于 Declaration Utility：：[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/export.html)、[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/readonly.html)，以及在特定条件下的 [`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html)。
+
+# Utility Argument Syntax
+
+[Utility Argument Syntax](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12) 是 [Standard Utility](<shell-commands.md#Standard Utility>) 的参数语法。
+
+```sh
+utility_name [-a] [-b] [-c option_argument]
+ [-d|-e] [-f[option_argument]] [operand...]
+```
+
+- `utility_name`：utility 名称
+- `option`：选项
+- `option_argument`：选项的参数
+- `operand`：操作数
+- `[]`：可选
+- `|`：互斥
+- `...`：允许出现一个或多个
+
+## 组合选项
+
+可以将所有不带 `option_argument` 的独立 `option` 组合在一起
+
+```sh
+utility_name [-abcDxyz]
+# e.g.
+ls -al
+```
+
+
 
 # POSIX 标准命令
 
@@ -25,17 +113,186 @@ tags:
 
 ## 命令分组
 
-按功能分组：
+### 文件与目录
 
-- 文件与目录：`basename, cat, chgrp, chmod, chown, cksum, cp, dd, df, dirname, du, find, ln, ls, mkdir, mkfifo, mv, pathchk, pax, pwd, rm, rmdir, test, touch, unlink`
-- 文本与数据处理：`awk, bc, cmp, comm, csplit, cut, diff, ed, expand, expr, fold, grep, head, join, nl, od, paste, printf, sed, sort, split, tail, tee, tr, unexpand, uniq, wc`
-- 进程、调度、信号：`at, batch, kill, nice, nohup, ps, renice, time, wait`
-- Shell intrinsic（基础强制）：`alias, cd, command, getopts, hash, read, type, ulimit, umask, unalias`
-- Special Built‑in：`. , :, break, continue, eval, exec, exit, export, readonly, return, set, shift, times, trap, unset`
-- 软件开发：`ar, make`
-- 系统、终端、身份、信息查询：`date, echo, getconf, id, logger, logname, mesg, newgrp, stty, tput, tty, uname, who`
-- 杂项、逻辑常量、解释器：`false, sh, sleep, true`
-- 可选组（UP、C_DEV、XSI、UUCP 等）：`bg, ex, fc, fg, jobs, man, more, talk, vi, c17, lex, yacc, localedef, admin, cflow, ctags, cxref, fort77, get, m4, nm, patch, prs, sact, sccs, strings, strip, unget, val, what, asa, compress, crontab, ipcrm, ipcs, lp, qalter, qdel, qhold, qmove, qmsg, qrerun, qrls, qselect, qsig, qstat, qsub, rmdel, uucp, uustat, uux`
+- `basename`
+- `cat`
+- `chgrp`
+- `chmod`
+- `chown`
+- `cksum`
+- `cp`
+- `dd`
+- `df`
+- `dirname`
+- `du`
+- `find`
+- `ln`
+- `ls`
+- `mkdir`
+- `mkfifo`
+- `mv`
+- `pathchk`
+- `pax`
+- `pwd`
+- `rm`
+- `rmdir`
+- `test`
+- `touch`
+- `unlink`
+
+### 文本与数据处理
+
+- `awk`
+- `bc`
+- `cmp`
+- `comm`
+- `csplit`
+- `cut`
+- `diff`
+- `ed`
+- `expand`
+- `expr`
+- `fold`
+- `grep`
+- `head`
+- `join`
+- `nl`
+- `od`
+- `paste`
+- `printf`
+- `sed`
+- `sort`
+- `split`
+- `tail`
+- `tee`
+- `tr`
+- `unexpand`
+- `uniq`
+- `wc`
+
+### 进程、调度、信号
+
+- `at`
+- `batch`
+- `kill`
+- `nice`
+- `nohup`
+- `ps`
+- `renice`
+- `time`
+- `wait`
+
+### Shell intrinsic（基础强制）
+
+- `alias`
+- `cd`
+- `command`
+- `getopts`
+- `hash`
+- `read`
+- `type`
+- `ulimit`
+- `umask`
+- `unalias`
+
+### Special Built‑in
+
+- `.`
+- `:`
+- `break`
+- `continue`
+- `eval`
+- `exec`
+- `exit`
+- `export`
+- `readonly`
+- `return`
+- `set`
+- `shift`
+- `times`
+- `trap`
+- `unset`
+
+### 软件开发
+
+- `ar`
+- `make`
+
+### 系统、终端、身份、信息查询
+
+- `date`
+- `echo`
+- `getconf`
+- `id`
+- `logger`
+- `logname`
+- `mesg`
+- `newgrp`
+- `stty`
+- `tput`
+- `tty`
+- `uname`
+- `who`
+
+### 杂项、逻辑常量、解释器
+
+- `false`
+- `sh`
+- `sleep`
+- `true`
+
+### 可选组（UP、C_DEV、XSI、UUCP 等）
+
+- `admin`
+- `asa`
+- `bg`
+- `c17`
+- `compress`
+- `crontab`
+- `ctags`
+- `cxref`
+- `ex`
+- `fc`
+- `fg`
+- `fort77`
+- `get`
+- `ipcrm`
+- `ipcs`
+- `lex`
+- `localedef`
+- `lp`
+- `m4`
+- `man`
+- `more`
+- `nm`
+- `patch`
+- `prs`
+- `qalter`
+- `qdel`
+- `qhold`
+- `qmove`
+- `qmsg`
+- `qrerun`
+- `qrls`
+- `qselect`
+- `qsig`
+- `qstat`
+- `qsub`
+- `rmdel`
+- `sact`
+- `sccs`
+- `strings`
+- `strip`
+- `talk`
+- `unget`
+- `uucp`
+- `uustat`
+- `uux`
+- `val`
+- `vi`
+- `what`
+- `yacc`
 
 ## 命令列表
 
@@ -105,9 +362,9 @@ cd <dir>
 cd my-dir
 ```
 
-### `cd` 技巧
+### `cd` 技巧
 
-不指定 `<dir>` 时将进入 user 目录，等同于 `cd ~`。
+不指定 `<dir>` 时将进入 user 目录，等同于 `cd ~`。
 
 ## `pwd`
 
@@ -418,11 +675,13 @@ echo "<content>" > <file>
 echo "Hello World!" > my-file.txt
 ```
 
-# `echo`
+# 未分类
+
+## `echo`
 
 [`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 命令用于为标准输出写入参数，属于[普通 Shell 内建命令](<shell-commands.md#POSIX 标准命令>)。
 
-## 基础实现
+### 基础实现
 
 `echo` 命令用于在标准输出（终端）上打印文本。
 
@@ -430,7 +689,7 @@ echo "Hello World!" > my-file.txt
 echo "输出文本"
 ```
 
-## `-e`
+### `echo -e`
 
 `-e` 选项用于启用 `echo` 命令的**转义功能**。以下是改变输出文本样式的示例：
 
@@ -440,11 +699,11 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 ![image-20261113205258042](assets/image-20261113205258042.png)
 
-# `type`
+## `type`
 
 [`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 命令用于获取一个命令的类型，属于[普通 Shell 内建命令](<shell-commands.md#POSIX 标准命令>)。
 
-## 基础实现
+### 基础实现
 
 ```sh
 type <command-name>
@@ -453,7 +712,7 @@ type echo
 # echo is a shell builtin
 ```
 
-## `type -a`
+### `type -a`
 
 `-a` 选项可列出全部定义
 
@@ -467,11 +726,11 @@ type -a grep
 # grep is /bin/grep
 ```
 
-# `export`
+## `export`
 
 [`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于[特殊 Shell 内建命令](<shell-commands.md#POSIX 标准命令>)。
 
-## 基础实现
+### 基础实现
 
 使用 `export` 关键字将变量提升为环境变量。仅在当前的 **Shell 会话**（或当前终端窗口）及其派生出的子进程中有效。
 
@@ -479,7 +738,7 @@ type -a grep
 export PATH="/usr/local/bin:$PATH"
 ```
 
-## 用户名和密码
+### 用户名和密码
 
 避免在历史记录 (Shell History) 或脚本中直接暴露敏感的用户名和 Token。虽然它们不是永久的，但对于单次会话中的多次操作非常实用。
 
@@ -504,4 +763,3 @@ export PATH="/usr/local/bin:$PATH"
     # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
     # (然后会提示您输入密码/PAT)
     ```
-

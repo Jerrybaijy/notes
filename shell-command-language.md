@@ -19,7 +19,7 @@ tags:
 
 变量名和等号之间不能有空格。
 
-```bash
+```sh
 NAME="World"
 AGE=30
 ```
@@ -28,14 +28,14 @@ AGE=30
 
 使用 `$` 符号来引用变量的值。
 
-```bash
+```sh
 NAME="World"
 echo "Hello, $NAME"
 ```
 
 使用 `{}` 可规定变量的边界
 
-```bash
+```sh
 NAME="World"
 
 echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
@@ -56,7 +56,7 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
 
 - **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
 
-    ```bash
+    ```sh
     # 引用变量
     NAME="World"
     echo "Hello, ${NAME}!" # Hello, World!
@@ -67,7 +67,7 @@ Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引
 
 - **单引号**：会**完全保留**其中的字符，不进行任何特殊的处理。
 
-    ```bash
+    ```sh
     NAME="World"
     echo 'Hello, ${NAME}!' # Hello, ${NAME}!
     ```
@@ -99,7 +99,7 @@ echo 'Hello, \"World\"!' # Hello, \"World\"!
 
 **`|`**：管道符，命令输出传递；e.g.：打开 `tmp` 目录中的 `html.py` 文件，然后找出字符串 `jquery-1.11.3.min.js`
 
-```bash
+```sh
 cat /tmp/html.py | grep jquery-1.11.3.min.js
 ```
 
@@ -109,7 +109,7 @@ cat /tmp/html.py | grep jquery-1.11.3.min.js
 
 使用方括号 `[ ... ]` 或双层方括号 `[[ ... ]]` 进行条件测试。
 
-```bash
+```sh
 if [ -f "venv/bin/activate" ]; then
     # Linux/macOS/Git Bash
     source venv/bin/activate
@@ -124,7 +124,7 @@ fi
 
 ## 循环结构
 
-```bash
+```sh
 for file in *.log; do
     echo "Processing $file"
 done
@@ -138,7 +138,7 @@ done
 
 # 函数
 
-```bash
+```sh
 my_function() {
     echo "Executing function with argument: $1"
     return 0
@@ -155,7 +155,7 @@ my_function "test_value"
 
 ## 基本语法
 
-```bash
+```sh
 # 花括号扩展
 前缀{项1,项2,项3...}后缀
 
@@ -165,7 +165,7 @@ my_function "test_value"
 
 ## 创建多个同级目录/文件
 
-```bash
+```sh
 # 目录：等价于 mkdir -p a b c（生成3个同级目录）
 mkdir -p {a,b,c}
 
@@ -175,7 +175,7 @@ touch file{1,2,3}.txt
 
 ## 共享前缀/后缀
 
-```bash
+```sh
 # 目录：等价于 mkdir -p a/b a/c a/d（a下创建b、c、d子目录）
 mkdir -p a/{b,c,d}
 
@@ -185,7 +185,7 @@ touch src/{index,app,utils}.js
 
 ## 嵌套扩展
 
-```bash
+```sh
 # 目录：生成 a/b/x、a/b/y、a/c（嵌套+平级结合）
 mkdir -p a/{b/{x,y},c}
 
@@ -202,7 +202,7 @@ echo {a,b}{1,2}
 
 ## 范围扩展
 
-```bash
+```sh
 # 数字范围：生成 dir1~dir5（5个目录）
 mkdir -p dir{1..5}
 
@@ -218,7 +218,7 @@ mkdir -p step{2..6..2}
 
 ## 综合示例
 
-```bash
+```sh
 # 前端（React）+ 后端（Flask）+ 数据库（MySQL）目录一次性创建
 mkdir -p \
 frontend/{public/{static/{css,js,images},favicon.ico},src/{components,hooks,pages,utils}} \
