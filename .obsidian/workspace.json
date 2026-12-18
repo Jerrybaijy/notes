@@ -86,7 +86,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "bash",
+                "query": "markd",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -110,7 +110,8 @@
               "title": "书签"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -204,11 +205,11 @@
       "bases:新建数据库": false
     }
   },
-  "active": "fc29e7929ce22b2e",
+  "active": "7d0595c7a4ece0b9",
   "lastOpenFiles": [
-    "shell-command-language.md",
-    "shell.md",
     "shell-note-recommand.md",
+    "shell.md",
+    "shell-command-language.md",
     "windows.md",
     "shell-commands.md",
     "新建 Markdown File.md",

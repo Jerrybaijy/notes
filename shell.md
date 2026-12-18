@@ -11,7 +11,7 @@ tags:
 
 # Overview
 
-[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个**命令解释器**和**脚本语言**，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
+[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个**命令语言解释器**，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
 
 > [POSIX Docs](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)
 
@@ -24,15 +24,7 @@ tags:
 - [Zsh](zsh.md)
 - ...
 
-在命令行里敲一个名字，它可能是以下三类之一：
-
-| 类型                    | 本质                       | 例子                                 | 特点                                                                |
-| ----------------------- | -------------------------- | ------------------------------------ | ------------------------------------------------------------------- |
-| **Shell 内建命令**      | 代码就在 shell 程序内部    | `cd`、`echo`、`pwd`、`alias`、`exit` | 不产生新进程，速度最快，`cd` 必须是内建（否则改不了父进程工作目录） |
-| **外部命令 / 独立程序** | 磁盘上一个独立的可执行文件 | `ls`、`grep`、`sed`、`awk`、`cat`    | 有独立路径（如 `/bin/ls`），通过 fork+exec 运行                     |
-| **Shell 关键字/函数**   | 语法或用户定义             | `if`、`for`、自定义函数              | 属于 shell 语法层面                                                 |
-
-# POSIX
+## POSIX
 
 [**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称，是一系列 Unix-like 操作系统 Shell 的规范。
 
@@ -47,17 +39,17 @@ POSIX 的文档分为四大部分：
 3. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)：Shell 和 Standard Utilities
 4. [Rationale](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)：设计理由
 
-# Shell 解释器
+## Shell 解释器
 
-## Interactive Shell
+### Interactive Shell
 
 **Interactive Shell**（交互 Shell），就是会和你交互、等待你手动输入命令的 shell。Shell 脚本为非交互 shell。
 
-## Login Shell
+### Login Shell
 
 **Login shell** 是用户登录系统时默认使用的 shell 解释器。
 
-### 修改 Login Shell
+#### 修改 Login Shell
 
 - 查看 login shell
 
@@ -81,7 +73,7 @@ POSIX 的文档分为四大部分：
 
 - 再次检查 login shell，如果显示的是 `/bin/bash`，说明 login shell 为 bash。
 
-## 查看系统中的 Shell 解释器
+### 查看系统中的 Shell 解释器
 
 - **查看 login shell**：如果显示的是 `/bin/sh`，说明 login shell 为 sh
 
@@ -126,13 +118,60 @@ POSIX 的文档分为四大部分：
   >
   > 虽然有些系统中的输出会有 `/bin/sh`，但这未必是真的 sh 解释器，也许它会软连接至 `/bin/bash`。
 
-# 命令提示符
+## Shell 模式
+
+### POSIX 模式
+
+**POSIX 模式**是 shell 的一组兼容开关，用于让 shell 的行为尽量符合 POSIX 标准。
+
+#### 主要影响
+
+- 调整内建命令、变量、展开、错误处理等行为，使其更接近 POSIX 规范。
+- 可能禁用或改变 shell 自身的扩展特性。
+- 影响启动文件、命令查找、脚本退出和部分语法解析。
+- 不同 shell 的具体实现和选项可能存在差异。
+
+#### 不同 shell 的 POSIX 支持程度不同
+
+Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
+
+- 不是所有 shell 都有完全相同的选项；
+- 某些 shell 可能默认就更接近 POSIX；
+- 某些非标准特性在 POSIX 模式下会被禁用或改变；
+- 即使开启 POSIX 模式，也不一定能消除所有实现差异。
+
+#### 生效范围
+
+仅影响当前 shell 进程；重启终端后默认恢复，除非写入启动配置文件。
+
+#### 常用命令
+
+```sh
+# 查看状态
+set -o | grep posix
+# 开启
+set -o posix
+# 关闭
+set +o posix
+```
+
+## Shell Command
+
+[**Shell Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
+
+- [Simple Command](<shell.md#Simple Command>)
+- [Pipeline](<shell.md#Pipeline>)
+- [List](<shell.md#List>)
+- [Compound Command](<shell.md#Compound Command>)
+- [Function Definition Command](<shell.md#Function Definition Command>)
+
+### 命令提示符
 
 **命令提示符**（Prompt），广义上指交互 shell 的整行提示符文本，如 `user@host:~$`。
 
 **启动脚本文件**：简单理解为命令提示符的配置文件。
 
-## 修改命令提示符
+#### 修改命令提示符
 
 可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
 
@@ -200,9 +239,35 @@ POSIX 的文档分为四大部分：
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
-# Shell 脚本
+### Simple Command
 
-**Shell 脚本**是一个包含了一系列 **Shell 命令**的文本文件。
+[**Simple Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01)
+
+### Pipeline
+
+[**Pipeline**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)
+
+**`|`**：管道符，命令输出传递；e.g.：打开 `tmp` 目录中的 `html.py` 文件，然后找出字符串 `jquery-1.11.3.min.js`
+
+```sh
+cat /tmp/html.py | grep jquery-1.11.3.min.js
+```
+
+### List
+
+[**List**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03)
+
+### Compound Command
+
+[**Compound Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04)
+
+### Function Definition Command
+
+[**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)
+
+## Shell Script
+
+[**Shell Script**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_335)（Shell 脚本），是一个包含一系列 **Shell 命令**的脚本文件。
 
 ```sh
 #!/bin/bash
@@ -213,7 +278,7 @@ echo "Hello World!"
 - `#`，注释，可以在行尾注释。
 - **`exec $SHELL`**：执行完毕保持窗口。
 
-## 注释
+### 注释
 
 ```sh
 #!/bin/bash
@@ -238,7 +303,7 @@ main() {
 main
 ```
 
-## 执行 Shell 脚本
+### 执行 Shell 脚本
 
 执行 shell 脚本有三种方法：
 
@@ -246,7 +311,7 @@ main
 - 作为解释器参数
 - 直接双击 `.sh` 文件
 
-### 作为可执行程序
+#### 作为可执行程序
 
 ```sh
 ./my-sh.sh
@@ -254,7 +319,7 @@ main
 
 注意，一定要写成 `./my-sh.sh`，而不是 `my-sh.sh`，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./my-sh.sh` 告诉系统说，就在当前目录找。
 
-### 作为解释器参数
+#### 作为解释器参数
 
 直接运行解释器，其参数就是 shell 脚本的文件名。
 
@@ -262,11 +327,11 @@ main
 /bin/bash my-sh.sh
 ```
 
-### 直接双击 `.sh` 文件
+#### 直接双击 `.sh` 文件
 
 在 Windows 中可直接双击执行 Shell 脚本。
 
-## 传递参数
+### 传递参数
 
 在执行 Shell 脚本时，可向脚本传递参数。脚本内获取参数的格式为 `$n`，**n** 代表第几个参数，`$0` 代表脚本文件名。
 
@@ -291,7 +356,7 @@ Shell 传递参数实例！
 第三个参数为：3
 ```
 
-### 特殊参数
+#### 特殊参数
 
 | 参数处理 |                                                                说明                                                                |
 | :------: | :--------------------------------------------------------------------------------------------------------------------------------: |
@@ -303,7 +368,7 @@ Shell 传递参数实例！
 |    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
 |    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
 
-## 脚本其它
+### 脚本其它
 
 创建并进入目录
 
@@ -311,44 +376,220 @@ Shell 传递参数实例！
 DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 ```
 
-# Shell 模式
+# Base Definitions
 
-## POSIX 模式
+## Character
 
-**POSIX 模式**是 shell 的一组兼容开关，用于让 shell 的行为尽量符合 POSIX 标准。
+[**Character**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58)（字符），一个或多个字节组成的序列，表示某个 [Character Set](<shell.md#Character Set>) 的成员。
 
-### 主要影响
+## Character Set
 
-- 调整内建命令、变量、展开、错误处理等行为，使其更接近 POSIX 规范。
-- 可能禁用或改变 shell 自身的扩展特性。
-- 影响启动文件、命令查找、脚本退出和部分语法解析。
-- 不同 shell 的具体实现和选项可能存在差异。
+[**Character Set**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_61)（字符集），用于表示、组织或控制 Character 的有限集合。
 
-### 不同 shell 的 POSIX 支持程度不同
+## Character String
 
-Bash、Zsh、Dash、Ksh 等都可能提供 POSIX 兼容模式，但：
+[**Character String**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)（字符串），一个连续字符序列，以（包含）第一个空字节结束。
 
-- 不是所有 shell 都有完全相同的选项；
-- 某些 shell 可能默认就更接近 POSIX；
-- 某些非标准特性在 POSIX 模式下会被禁用或改变；
-- 即使开启 POSIX 模式，也不一定能消除所有实现差异。
+## Token
 
-### 生效范围
+### Token
 
-仅影响当前 shell 进程；重启终端后默认恢复，除非写入启动配置文件。
+[**Token**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_399)，shell 在读取输入时将其视为单一单位的字符序列。Token 要么是一个 [Operand](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)，要么是一个 [Word](shell.md#Word)。
 
-### 常用命令
+### Token Recognition
 
-```sh
-# 查看状态
-set -o | grep posix
-# 开启
-set -o posix
-# 关闭
-set +o posix
+[Token **Recognition**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_03)，
+
+Shell 按行读取输入。输入行的长度不受限制。这些行使用两种主要模式进行解析：Token Recognition 以及 here-document 的处理。
+
+# Quoting
+
+[**Quoting**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)（引用），用于消除某些 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 或 [Word](shell.md#Word) 对 Shell 的特殊含义。Quoting 可以：
+
+- 保留后续段落中[特殊字符](shell.md#特殊字符)的字面含义
+- 阻止 [Reserved Word](<shell.md#Reserved Word>) 被识别为 Reserved Word
+- 在 here-document 处理过程中阻止[参数展开](<shell.md#Parameter Expansion>)和[命令替换](<shell.md#Command Substitution>)
+
+## 特殊字符
+
+> [Qupting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)
+
+```
+|  &  ;  <  >  (  )  $  `  \  "  '  <space>  <tab>  <newline>
+
+*  ?  [  ]  ^  -  !  #  ~  =  %  {  ,  }
 ```
 
-# Shell Utilities
+## Escape Character
+
+[Escape Character](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_01)（转义字符），未被引用的 `\` 应保留其后 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 的字面值，但换行符除外。
+
+使用转义字符 `\` 对**不以单引号引用**的[字符串](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)中的 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 进行转义。
+
+```sh
+# 转义双引号字符串中的双引号
+echo "Hello, \"World\"!" # Hello, "World"!
+
+# 转义无边界标记字符串中的双引号
+echo Hello, \"World\"! # Hello, "World"!
+
+# 不能转义单引号字符串中的双引号
+echo 'Hello, \"World\"!' # Hello, \"World\"!
+```
+
+## Single-Quotes
+
+[**Single-Quotes**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_02)（单引号），`''` 内的字符会保留字面值，不可以进行任何特殊的处理。单引号不能出现在 `''` 中。
+
+```sh
+NAME="World"
+echo 'Hello, ${NAME}!' # Hello, ${NAME}!
+```
+
+## Double-Quotes
+
+[**Double-Quotes**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_03)（双引号），`""` 内的字符会保留字面值，但 <code>\`</code>、`$` 和 `\` 除外。双引号不能出现在 `""` 中。
+
+优先使用 `"`，可以对字符串中的字符进行[**特殊处理**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_03)，如[参数展开](<shell.md#Parameter Expansion>)、转义等。
+
+```sh
+# 参数展开
+NAME="World"
+echo "Hello, ${NAME}!" # Hello, World!
+
+# 转义
+echo "Hello, \"World\"!" # Hello, "World"!
+```
+
+## Dollar-Single-Quotes
+
+[Dollar-Single-Quotes](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_04)
+
+# Word
+
+[**Word**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_420)
+
+## Reserved Word
+
+[**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字）
+
+### Reserved Words
+
+> [Reserved Words](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)
+
+```
+! { } case
+do done elif else
+esac fi for if
+in then until while
+
+[[ ]] function namespace select time
+```
+
+## Word Expansion
+
+### Word Expansion
+
+[**Word Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)
+
+- [Tilde Expansion](<shell.md#Tilde Expansion>)
+- [Parameter Expansion](<shell.md#Parameter Expansion>)
+- [Command Substitution](<shell.md#Command Substitution>)
+- [Arithmetic Expansion](<shell.md#Arithmetic Expansion>)
+- [Field Splitting](<shell.md#Field Splitting>)
+- [Pathname Expansion](<shell.md#Pathname Expansion>)
+- [Quote Removal](<shell.md#Quote Removal>)
+
+### Tilde Expansion
+
+[Tilde Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_01)（波浪号展开），
+
+### Parameter Expansion
+
+[Parameter Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_02)（参数展开），
+
+### Command Substitution
+
+[Command Substitution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_03)（命令替换），
+
+### Arithmetic Expansion
+
+[Arithmetic Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_04)（算数展开），
+
+### Field Splitting
+
+[Field Splitting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)（字段分割），
+
+### Pathname Expansion
+
+[Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），
+
+### Quote Removal
+
+[Quote Removal](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_07)（引号移除），
+
+# Parameters and Variables
+
+> [Parameters and Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)
+
+## Parameter
+
+[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（参数），是存储值的实体，可以用名称、数字或 [Special Parameters](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_02) 中列出的特殊字符表示。Parameter 有三种类型：
+
+- Positional Parameter
+- Special Parameter
+- Variable
+
+## Positional Parameter
+
+[**Positional Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_01)（位置参数），是由正整数的十进制表示表示的 [Parameter](shell.md#Parameter)。
+
+## Special Parameter
+
+[**Special Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_02)（特殊参数），是具有特殊性质的 [Parameter](shell.md#Parameter)。
+
+```
+*   @   #   ?   !   -   $   0
+```
+
+## Variable
+
+[**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)（变量），是一个 [Parameter](shell.md#Parameter)。
+
+### 赋值
+
+> [4.23 Variable Assignment](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)
+
+等号之间不能有空格
+
+```sh
+NAME="World"
+AGE=30
+```
+
+### 引用变量
+
+通过[参数展开](<shell.md#Parameter Expansion>)引用变量
+
+```sh
+NAME="World"
+echo "Hello, $NAME"
+```
+
+使用 `{}` 可规定变量的边界
+
+```sh
+NAME="World"
+
+echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
+echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
+```
+
+### 环境变量
+
+> [`export`](shell.md#`export`)
+
+# Utilities
 
 > [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)
 >
@@ -427,7 +668,7 @@ utility_name [-a] [-b] [-c option_argument]
 - `utility_name`：utility 名称
 - `option`：选项
 - `option_argument`：选项的参数
-- `operand`：操作数
+- [`operand`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)：操作数
 - `[]`：可选
 - `|`：互斥
 - `...`：允许出现一个或多个
@@ -894,96 +1135,6 @@ i
 - `:wq`: save and exit
 - `:set nu`: show line number
 - `:set nonu`: close line number
-
-# 变量
-
-## 赋值
-
-变量名和等号之间不能有空格。
-
-```sh
-NAME="World"
-AGE=30
-```
-
-## 引用变量
-
-使用 `$` 符号来引用变量的值。
-
-```sh
-NAME="World"
-echo "Hello, $NAME"
-```
-
-使用 `{}` 可规定变量的边界
-
-```sh
-NAME="World"
-
-echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
-echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
-```
-
-## 环境变量
-
-> [`export`](shell.md#`export`)
-
-# 数据类型
-
-## String
-
-### 边界标记
-
-Shell 中的[字符串边界标记](code-general.md#边界标记)可以用单引号，也可以用双引号，也可以不用引号。
-
-- **双引号**：优先使用 `"`，可以对字符串中的字符进行**特殊处理**，如引用变量、转义等。
-
-    ```sh
-    # 引用变量
-    NAME="World"
-    echo "Hello, ${NAME}!" # Hello, World!
-    
-    # 转义
-    echo "Hello, \"World\"!" # Hello, "World"!
-    ```
-
-- **单引号**：会**完全保留**其中的字符，不进行任何特殊的处理。
-
-    ```sh
-    NAME="World"
-    echo 'Hello, ${NAME}!' # Hello, ${NAME}!
-    ```
-
-### 转义
-
-在 Shell 中可以使用转义字符 `\` 对**不以单引号为边界标记**的字符串中的内容进行转义。
-
-```sh
-# 转义双引号字符串中的双引号
-echo "Hello, \"World\"!" # Hello, "World"!
-
-# 转义无边界标记字符串中的双引号
-echo Hello, \"World\"! # Hello, "World"!
-
-# 不能转义单引号字符串中的双引号
-echo 'Hello, \"World\"!' # Hello, \"World\"!
-```
-
-## Array
-
-> [Shell 数组](https://www.runoob.com/linux/linux-shell-array.html)
-
-# 运算符
-
-> [Shell 运算符](https://www.runoob.com/linux/linux-shell-basic-operators.html)
-
-# 管道符
-
-**`|`**：管道符，命令输出传递；e.g.：打开 `tmp` 目录中的 `html.py` 文件，然后找出字符串 `jquery-1.11.3.min.js`
-
-```sh
-cat /tmp/html.py | grep jquery-1.11.3.min.js
-```
 
 # 控制结构
 
