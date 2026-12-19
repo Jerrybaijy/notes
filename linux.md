@@ -28,9 +28,9 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
 
 5. 安装完成后，点击启动，设置用户名和密码。
 
-  > [!CAUTION]
-  >
-  > 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
+> [!CAUTION]
+>
+> 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
 
 ## 在物理机上安装
 
@@ -128,12 +128,6 @@ Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、�
     ```
 
 - 最后，使用 `dpkg` 离线安装本地 `deb` 包，手动处理依赖，手动更新升级。
-
-# 路径
-
-- **文件名大小写**：敏感
-- 其它详见 [Shell 路径](shell.md#路径)
-- 与其它系统对比见[路径对比](computer.md#路径)
 
 # Ubuntu Shortcut Keys
 
@@ -574,52 +568,52 @@ cat system_config.txt
 
 - 安装 [Zsh](zsh.md)
 
-    ```bash
-    # 安装
-    sudo apt install zsh
-    # 设置 Zsh 为默认 shell
-    chsh -s $(which zsh)
-    ```
+  ```bash
+  # 安装
+  sudo apt install zsh
+  # 设置 Zsh 为默认 shell
+  chsh -s $(which zsh)
+  ```
 
 - 安装 [Oh-My-Zsh](zsh.md#Oh-My-Zsh) 插件
 
-    ```bash
-    # 下载
-    wget https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh
-    # 安装
-    sh install.sh
-    ```
+  ```bash
+  # 下载
+  wget https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh
+  # 安装
+  sh install.sh
+  ```
 
 - 安装 Zsh 主题和插件
 
-    ```bash
-    # PowerLevel10k主题
-    git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
-    # zsh-autosuggestions自动提示插件
-    git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-    # zsh-syntax-highlighting语法高亮插件
-    git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-    ```
+  ```bash
+  # PowerLevel10k主题
+  git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
+  # zsh-autosuggestions自动提示插件
+  git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+  # zsh-syntax-highlighting语法高亮插件
+  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+  ```
 
 - 编辑 `~/.zshrc` 文件启用插件和主题
 
-    ```shell
-    # 修改主题
-    ZSH_THEME="powerlevel10k/powerlevel10k"
-    
-    # 启用插件
-    plugins=(
-      git
-      zsh-autosuggestions
-      zsh-syntax-highlighting
-    )
-    ```
+  ```shell
+  # 修改主题
+  ZSH_THEME="powerlevel10k/powerlevel10k"
+
+  # 启用插件
+  plugins=(
+    git
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+  )
+  ```
 
 - 重启终端，启动 PowerLevel10k 配置向导
 
-    ```bash
-    p10k configure
-    ```
+  ```bash
+  p10k configure
+  ```
 
 ## 在 Ubuntu 中修改命令提示符
 
@@ -631,30 +625,30 @@ cat system_config.txt
 
 - 使用 nano 修改 `~/.bashrc` 文件，将这一行取消注释：
 
-    ```shell
-    #force_color_prompt=yes
-    ```
+  ```shell
+  #force_color_prompt=yes
+  ```
 
 - 让配置立刻生效
 
-    ```bash
-    source ~/.bashrc
-    ```
+  ```bash
+  source ~/.bashrc
+  ```
 
 - 如果想修改颜色
 
-    修改第一个分支中的 PS1：
+  修改第一个分支中的 PS1：
 
-    ```shell
-    if [ "$color_prompt" = yes ]; then
-        PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
-    else
-        PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
-    fi
-    ```
+  ```shell
+  if [ "$color_prompt" = yes ]; then
+      PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+  else
+      PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+  fi
+  ```
 
-    可以修改为：
+  可以修改为：
 
-    ```shell
-    PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
-    ```
+  ```shell
+  PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
+  ```

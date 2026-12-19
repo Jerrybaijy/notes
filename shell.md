@@ -15,14 +15,7 @@ tags:
 
 > [POSIX Docs](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)
 
-它是一系列 Unix-like 操作系统的 Shell 规范，最常见和最有影响力的是 **Bourne Shell (sh)** 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
-
-常用 shell 解释器：
-
-- sh
-- [Bash](bash.md)
-- [Zsh](zsh.md)
-- ...
+它是一系列 Unix-like 操作系统的 Shell 规范，最常见和最有影响力的是 Bourne Shell (sh) 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
 
 ## POSIX
 
@@ -1259,37 +1252,6 @@ backend/{app/{api,models,config,logs},src,requirements.txt} \
 db/{sql,migrations,backup}
 ```
 
-# 路径
-
-## 路径符号
-
-| 符号 |      名称      |                       备注                        |
-| :--: | :------------: | :-----------------------------------------------: |
-| `/`  |   路径分隔符   |                                                   |
-| `/`  |     根目录     |                                                   |
-| `~`  |    用户目录    | 绝对路径 `/home/<username>`<br />环境变量 `$HOME` |
-| `.`  |    当前目录    |         大多数情况都可以省略当前目录路径          |
-| `..` |    上级目录    |                                                   |
-| `-`  | 上一次工作目录 |                                                   |
-
-## 路径中的特殊字符
-
-如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
-
-- 使用转义字符 `\` 进行转义
-
-    ```sh
-    # 使用反斜杠 \ 转义
-    cd /media/jerry/VMware\ Tools
-    ```
-
-- 使用边界标记
-
-    ```sh
-    # 使用引号标记
-    cd '/media/jerry/VMware Tools'
-    ```
-
 # FAQ
 
 ## 文本
@@ -1309,6 +1271,24 @@ echo "<content>" > <file>
 # e.g.
 echo "Hello World!" > my-file.txt
 ```
+
+## 路径中的特殊字符
+
+如果路径中包含特殊字符（如空格），需要特殊处理来避免错误，例如进入 `VMware Tools` 目录：
+
+- 使用转义字符 `\` 进行转义
+
+    ```sh
+    # 使用反斜杠 \ 转义
+    cd /media/jerry/VMware\ Tools
+    ```
+
+- 使用边界标记
+
+    ```sh
+    # 使用引号标记
+    cd '/media/jerry/VMware Tools'
+    ```
 
 # 待学习
 

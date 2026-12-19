@@ -20,7 +20,6 @@ tags:
 ## 系统
 
 <!-- prettier-ignore -->
-
 | 操作 | [Windows 快捷键](https://support.microsoft.com/zh-cn/windows/windows-%E7%9A%84%E9%94%AE%E7%9B%98%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F-dcc61a57-8ff0-cffe-9796-cb9706c75eec) |
 | :---: | :---: |
 | 锁定计算机 | <kbd>Win</kbd> + <kbd>L</kbd> |
@@ -324,7 +323,6 @@ KMS 是一种通过本地服务器管理激活的方式，通常用于企业环�
   ```
 
   **在以上代码中**：
-
   - 密钥为：[微软官方产品密钥（半年）专业版](https://learn.microsoft.com/zh-cn/windows-server/get-started/kms-client-activation-keys?tabs=server2025%2Cwindows1110ltsc%2Cversion1803%2Cwindows81)
   - KMS 服务器为非官方
 
@@ -438,23 +436,22 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 
 ## 路径
 
-与其它系统对比见[路径对比](computer.md#路径)
+与其它系统对比见[文件系统](file-system.md#路径)
 
 | 符号  |        名称        |                             备注                             |
 | :---: | :----------------: | :----------------------------------------------------------: |
 |       |    文件名大小写    |                            不敏感                            |
-|  `\`  |     路径分隔符     |               PowerShell 默认 `\`，也支持 `/`                |
-|  `\`  | 当前磁盘分区根目录 | 默认 `\`，也支持 `/`<br />GitBash 仅支持 `/`，为 Git Bash 的虚拟根目录 |
+|  `\`  |     路径分隔符     |           Windows PowerShell 默认 `\`，也支持 `/`            |
+|  `\`  | 当前磁盘分区根目录 | 默认 `\`，也支持 `/`<br />Windows GitBash：仅支持 `/`，为 Git Bash 的虚拟根目录 |
 | `C:\` |     C 盘根目录     |                     GitBash 也支持 `/c`                      |
 |  `~`  |      用户目录      |     绝对路径 `C:\Users\<username>`<br />环境变量 `$HOME`     |
 |  `.`  |      当前目录      |               大多数情况都可以省略当前目录路径               |
 | `..`  |      上级目录      |                                                              |
-|  `-`  |   上一次工作目录   |    Windows GitBash：支持<br />Windows PowerShell：不支持     |
+|  `-`  |   上一次工作目录   |    Windows PowerShell：不支持<br />Windows GitBash：支持     |
 
 ## C 盘常见目录
 
 <!-- prettier-ignore -->
-
 | 目录路径 | 说明 |
 | :--: | :--: |
 | `C:\Windows` | 系统核心目录，存放系统文件、驱动程序和配置数据 |
@@ -476,26 +473,24 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 # 还原点
 
 - **注意**
-    - 还原点只是对系统配置的保存，并不是对 C 盘文件的保存
-    - 系统会定期覆盖最前面的还原点
+  - 还原点只是对系统配置的保存，并不是对 C 盘文件的保存
+  - 系统会定期覆盖最前面的还原点
 
 ## 创建还原点
 
 - 创建还原点准备
-
-    - 在敏感操作之前最好创建还原点
-    - 在磁盘管理中清除系统垃圾
-    - 重启电脑
+  - 在敏感操作之前最好创建还原点
+  - 在磁盘管理中清除系统垃圾
+  - 重启电脑
 
 - 开始图标 > 右键 > 系统 > 系统保护 > 选择 C 盘 > 配置
 
-    ![image-20231214143238980](assets/image-20231214143238980.png)
+  ![image-20231214143238980](assets/image-20231214143238980.png)
 
 - 创建
+  - 创建还原点之前，应该在系统还原中扫描一下受影响的程序，并将它们和 C 盘可用空间标记在新还原点的描述中
 
-    - 创建还原点之前，应该在系统还原中扫描一下受影响的程序，并将它们和 C 盘可用空间标记在新还原点的描述中
-
-        ![image-20231214145650223](assets/image-20231214145650223.png)
+    ![image-20231214145650223](assets/image-20231214145650223.png)
 
 ## 恢复还原点
 
@@ -505,16 +500,15 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 
 - 扫描可能因为还原受影响的软件，以便还原以后再次安装（仅供参考，以还原点描述为准）
 
-    ![image-20231214150307485](assets/image-20231214150307485.png)
+  ![image-20231214150307485](assets/image-20231214150307485.png)
 
-    ![image-20231214150505681](assets/image-20231214150505681.png)
+  ![image-20231214150505681](assets/image-20231214150505681.png)
 
 - 恢复系统至还原点
 
 - 还原后的操作
-
-    - 如果对还原以后的效果不满意，可撤销还原。
-    - 如果满意，可再次安装受影响的软件，重新安装软件需要重新登录，但不需要重新配置。
+  - 如果对还原以后的效果不满意，可撤销还原。
+  - 如果满意，可再次安装受影响的软件，重新安装软件需要重新登录，但不需要重新配置。
 
 # 环境变量
 
@@ -976,9 +970,9 @@ reg delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" 
 # 相关条目
 
 - **包管理器**
-    - [WinGet](winget.md)：Windows 原生
-    - [Scoop](scoop.md)：社区维护
-    - [Chocolatey](chocolatey.md)：社区维护
+  - [WinGet](winget.md)：Windows 原生
+  - [Scoop](scoop.md)：社区维护
+  - [Chocolatey](chocolatey.md)：社区维护
 - [Microsoft Office](microsoft-office.md)
 - [PowerShell](powershell.md)
 - [Windows Terminal](windows-terminal.md)
