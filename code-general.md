@@ -1454,8 +1454,8 @@ for (初始化变量; 条件表达式; 更新表达式) {
 
 ### 参数
 
-- **形参**：函数定义时声明的参数，是一个占位符。
-- **实参**：在函数调用时实际传递给函数的参数值，用以替换形参。
+- **形参**（parameter）：函数定义时声明的参数，是一个占位符。
+- **实参**（argument）：在函数调用时实际传递给函数的参数值，用以替换形参。
 - 任意数据类型都可做实参；
 
 #### 传参方式
@@ -1850,5 +1850,13 @@ my-folder1/
   │
   ├── my-folder2/
   └── my-python.py
+```
+
+```
+输入字符
+  ↓ Token Recognition
+Tokens = Words + Operators
+  ↓ Word Expansions
+Fields：被用作 utility 名称及其 argument
 ```
 

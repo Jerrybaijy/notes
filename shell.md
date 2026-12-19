@@ -11,7 +11,7 @@ tags:
 
 # Overview
 
-[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个**命令语言解释器**，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
+[**Shell**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_01) 是一个[**命令语言解释器**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_77)，本质上是一个命令行程序，负责读取用户输入的命令（或脚本文件），解析后交给操作系统内核执行，再把结果返回给用户。它是用户与系统内核之间的“翻译层”。
 
 > [POSIX Docs](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)
 
@@ -31,6 +31,11 @@ POSIX 的文档分为四大部分：
 2. [System Interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xsh.html)：系统接口
 3. [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html)：Shell 和 Standard Utilities
 4. [Rationale](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xrat.html)：设计理由
+
+POSIX 文档不同于一般用户文档，同一件事的定义和使用方法一般在不同的部分中，比如：
+
+- 定义：在 [Base Definitions](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xbd.html) 中
+- 使用方法：在 [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中
 
 ## Shell 解释器
 
@@ -148,9 +153,23 @@ set -o posix
 set +o posix
 ```
 
-## Shell Command
+# Base Definitions
 
-[**Shell Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
+## Character
+
+[**Character**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58)（字符），一个或多个字节组成的序列，表示某个 [Character Set](<shell.md#Character Set>) 的成员。
+
+## Character Set
+
+[**Character Set**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_61)（字符集），用于表示、组织或控制 Character 的有限集合。
+
+## Character String
+
+[**Character String**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)（字符串），一个连续字符序列，以（包含）第一个空字节结束。
+
+# Shell Command
+
+[**Shell Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09) 是一种执行特定任务的指令。
 
 - [Simple Command](<shell.md#Simple Command>)
 - [Pipeline](<shell.md#Pipeline>)
@@ -158,107 +177,111 @@ set +o posix
 - [Compound Command](<shell.md#Compound Command>)
 - [Function Definition Command](<shell.md#Function Definition Command>)
 
-### 命令提示符
+## Simple Command
+
+[**Simple Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01)
+
+## Pipeline
+
+[**Pipeline**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)（管道），是由一个或多个 [simple command](<shell.md#Simple Command>) 组成的序列。
+
+- 每个命令由 `|` 分隔开
+- 前一个命令的标准输出连接到下一个命令的标准输入
+
+```sh
+[!] command1 [ | command2 ...]
+
+# e.g.：打开 my-file.txt 文件，然后找出 my-text 字符串
+cat my-file.txt | grep my-text
+```
+
+## List
+
+[**List**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03)
+
+## Compound Command
+
+[**Compound Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04)
+
+## Function Definition Command
+
+[**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)
+
+## 命令提示符
 
 **命令提示符**（Prompt），广义上指交互 shell 的整行提示符文本，如 `user@host:~$`。
 
 **启动脚本文件**：简单理解为命令提示符的配置文件。
 
-#### 修改命令提示符
+### 修改命令提示符
 
 可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 Bash 为例：
 
 1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
 
-   ```sh
-   nano ~/.bashrc
-   ```
+    ```sh
+    nano ~/.bashrc
+    ```
 
 2. 在文件末尾添加以下内容并保存
 
-   ```sh
-   # ============================================================
-   #  Git 分支显示
-   # ============================================================
-
-   # 加载 git-prompt.sh，提供 __git_ps1
-   for _f in \
-       /usr/share/git-core/contrib/completion/git-prompt.sh \
-       /usr/local/share/git-core/contrib/completion/git-prompt.sh \
-       /etc/bash_completion.d/git-prompt \
-       "$HOME/.git-prompt.sh"
-   do
-       [ -r "$_f" ] && . "$_f" && break
-   done
-   unset _f
-
-   # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
-   # GIT_PS1_SHOWDIRTYSTATE=1
-
-   # 分支段：青色；不在 Git 仓库时输出空串
-   # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
-   # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
-   __git_branch_ps1() {
-       local branch
-       branch=$(__git_ps1 "%s")
-       [ -n "$branch" ] && printf ' %s(%s)%s' \
-           $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
-   }
-
-   # 兜底：系统没有 __git_ps1 时自行读取分支名
-   if ! declare -F __git_ps1 >/dev/null 2>&1; then
-       __git_branch_ps1() {
-           local ref
-           ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
-               || ref=$(git rev-parse --short HEAD 2>/dev/null) \
-               || return
-           printf ' %s(%s)%s' \
-               $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
-       }
-   fi
-
-   # ============================================================
-   #  命令行提示符
-   #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
-   # ============================================================
-   PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
-   ```
+    ```sh
+    # ============================================================
+    #  Git 分支显示
+    # ============================================================
+    
+    # 加载 git-prompt.sh，提供 __git_ps1
+    for _f in \
+        /usr/share/git-core/contrib/completion/git-prompt.sh \
+        /usr/local/share/git-core/contrib/completion/git-prompt.sh \
+        /etc/bash_completion.d/git-prompt \
+        "$HOME/.git-prompt.sh"
+    do
+        [ -r "$_f" ] && . "$_f" && break
+    done
+    unset _f
+    
+    # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
+    # GIT_PS1_SHOWDIRTYSTATE=1
+    
+    # 分支段：青色；不在 Git 仓库时输出空串
+    # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
+    # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
+    __git_branch_ps1() {
+        local branch
+        branch=$(__git_ps1 "%s")
+        [ -n "$branch" ] && printf ' %s(%s)%s' \
+            $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
+    }
+    
+    # 兜底：系统没有 __git_ps1 时自行读取分支名
+    if ! declare -F __git_ps1 >/dev/null 2>&1; then
+        __git_branch_ps1() {
+            local ref
+            ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+                || ref=$(git rev-parse --short HEAD 2>/dev/null) \
+                || return
+            printf ' %s(%s)%s' \
+                $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
+        }
+    fi
+    
+    # ============================================================
+    #  命令行提示符
+    #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
+    # ============================================================
+    PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
+    ```
 
 3. 重置生效
 
-   ```sh
-   source ~/.bashrc
-   ```
+    ```sh
+    source ~/.bashrc
+    ```
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
-### Simple Command
-
-[**Simple Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01)
-
-### Pipeline
-
-[**Pipeline**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)
-
-**`|`**：管道符，命令输出传递；e.g.：打开 `tmp` 目录中的 `html.py` 文件，然后找出字符串 `jquery-1.11.3.min.js`
-
-```sh
-cat /tmp/html.py | grep jquery-1.11.3.min.js
-```
-
-### List
-
-[**List**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03)
-
-### Compound Command
-
-[**Compound Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04)
-
-### Function Definition Command
-
-[**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)
-
-## Shell Script
+# Shell Script
 
 [**Shell Script**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_335)（Shell 脚本），是一个包含一系列 **Shell 命令**的脚本文件。
 
@@ -271,7 +294,7 @@ echo "Hello World!"
 - `#`，注释，可以在行尾注释。
 - **`exec $SHELL`**：执行完毕保持窗口。
 
-### 注释
+## 注释
 
 ```sh
 #!/bin/bash
@@ -296,7 +319,7 @@ main() {
 main
 ```
 
-### 执行 Shell 脚本
+## 执行 Shell 脚本
 
 执行 shell 脚本有三种方法：
 
@@ -304,7 +327,7 @@ main
 - 作为解释器参数
 - 直接双击 `.sh` 文件
 
-#### 作为可执行程序
+### 作为可执行程序
 
 ```sh
 ./my-sh.sh
@@ -312,7 +335,7 @@ main
 
 注意，一定要写成 `./my-sh.sh`，而不是 `my-sh.sh`，如果直接写 `my-sh.sh`，系统会去 PATH 里寻找有没有叫 `my-sh.sh` 的，而只有 `/bin`、`/sbin`、`/usr/bin`、`/usr/sbin` 等在 PATH 里，而你的**当前目录**通常不在 PATH 里，所以要用 `./my-sh.sh` 告诉系统说，就在当前目录找。
 
-#### 作为解释器参数
+### 作为解释器参数
 
 直接运行解释器，其参数就是 shell 脚本的文件名。
 
@@ -320,48 +343,15 @@ main
 /bin/bash my-sh.sh
 ```
 
-#### 直接双击 `.sh` 文件
+### 直接双击 `.sh` 文件
 
 在 Windows 中可直接双击执行 Shell 脚本。
 
-### 传递参数
+## 脚本传参
 
-在执行 Shell 脚本时，可向脚本传递参数。脚本内获取参数的格式为 `$n`，**n** 代表第几个参数，`$0` 代表脚本文件名。
+> [Parameter](<shell.md#Parameter>)
 
-> [Shell 传递参数](https://www.runoob.com/linux/linux-shell-passing-arguments.html)
-
-```sh
-#!/bin/bash
-
-echo "Shell 传递参数实例！";
-echo "执行的文件名：$0";
-echo "第一个参数为：$1";
-echo "第二个参数为：$2";
-echo "第三个参数为：$3";
-```
-
-```sh
-$ ./my-sh.sh 1 2 3
-Shell 传递参数实例！
-执行的文件名：./test.sh
-第一个参数为：1
-第二个参数为：2
-第三个参数为：3
-```
-
-#### 特殊参数
-
-| 参数处理 |                                                                说明                                                                |
-| :------: | :--------------------------------------------------------------------------------------------------------------------------------: |
-|    $#    |                                                        传递到脚本的参数个数                                                        |
-|   $\*    |           以一个单字符串显示所有向脚本传递的参数。<br />如 `$*` 用「"」括起来的情况、以"$1 $2 … $n"的形式输出所有参数。            |
-|    $$    |                                                      脚本运行的当前进程 ID 号                                                      |
-|    $!    |                                                   后台运行的最后一个进程的 ID 号                                                   |
-|    $@    | 与 `$*` 相同，但是使用时加引号，并在引号中返回每个参数。<br />如 `$@` 用「"」括起来的情况、以"$1" "$2" … "$n" 的形式输出所有参数。 |
-|    $-    |                  显示Shell使用的当前选项，与[set命令](https://www.runoob.com/linux/linux-comm-set.html)功能相同。                  |
-|    $?    |                                   显示最后命令的退出状态。0表示没有错误，其他任何值表明有错误。                                    |
-
-### 脚本其它
+## 脚本其它
 
 创建并进入目录
 
@@ -369,31 +359,297 @@ Shell 传递参数实例！
 DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 ```
 
-# Base Definitions
-
-## Character
-
-[**Character**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58)（字符），一个或多个字节组成的序列，表示某个 [Character Set](<shell.md#Character Set>) 的成员。
-
-## Character Set
-
-[**Character Set**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_61)（字符集），用于表示、组织或控制 Character 的有限集合。
-
-## Character String
-
-[**Character String**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)（字符串），一个连续字符序列，以（包含）第一个空字节结束。
+# Token
 
 ## Token
 
-### Token
+[**Token**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_399)，是 [token recognition](<shell.md#Token Recognition>) 之后、[word expansion](<shell.md#Word Expansion>) 之前的一种[**文本单元**](shell.md#文本单元)。Token 有两种类型：
 
-[**Token**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_399)，shell 在读取输入时将其视为单一单位的字符序列。Token 要么是一个 [Operand](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)，要么是一个 [Word](shell.md#Word)。
+- [word](shell.md#Word)
+- [operator](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243) 
 
-### Token Recognition
+## Token Recognition
 
-[Token **Recognition**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_03)，
+[**Token Recognition**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_03)（Token 识别），把原始字符流切分成 shell 可处理的 [token](shell.md#Token)。
 
 Shell 按行读取输入。输入行的长度不受限制。这些行使用两种主要模式进行解析：Token Recognition 以及 here-document 的处理。
+
+# Word
+
+## Word
+
+[**Word**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_420)，属于一种 [token](shell.md#Token)，在某些情况下，一个 word 也是 word token 的一部分。
+
+## Reserved Word
+
+[**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字）
+
+### Reserved Words
+
+| Reserved Word | 名称 | POSIX 状态 | 作用 |
+|:-:|:-:|:-:|:-:|
+| [`!`](shell.md#`!`) | 逻辑非 | 强制识别 | 否定其后命令的退出状态 |
+| `{` | 分组开始 | 强制识别 | 开始分组命令；必须以 `}` 结束 |
+| `}` | 分组结束 | 强制识别 | 结束 `{ ... }` 分组命令 |
+| `case` | case 开始 | 强制识别 | 开始 `case` 选择结构 |
+| `do` | 循环体开始 | 强制识别 | 开始 `for`、`while`、`until` 循环体 |
+| `done` | 循环结束 | 强制识别 | 结束 `for`、`while`、`until` 循环 |
+| `elif` | elif 分支 | 强制识别 | `if` 结构中的“否则如果”分支 |
+| `else` | else 分支 | 强制识别 | `if` 结构中的默认分支 |
+| `esac` | case 结束 | 强制识别 | 结束 `case` 结构 |
+| `fi` | if 结束 | 强制识别 | 结束 `if` 结构 |
+| `for` | for 循环 | 强制识别 | 开始 `for` 循环 |
+| `if` | if 条件 | 强制识别 | 开始条件判断结构 |
+| `in` | 词表/模式列表 | 强制识别 | 用于 `for` 循环的词表，也用于 `case` 模式列表 |
+| `then` | then 分支 | 强制识别 | `if` 条件成立后执行的命令列表开始 |
+| `until` | until 循环 | 强制识别 | 开始条件为假时继续执行的循环 |
+| `while` | while 循环 | 强制识别 | 开始条件为真时继续执行的循环 |
+| `[[` | 扩展条件开始 | 可选识别 | 扩展条件表达式开始标记 |
+| `]]` | 扩展条件结束 | 可选识别 | 扩展条件表达式结束标记 |
+| `function` | 函数定义 | 可选识别 | 函数定义关键字 |
+| `namespace` | 命名空间定义 | 可选识别 | 命名空间定义关键字，主要见于特定 shell 扩展 |
+| `select` | 交互式菜单 | 可选识别 | 交互式菜单循环 |
+| `time` | 计时 | 可选识别 | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
+
+### `!`
+
+`!` 保留字用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
+
+- 原命令成功，退出状态为 `0`；`!` 后变为非零。
+- 原命令失败，退出状态为非零；`!` 后变为 `0`。
+
+#### 基础实现
+
+`my-file.txt`：
+
+```
+my-text aaa my-text bbb
+
+ccc
+
+ddd
+```
+
+默认的退出状态：
+
+```bash
+cat my-file.txt | grep my-text
+# my-text aaa my-text bbb
+
+echo "$?"
+# 0
+```
+
+使用 `!` 保留字反转后的退出状态：
+
+```bash
+! cat my-file.txt | grep my-text
+# my-text aaa my-text bbb
+
+echo "$?"
+# 1
+```
+
+## Word Expansion
+
+### Word Expansion
+
+[**Word Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)
+
+- [Tilde Expansion](<shell.md#Tilde Expansion>)
+- [Parameter Expansion](<shell.md#Parameter Expansion>)
+- [Command Substitution](<shell.md#Command Substitution>)
+- [Arithmetic Expansion](<shell.md#Arithmetic Expansion>)
+- [Field Splitting](<shell.md#Field Splitting>)
+- [Pathname Expansion](<shell.md#Pathname Expansion>)
+- [Quote Removal](<shell.md#Quote Removal>)
+
+### Tilde Expansion
+
+[Tilde Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_01)（波浪号展开），
+
+### Parameter Expansion
+
+[Parameter Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_02)（参数展开），
+
+### Command Substitution
+
+[Command Substitution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_03)（命令替换），
+
+### Arithmetic Expansion
+
+[Arithmetic Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_04)（算数展开），
+
+### Field Splitting
+
+[Field Splitting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)（字段分割），
+
+### Pathname Expansion
+
+[Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），
+
+### Quote Removal
+
+[Quote Removal](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_07)（引号移除），
+
+# Operator
+
+## Operator
+
+[**Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)（操作符），属于一种 [token](shell.md#Token)，有两种类型：
+
+- [Control Operator](<shell.md#Control Operator>)
+- [Redirection Operator](<shell.md#Redirection Operator>)
+
+## Control Operator
+
+[**Control Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_85)（控制操作符），属于一种 [operator](shell.md#Operator)，是执行 control function 的 [token](shell.md#Token)。
+
+Shell 内部使用的 end-of-input indicator 也被视为 control operator。
+
+| Control Operator | 名称 | 作用 |
+|:-:|:-:|:-:|
+| `&` | 异步列表操作符 | 异步执行前面的命令；不等待其完成，立即继续执行后续命令 |
+| `&&` | AND-IF | 仅当前面的命令成功时，才执行后面的命令 |
+| `(` | 左括号 | 开始子 shell 命令组；通常需要与 `)` 配对 |
+| `)` | 右括号 | 结束子 shell 命令组 |
+| `;` | 顺序分隔符 | 分隔命令；前一条命令执行后，再执行下一条 |
+| `;;` | 双分号 | 结束 `case` 中的一个模式分支 |
+| `;&` | 落空操作符 | 结束当前 `case` 分支，并继续执行下一个分支的命令列表 |
+| `<newline>` | 换行符 | 命令分隔符，也可用于结束命令或构成命令列表 |
+| `|` | 管道符 | 将左侧命令的标准输出连接到右侧命令的标准输入 |
+| `||` | OR-IF | 仅当前面的命令失败时，才执行后面的命令 |
+
+## Redirection Operator
+
+[**Redirection Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_304)（重定向操作符），属于一种 [operator](shell.md#Operator)，是执行 redirection function 的 [token](shell.md#Token)。
+
+| Redirection Operator | 名称 | 作用 |
+|:-:|:-:|:-:|
+| `<` | 输入重定向 | 将文件作为命令的标准输入 |
+| `>` | 输出重定向 | 将命令的标准输出写入文件；文件不存在时创建，已存在时截断 |
+| `>|` | 强制输出重定向 | 与 `>` 类似，但即使文件已存在且设置了 `noclobber`，也允许覆盖 |
+| `<<` | Here-Document | 从后续输入行读取内容作为标准输入，直到遇到指定的分隔符 |
+| `>>` | 追加输出重定向 | 将命令的标准输出追加到文件末尾；文件不存在时创建 |
+| `<&` | 输入复制 | 将指定文件描述符复制为标准输入；例如 `<&0` |
+| `>&` | 输出复制 | 将指定文件描述符复制为标准输出；例如 `>&2` |
+| `<<-` | 带制表符去除的 Here-Document | 与 `<<` 类似，但会去除 here-document 内容和分隔符前导的制表符 |
+| `<>` | 读写重定向 | 打开文件用于标准输入和标准输出；通常用于可读写文件 |
+
+# Field
+
+[**Field**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_137) 是 [word expansion](<shell.md#Word Expansion>) 之后的一种[**文本单元**](shell.md#文本单元)。在命令处理过程中，生成的 field 被用作 [utility](shell.md#Utility) 名称及其 argument。
+
+# Parameter
+
+> [Parameters and Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)
+
+## Parameter
+
+[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（形参），是存储值的实体，可以用名称、数字或 [special parameter](<shell.md#Special Parameter>) 中列出的特殊字符表示。Parameter 有三种类型：
+
+- [Positional Parameter](<shell.md#Positional Parameter>)
+- [Special Parameter](<shell.md#Special Parameter>)
+- [Variable](<shell.md#Variable>)
+
+## Positional Parameter
+
+[**Positional Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_01)（位置参数），是由正整数的十进制表示表示的 [Parameter](shell.md#Parameter)。
+
+在 `my-sh.sh` 中规定位置参数：`$<n>`，其中 `<n>` 代表第几个形参
+
+```sh
+#!/bin/bash
+
+echo "第一个参数为：$1";
+echo "第二个参数为：$2";
+echo "第三个参数为：$3";
+```
+
+执行 `my-sh.sh`，并向脚本传递位置参数：
+
+```sh
+bash my-sh.sh 1 2 3
+
+# 第一个参数为：1
+# 第二个参数为：2
+# 第三个参数为：3
+```
+
+## Special Parameter
+
+### Special Parameter
+
+[**Special Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_02)（特殊参数），是具有特殊性质的 [Parameter](shell.md#Parameter)。
+
+### Special Parameters
+
+| Special Parameter | 名称 | 作用 |
+| :---------------: | :--: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|        `$0`       | `.sh`&#32;文件名 | `.sh`&#32;文件名 |
+|        `$#`       | 位置参数数量 | 展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量 |
+|        `$*`       | 位置参数合并字符串 | 以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。 |
+|        `$$`       | 当前 Shell 进程 ID | 脚本运行的当前进程 ID 号 |
+|        `$!`       | 最近后台进程 ID | 后台运行的最后一个进程的 ID 号 |
+|        `$@`       | 位置参数数组 | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
+|        `$-`       | Shell 选项标志 | 显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。 |
+|        `$?`       | 退出状态 | 显示最后命令的[退出状态](shell.md#%60!%60)。 |
+
+### 基础实现
+
+在 `my-sh.sh` 中规定特殊参数：`$<special-parameter>`，其中 `<special-parameter>` 代表 special parameter 的代表符号
+
+```sh
+#!/bin/bash
+
+echo "脚本文件名：$0";
+```
+
+执行 `my-sh.sh`，并向脚本传递特殊参数：
+
+```sh
+bash my-sh.sh 1 2 3
+# 脚本文件名：my-sh.sh
+```
+
+## Variable
+
+[**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)（变量），是一个 [Parameter](shell.md#Parameter)。
+
+### 赋值
+
+> [4.23 Variable Assignment](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)
+>
+> [Variable Assignments](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_02)
+
+等号之间不能有空格
+
+```sh
+NAME="World"
+AGE=30
+```
+
+### 引用变量
+
+通过[参数展开](<shell.md#Parameter Expansion>)引用变量
+
+```sh
+NAME="World"
+echo "Hello, $NAME"
+```
+
+使用 `{}` 可规定变量的边界
+
+```sh
+NAME="World"
+
+echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
+echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
+```
+
+### 环境变量
+
+> [`export`](shell.md#`export`)
 
 # Quoting
 
@@ -457,130 +713,6 @@ echo "Hello, \"World\"!" # Hello, "World"!
 ## Dollar-Single-Quotes
 
 [Dollar-Single-Quotes](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_04)
-
-# Word
-
-[**Word**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_420)
-
-## Reserved Word
-
-[**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字）
-
-### Reserved Words
-
-> [Reserved Words](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)
-
-```
-! { } case
-do done elif else
-esac fi for if
-in then until while
-
-[[ ]] function namespace select time
-```
-
-## Word Expansion
-
-### Word Expansion
-
-[**Word Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)
-
-- [Tilde Expansion](<shell.md#Tilde Expansion>)
-- [Parameter Expansion](<shell.md#Parameter Expansion>)
-- [Command Substitution](<shell.md#Command Substitution>)
-- [Arithmetic Expansion](<shell.md#Arithmetic Expansion>)
-- [Field Splitting](<shell.md#Field Splitting>)
-- [Pathname Expansion](<shell.md#Pathname Expansion>)
-- [Quote Removal](<shell.md#Quote Removal>)
-
-### Tilde Expansion
-
-[Tilde Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_01)（波浪号展开），
-
-### Parameter Expansion
-
-[Parameter Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_02)（参数展开），
-
-### Command Substitution
-
-[Command Substitution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_03)（命令替换），
-
-### Arithmetic Expansion
-
-[Arithmetic Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_04)（算数展开），
-
-### Field Splitting
-
-[Field Splitting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)（字段分割），
-
-### Pathname Expansion
-
-[Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），
-
-### Quote Removal
-
-[Quote Removal](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_07)（引号移除），
-
-# Parameters and Variables
-
-> [Parameters and Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)
-
-## Parameter
-
-[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（参数），是存储值的实体，可以用名称、数字或 [Special Parameters](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_02) 中列出的特殊字符表示。Parameter 有三种类型：
-
-- Positional Parameter
-- Special Parameter
-- Variable
-
-## Positional Parameter
-
-[**Positional Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_01)（位置参数），是由正整数的十进制表示表示的 [Parameter](shell.md#Parameter)。
-
-## Special Parameter
-
-[**Special Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_02)（特殊参数），是具有特殊性质的 [Parameter](shell.md#Parameter)。
-
-```
-*   @   #   ?   !   -   $   0
-```
-
-## Variable
-
-[**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)（变量），是一个 [Parameter](shell.md#Parameter)。
-
-### 赋值
-
-> [4.23 Variable Assignment](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)
-
-等号之间不能有空格
-
-```sh
-NAME="World"
-AGE=30
-```
-
-### 引用变量
-
-通过[参数展开](<shell.md#Parameter Expansion>)引用变量
-
-```sh
-NAME="World"
-echo "Hello, $NAME"
-```
-
-使用 `{}` 可规定变量的边界
-
-```sh
-NAME="World"
-
-echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
-echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
-```
-
-### 环境变量
-
-> [`export`](shell.md#`export`)
 
 # Utilities
 
@@ -660,7 +792,7 @@ utility_name [-a] [-b] [-c option_argument]
 
 - `utility_name`：utility 名称
 - `option`：选项
-- `option_argument`：选项的参数
+- `option_argument`：选项的实参
 - [`operand`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)：操作数
 - `[]`：可选
 - `|`：互斥
@@ -863,7 +995,7 @@ find . -name jquery* -print # 查找当前目录下所有文件名以jquery开�
 
 ## `grep`
 
-[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本。
+[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本，默认情况下会输出文本所在的行。
 
 ## `ls`
 
@@ -1270,6 +1402,18 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 echo "<content>" > <file>
 # e.g.
 echo "Hello World!" > my-file.txt
+```
+
+### 文本单元
+
+**文本单元**是自己造的概念，是在 shell 命令处理过程中，不同阶段的单元。
+
+```
+输入字符
+  ↓ Token Recognition
+Tokens = Words + Operators
+  ↓ Word Expansions
+Fields：被用作 utility 名称及其 argument
 ```
 
 ## 路径中的特殊字符
