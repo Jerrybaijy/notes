@@ -270,7 +270,7 @@ Each Salesforce record is represented as an **sObject** before it is inserted in
   ```java
   // 1. Add fields with constructor.
   Account acct = new Account(Name='Acme', Phone='(415)555-1212', NumberOfEmployees=100);
-
+  
   // 2. Add fields with dot notation.
   Account acct = new Account();
   acct.Name = 'Acme';
@@ -321,7 +321,7 @@ Apex 支持枚举（`enum`），枚举用于表示一组常量。
 
 # 选择结构
 
-Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
+Apex 中有 `if`、`switch` 和 `三元表达式` 三种[选择结构](code-general.md#选择结构)。
 
 ## if 语句
 
@@ -374,7 +374,7 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
 
   ```java
   Integer day = 6;
-
+  
   switch on day {
       when 1, 2, 3, 4, 5 {
           System.debug('工作日');
@@ -394,7 +394,7 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
 
 # 循环结构
 
-- Apex 中有 `for` 、`for-each`、`while` 和 `do-while` 四种循环结构，用法同 Java。
+- Apex 中有 `for` 、`for-each`、`while` 和 `do-while` 四种[循环结构](code-general.md#循环结构)，用法同 Java。
 - Apex 中支持**无限循环**和**循环嵌套**，用法同 Java。
 
 # 跳转结构
@@ -553,10 +553,10 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
   ```java
   Account a = new Account(Name='Acme2');
   insert(a);
-
+  
   Account myAcct = [SELECT Id, Name, BillingCity FROM Account WHERE Id = :a.Id];
   myAcct.BillingCity = 'San Francisco';
-
+  
   try {
       update myAcct;
   } catch (DmlException e) {
@@ -585,11 +585,11 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
   // -------------Upsert based on ID-------------
   List<Account> acctList = new List<Account>();
   // Fill the accounts list with some accounts
-
+  
   try {
       upsert acctList;
   } catch (DmlException e) {
-
+  
   }
   ```
 
@@ -598,12 +598,12 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
   // 1. Upsert based on an external ID field
   List<Account> acctList = new List<Account>();
   // Fill the accounts list with some accounts
-
+  
   try {
       // Upsert based on an external ID field
       upsert acctList myExtIDField__c;
   } catch (DmlException e) {
-
+  
   }
 
 
@@ -692,7 +692,7 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
   ```java
   Account acct = new Account(Name='Acme', Phone='(415)555-1212', NumberOfEmployees=100);
   insert acct;
-
+  
   // Get the new ID on the inserted sObject argument
   ID acctID = acct.Id;
   // Display this ID in the debug log
@@ -799,10 +799,10 @@ Apex 中有 `if`、`switch` 和 `三元表达式` 三种选择结构。
           new Contact(FirstName='Kathy',LastName='Smith',Department='Technology'),
           new Contact(FirstName='Caroline',LastName='Roth',Department='Finance'),
           new Contact()};
-
+  
   // Bulk insert all contacts with one DML call
   Database.SaveResult[] srList = Database.insert(conList, false);
-
+  
   // Debug logs: Iterate through each returned result
   for (Database.SaveResult sr : srList) {
       if (sr.isSuccess()) {

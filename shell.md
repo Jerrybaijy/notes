@@ -153,6 +153,14 @@ set -o posix
 set +o posix
 ```
 
+## 代码规范
+
+- **大小写**：各个 shell 不统一
+- **缩进**：不敏感，POSIX 文档中的示例一般缩进4个空格。
+- **分号**：行尾不加 `;`
+- **空白行**：不敏感
+- **换行**：敏感
+
 # Base Definitions
 
 ## Character
@@ -169,43 +177,311 @@ set +o posix
 
 # Shell Command
 
-[**Shell Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09) 是一种执行特定任务的指令。
+> [Shell Command](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
+>
+> [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
+
+## Shell Command
+
+[**Shell Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09) 是一种执行特定任务的指令。有五种类型：
 
 - [Simple Command](<shell.md#Simple Command>)
-- [Pipeline](<shell.md#Pipeline>)
-- [List](<shell.md#List>)
+- [Pipeline](shell.md#Pipeline)
+- [List](shell.md#List)
 - [Compound Command](<shell.md#Compound Command>)
 - [Function Definition Command](<shell.md#Function Definition Command>)
 
 ## Simple Command
 
-[**Simple Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01)
+[**Simple Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01) 是最基础的 [shell command](<shell.md#Shell Command>) 单元，由 [control operator](<shell.md#Control Operator>) 结束。
+
+```sh
+[变量赋值...] [重定向...] [命令名 参数...] [重定向...]
+```
 
 ## Pipeline
 
-[**Pipeline**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)（管道），是由一个或多个 [simple command](<shell.md#Simple Command>) 组成的序列。
-
-- 每个命令由 `|` 分隔开
-- 前一个命令的标准输出连接到下一个命令的标准输入
+[**Pipeline**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)（管道），是一个 command 序列，[control operator](<shell.md#Control Operator>) 为 `|`，前一个 command 的标准输出会作为下一个 command 的标准输入。
 
 ```sh
 [!] command1 [ | command2 ...]
 
-# e.g.：打开 my-file.txt 文件，然后找出 my-text 字符串
+# e.g.：打开 my-file.txt 文件，然后打印 my-text 所在行
 cat my-file.txt | grep my-text
 ```
 
 ## List
 
-[**List**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03)
+### List
+
+[**List**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03) 是一个 [AND-OR list](<shell.md#AND-OR List>) 序列，[control operator](<shell.md#Control Operator>) 可以为：`;` | `&` | `<newline>`。
+
+```sh
+AND-OR list [分隔符 AND-OR list ...]
+```
+
+### AND-OR List
+
+[**AND-OR list**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_03) 是一个 [pipeline](shell.md#Pipeline) 序列，[control operator](<shell.md#Control Operator>) 可以为：`&&` | `||`。
+
+```
+Pipeline [&& Pipeline | || Pipeline ...]
+```
 
 ## Compound Command
 
-[**Compound Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04)
+### Compound Command
+
+[**Compound Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04) 是复合的 [shell command](<shell.md#Shell Command>) 单元，用于为 command 提供控制流程。有六种类型：
+
+- [Grouping Command](<shell.md#Grouping Command>)
+- [The for Loop](<shell.md#The for Loop>)
+- [Case Conditional Construct](<shell.md#Case Conditional Construct>)
+- [The if Conditional Construct](<shell.md#The if Conditional Construct>)
+- [The while Loop](<shell.md#The while Loop>)
+- [The until Loop](<shell.md#The until Loop>)
+
+### Grouping Command
+
+[**Grouping Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_01)（分组命令），是一种 [compound command](<shell.md#Compound Command>)，用于将 command 分组。有两种类型：
+
+- [Subshell](shell.md#Subshell)
+- [Brace Group](<shell.md#Brace Group>)
+
+#### Subshell
+
+**Subshell**（子 Shell），是一种 [grouping command](<shell.md#Grouping Command>)，是当前 shell 创建的一个新的 shell 执行环境，用于执行一组 command。
+
+```sh
+( list )
+```
+
+- 在子 Shell 中执行；
+- 内部的变量赋值、`cd` 等不会影响父 Shell；
+- `(` 和 `)` 是 [control operator](<shell.md#Control Operator>)，两侧通常需要空白；
+- `)` 前的命令需要正确结束，通常用 `;` 或 `<newline>`。
+
+```sh
+(
+    cd /tmp
+    pwd
+)
+pwd
+
+# /tmp
+# /home/jerry
+```
+
+#### Brace Group
+
+**Brace Group**（花括号分组），是一种 [grouping command](<shell.md#Grouping Command>)，用于在**当前 shell 环境**中执行一组 command。
+
+```
+{ list; }
+```
+
+- 在当前 Shell 中执行；
+- 内部的变量赋值、`cd` 等会影响当前 Shell；
+- `{` 和 `}` 是 [reserved word](<shell.md#Reserved Word>)，两侧通常需要空白；
+- `{` 后必须有空白；
+- `}` 前的命令需要正确结束，通常用 `;` 或 `<newline>`。
+
+```sh
+{
+    cd /tmp
+    pwd
+}
+pwd
+
+# /tmp
+# /tmp
+```
+
+### The for Loop
+
+[**The for Loop**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_03)（for 循环），是一种 [compound command](<shell.md#Compound Command>)，作用类似于编程语言的 [for-in 语句](<code-general.md#for-in 语句>)。
+
+```sh
+for name [ in [word ... ]]
+do
+    compound-list
+done
+```
+
+- `for`、`in`、`do` 和 `done` 都是 [reserved word](<shell.md#Reserved Word>)
+
+```sh
+for file in a.txt b.txt c.txt
+do
+    echo "$file"
+done
+
+# a.txt
+# b.txt
+# c.txt
+```
+
+### Case Conditional Construct
+
+[**Case Conditional Construct**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_05)（case 条件结构），是一种 [compound command](<shell.md#Compound Command>)，作用类似于编程语言的 [switch 语句](code-general.md#switch 语句)。
+
+```sh
+case word in
+    pattern [| pattern ...] )
+        compound-list
+        ;;
+    ...
+esac
+```
+
+- 类似于编程语言的 switch 分支
+- `case`、`in` 和 `esac` 都是 [reserved word](<shell.md#Reserved Word>)
+- `word` 类似于 switch 分支的 `条件值`
+- `pattern` 类似于 switch 分支的 `比较值`
+- `compound-list` 类似于 switch 分支的 `执行语句`
+- `;;` 是 [control operator](<shell.md#Control Operator>)，结束 `case` 中的一个模式分支，作用类似于编程语言中 [switch 语句](code-general.md#switch 语句)的 `break`
+- `esac` 用于结束 `case` 结构
+
+```sh
+file=my-text.txt
+case "$file" in
+    *.txt)
+        echo "text file"
+        ;;
+    *.log)
+        echo "log file"
+        ;;
+    *)
+        echo "other file"
+        ;;
+esac
+
+# text file
+```
+
+### The if Conditional Construct
+
+[**The if Conditional Construct**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_07)（if 条件结构），是一种 [compound command](<shell.md#Compound Command>)，作用类似于编程语言的 [if 语句](<code-general.md#if 语句>)。
+
+```sh
+if compound-list
+then
+    compound-list
+[elif compound-list
+ then
+    compound-list] ...
+[else
+    compound-list]
+fi
+```
+
+- `if`、`then`、`elif`、`else`、`fi` 都是 [reserved word](<shell.md#Reserved Word>)
+
+`my-sh.sh`：
+
+```sh
+if [ "$1" = "start" ]; then
+    echo "starting"
+elif [ "$1" = "stop" ]; then
+    echo "stopping"
+else
+    echo "unknown command"
+fi
+```
+
+执行 `my-sh.sh`：
+
+```sh
+bash my-sh.sh start
+# starting
+```
+
+### The while Loop
+
+[**The while Loop**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_09)（while 循环），是一种 [compound command](<shell.md#Compound Command>)，作用类似于编程语言的 [while 语句](<code-general.md#while 语句>)。
+
+```sh
+while compound-list-1
+do
+    compound-list-2
+done
+```
+
+- `while`、`do` 和 `done` 都是 [reserved word](<shell.md#Reserved Word>)
+
+```sh
+count=1
+
+while [ "$count" -le 3 ]
+do
+    echo "$count"
+    count=$((count + 1))
+done
+
+# 1
+# 2
+# 3
+```
+
+### The until Loop
+
+[**The until Loop**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_04_11)（until 循环），是一种 [compound command](<shell.md#Compound Command>)，与 [the while loop](<shell.md#The while Loop>) 相反：条件为假时才执行循环体。
+
+```sh
+until compound-list-1
+do
+    compound-list-2
+done
+```
+
+- `until`、`do` 和 `done` 都是 [reserved word](<shell.md#Reserved Word>)
+
+```sh
+count=1
+
+until [ "$count" -gt 3 ]
+do
+    echo "$count"
+    count=$((count + 1))
+done
+
+# 1
+# 2
+# 3
+```
 
 ## Function Definition Command
 
-[**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)
+[**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)（函数定义命令），是一种 [compound command](<shell.md#Compound Command>)，
+
+```sh
+fname() compound-command [io-redirect ...]
+```
+
+```sh
+# 定义
+greet() {
+    echo "Hello, $1"
+}
+
+# 调用
+greet Jerry
+# Hello, Jerry
+```
+
+```sh
+greet Jerry
+```
+
+## Shell Command 层级关系
+
+```
+List
+└── AND-OR list
+    └── Pipeline
+        └── Command
+            └── Simple Command / Compound Command / Function Definition
+```
 
 ## 命令提示符
 
@@ -219,65 +495,65 @@ cat my-file.txt | grep my-text
 
 1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
 
-    ```sh
-    nano ~/.bashrc
-    ```
+   ```sh
+   nano ~/.bashrc
+   ```
 
 2. 在文件末尾添加以下内容并保存
 
-    ```sh
-    # ============================================================
-    #  Git 分支显示
-    # ============================================================
-    
-    # 加载 git-prompt.sh，提供 __git_ps1
-    for _f in \
-        /usr/share/git-core/contrib/completion/git-prompt.sh \
-        /usr/local/share/git-core/contrib/completion/git-prompt.sh \
-        /etc/bash_completion.d/git-prompt \
-        "$HOME/.git-prompt.sh"
-    do
-        [ -r "$_f" ] && . "$_f" && break
-    done
-    unset _f
-    
-    # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
-    # GIT_PS1_SHOWDIRTYSTATE=1
-    
-    # 分支段：青色；不在 Git 仓库时输出空串
-    # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
-    # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
-    __git_branch_ps1() {
-        local branch
-        branch=$(__git_ps1 "%s")
-        [ -n "$branch" ] && printf ' %s(%s)%s' \
-            $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
-    }
-    
-    # 兜底：系统没有 __git_ps1 时自行读取分支名
-    if ! declare -F __git_ps1 >/dev/null 2>&1; then
-        __git_branch_ps1() {
-            local ref
-            ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
-                || ref=$(git rev-parse --short HEAD 2>/dev/null) \
-                || return
-            printf ' %s(%s)%s' \
-                $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
-        }
-    fi
-    
-    # ============================================================
-    #  命令行提示符
-    #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
-    # ============================================================
-    PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
-    ```
+   ```sh
+   # ============================================================
+   #  Git 分支显示
+   # ============================================================
+
+   # 加载 git-prompt.sh，提供 __git_ps1
+   for _f in \
+       /usr/share/git-core/contrib/completion/git-prompt.sh \
+       /usr/local/share/git-core/contrib/completion/git-prompt.sh \
+       /etc/bash_completion.d/git-prompt \
+       "$HOME/.git-prompt.sh"
+   do
+       [ -r "$_f" ] && . "$_f" && break
+   done
+   unset _f
+
+   # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
+   # GIT_PS1_SHOWDIRTYSTATE=1
+
+   # 分支段：青色；不在 Git 仓库时输出空串
+   # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
+   # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
+   __git_branch_ps1() {
+       local branch
+       branch=$(__git_ps1 "%s")
+       [ -n "$branch" ] && printf ' %s(%s)%s' \
+           $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
+   }
+
+   # 兜底：系统没有 __git_ps1 时自行读取分支名
+   if ! declare -F __git_ps1 >/dev/null 2>&1; then
+       __git_branch_ps1() {
+           local ref
+           ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+               || ref=$(git rev-parse --short HEAD 2>/dev/null) \
+               || return
+           printf ' %s(%s)%s' \
+               $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
+       }
+   fi
+
+   # ============================================================
+   #  命令行提示符
+   #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
+   # ============================================================
+   PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
+   ```
 
 3. 重置生效
 
-    ```sh
-    source ~/.bashrc
-    ```
+   ```sh
+   source ~/.bashrc
+   ```
 
 4. 如果是 macOS，还需再配置 `~/.bash_profile`。
 
@@ -349,7 +625,7 @@ main
 
 ## 脚本传参
 
-> [Parameter](<shell.md#Parameter>)
+> [Parameter](shell.md#Parameter)
 
 ## 脚本其它
 
@@ -366,7 +642,7 @@ DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 [**Token**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_399)，是 [token recognition](<shell.md#Token Recognition>) 之后、[word expansion](<shell.md#Word Expansion>) 之前的一种[**文本单元**](shell.md#文本单元)。Token 有两种类型：
 
 - [word](shell.md#Word)
-- [operator](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243) 
+- [operator](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)
 
 ## Token Recognition
 
@@ -386,34 +662,34 @@ Shell 按行读取输入。输入行的长度不受限制。这些行使用两�
 
 ### Reserved Words
 
-| Reserved Word | 名称 | POSIX 状态 | 作用 |
-|:-:|:-:|:-:|:-:|
-| [`!`](shell.md#`!`) | 逻辑非 | 强制识别 | 否定其后命令的退出状态 |
-| `{` | 分组开始 | 强制识别 | 开始分组命令；必须以 `}` 结束 |
-| `}` | 分组结束 | 强制识别 | 结束 `{ ... }` 分组命令 |
-| `case` | case 开始 | 强制识别 | 开始 `case` 选择结构 |
-| `do` | 循环体开始 | 强制识别 | 开始 `for`、`while`、`until` 循环体 |
-| `done` | 循环结束 | 强制识别 | 结束 `for`、`while`、`until` 循环 |
-| `elif` | elif 分支 | 强制识别 | `if` 结构中的“否则如果”分支 |
-| `else` | else 分支 | 强制识别 | `if` 结构中的默认分支 |
-| `esac` | case 结束 | 强制识别 | 结束 `case` 结构 |
-| `fi` | if 结束 | 强制识别 | 结束 `if` 结构 |
-| `for` | for 循环 | 强制识别 | 开始 `for` 循环 |
-| `if` | if 条件 | 强制识别 | 开始条件判断结构 |
-| `in` | 词表/模式列表 | 强制识别 | 用于 `for` 循环的词表，也用于 `case` 模式列表 |
-| `then` | then 分支 | 强制识别 | `if` 条件成立后执行的命令列表开始 |
-| `until` | until 循环 | 强制识别 | 开始条件为假时继续执行的循环 |
-| `while` | while 循环 | 强制识别 | 开始条件为真时继续执行的循环 |
-| `[[` | 扩展条件开始 | 可选识别 | 扩展条件表达式开始标记 |
-| `]]` | 扩展条件结束 | 可选识别 | 扩展条件表达式结束标记 |
-| `function` | 函数定义 | 可选识别 | 函数定义关键字 |
-| `namespace` | 命名空间定义 | 可选识别 | 命名空间定义关键字，主要见于特定 shell 扩展 |
-| `select` | 交互式菜单 | 可选识别 | 交互式菜单循环 |
-| `time` | 计时 | 可选识别 | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
+|    Reserved Word    |     名称      | POSIX 状态 |                        作用                        |
+| :-----------------: | :-----------: | :--------: | :------------------------------------------------: |
+| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |               否定其后命令的退出状态               |
+|         `{`         |   分组开始    |  强制识别  |           开始分组命令；必须以 `}` 结束            |
+|         `}`         |   分组结束    |  强制识别  |              结束 `{ ... }` 分组命令               |
+|       `case`        |   case 开始   |  强制识别  |                开始 `case` 选择结构                |
+|        `do`         |  循环体开始   |  强制识别  |        开始 `for`、`while`、`until` 循环体         |
+|       `done`        |   循环结束    |  强制识别  |         结束 `for`、`while`、`until` 循环          |
+|       `elif`        |   elif 分支   |  强制识别  |            `if` 结构中的“否则如果”分支             |
+|       `else`        |   else 分支   |  强制识别  |               `if` 结构中的默认分支                |
+|       `esac`        |   case 结束   |  强制识别  |                  结束 `case` 结构                  |
+|        `fi`         |    if 结束    |  强制识别  |                   结束 `if` 结构                   |
+|        `for`        |   for 循环    |  强制识别  |                  开始 `for` 循环                   |
+|        `if`         |    if 条件    |  强制识别  |                  开始条件判断结构                  |
+|        `in`         | 词表/模式列表 |  强制识别  |   用于 `for` 循环的词表，也用于 `case` 模式列表    |
+|       `then`        |   then 分支   |  强制识别  |         `if` 条件成立后执行的命令列表开始          |
+|       `until`       |  until 循环   |  强制识别  |            开始条件为假时继续执行的循环            |
+|       `while`       |  while 循环   |  强制识别  |            开始条件为真时继续执行的循环            |
+|        `[[`         | 扩展条件开始  |  可选识别  |               扩展条件表达式开始标记               |
+|        `]]`         | 扩展条件结束  |  可选识别  |               扩展条件表达式结束标记               |
+|     `function`      |   函数定义    |  可选识别  |                   函数定义关键字                   |
+|     `namespace`     | 命名空间定义  |  可选识别  |    命名空间定义关键字，主要见于特定 shell 扩展     |
+|      `select`       |  交互式菜单   |  可选识别  |                   交互式菜单循环                   |
+|       `time`        |     计时      |  可选识别  | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
 
 ### `!`
 
-`!` 保留字用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
+`!` 是一个 [reserved word](<shell.md#Reserved Word>)，用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
 
 - 原命令成功，退出状态为 `0`；`!` 后变为非零。
 - 原命令失败，退出状态为非零；`!` 后变为 `0`。
@@ -508,24 +784,24 @@ echo "$?"
 Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 | Control Operator | 名称 | 作用 |
-|:-:|:-:|:-:|
+| :---: | :---: | :--- |
+| `|` | 管道符 | 将左侧命令的标准输出连接到右侧命令的标准输入 |
 | `&` | 异步列表操作符 | 异步执行前面的命令；不等待其完成，立即继续执行后续命令 |
 | `&&` | AND-IF | 仅当前面的命令成功时，才执行后面的命令 |
+| `||` | OR-IF | 仅当前面的命令失败时，才执行后面的命令 |
 | `(` | 左括号 | 开始子 shell 命令组；通常需要与 `)` 配对 |
 | `)` | 右括号 | 结束子 shell 命令组 |
 | `;` | 顺序分隔符 | 分隔命令；前一条命令执行后，再执行下一条 |
 | `;;` | 双分号 | 结束 `case` 中的一个模式分支 |
 | `;&` | 落空操作符 | 结束当前 `case` 分支，并继续执行下一个分支的命令列表 |
 | `<newline>` | 换行符 | 命令分隔符，也可用于结束命令或构成命令列表 |
-| `|` | 管道符 | 将左侧命令的标准输出连接到右侧命令的标准输入 |
-| `||` | OR-IF | 仅当前面的命令失败时，才执行后面的命令 |
 
 ## Redirection Operator
 
 [**Redirection Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_304)（重定向操作符），属于一种 [operator](shell.md#Operator)，是执行 redirection function 的 [token](shell.md#Token)。
 
 | Redirection Operator | 名称 | 作用 |
-|:-:|:-:|:-:|
+| :---: | :---: | :--- |
 | `<` | 输入重定向 | 将文件作为命令的标准输入 |
 | `>` | 输出重定向 | 将命令的标准输出写入文件；文件不存在时创建，已存在时截断 |
 | `>|` | 强制输出重定向 | 与 `>` 类似，但即使文件已存在且设置了 `noclobber`，也允许覆盖 |
@@ -550,7 +826,7 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 - [Positional Parameter](<shell.md#Positional Parameter>)
 - [Special Parameter](<shell.md#Special Parameter>)
-- [Variable](<shell.md#Variable>)
+- [Variable](shell.md#Variable)
 
 ## Positional Parameter
 
@@ -584,16 +860,16 @@ bash my-sh.sh 1 2 3
 
 ### Special Parameters
 
-| Special Parameter | 名称 | 作用 |
-| :---------------: | :--: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|        `$0`       | `.sh`&#32;文件名 | `.sh`&#32;文件名 |
-|        `$#`       | 位置参数数量 | 展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量 |
-|        `$*`       | 位置参数合并字符串 | 以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。 |
-|        `$$`       | 当前 Shell 进程 ID | 脚本运行的当前进程 ID 号 |
-|        `$!`       | 最近后台进程 ID | 后台运行的最后一个进程的 ID 号 |
-|        `$@`       | 位置参数数组 | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
-|        `$-`       | Shell 选项标志 | 显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。 |
-|        `$?`       | 退出状态 | 显示最后命令的[退出状态](shell.md#%60!%60)。 |
+| Special Parameter |        名称        |                                                                                作用                                                                                 |
+| :---------------: | :----------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|       `$0`        |  `.sh`&#32;文件名  |                                                                          `.sh`&#32;文件名                                                                           |
+|       `$#`        |    位置参数数量    |                                          展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量                                          |
+|       `$*`        | 位置参数合并字符串 |                     以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。                     |
+|       `$$`        | 当前 Shell 进程 ID |                                                                      脚本运行的当前进程 ID 号                                                                       |
+|       `$!`        |  最近后台进程 ID   |                                                                   后台运行的最后一个进程的 ID 号                                                                    |
+|       `$@`        |    位置参数数组    | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
+|       `$-`        |   Shell 选项标志   |                                            显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。                                             |
+|       `$?`        |      退出状态      |                                                            显示最后命令的[退出状态](shell.md#%60!%60)。                                                             |
 
 ### 基础实现
 
@@ -656,7 +932,7 @@ echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
 [**Quoting**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)（引用），用于消除某些 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 或 [Word](shell.md#Word) 对 Shell 的特殊含义。Quoting 可以：
 
 - 保留后续段落中[特殊字符](shell.md#特殊字符)的字面含义
-- 阻止 [Reserved Word](<shell.md#Reserved Word>) 被识别为 Reserved Word
+- 阻止 [reserved word](<shell.md#Reserved Word>) 被识别为 Reserved Word
 - 在 here-document 处理过程中阻止[参数展开](<shell.md#Parameter Expansion>)和[命令替换](<shell.md#Command Substitution>)
 
 ## 特殊字符
@@ -847,22 +1123,20 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 |     [`mv`](<shell.md#`mv`>)     |             移动文件或目录              |
 |    [`sed`](<shell.md#`sed`>)    |                流编辑器                 |
 |   [`find`](<shell.md#`find`>)   |                查找文件                 |
-|   [`cat`](<shell.md#``cat``>)   |           连接并打印文件内容            |
-|    [`vi`](<shell.md#``vi``>)    |                vi 编辑器                |
+|   [`cat`](<shell.md#`cat`>)   |           连接并打印文件内容            |
+|    [`vi`](<shell.md#`vi`>)    |                vi 编辑器                |
 
 ### Text
 
 <!-- prettier-ignore -->
-
 |                   命令                   |                  操作                   |
 | :--------------------------------------: | :-------------------------------------: |
 |   [`grep`](<shell.md#`grep`>)   |                文本搜索                 |
-|   [`sed`](<shell.md#``sed``>)   |                流编辑器                 |
+|   [`sed`](<shell.md#`sed`>)   |                流编辑器                 |
 
 ### Others
 
 <!-- prettier-ignore -->
-
 |                   命令                   |                  操作                   |
 | :--------------------------------------: | :-------------------------------------: |
 |   [`type`](<shell.md#`type`>)   |              获取命令类型               |
@@ -965,21 +1239,21 @@ export PATH="/usr/local/bin:$PATH"
 
 - 设置环境变量
 
-    ```sh
-    export GL_USERNAME="<Your_GitLab_Username>"
-    export GL_TOKEN="<Your_Personal_Access_Token>"
-    ```
+  ```sh
+  export GL_USERNAME="<Your_GitLab_Username>"
+  export GL_TOKEN="<Your_Personal_Access_Token>"
+  ```
 
 - 使用环境变量
 
-    ```sh
-    helm registry login registry.gitlab.com \
-      --username "${GL_USERNAME}" \
-      --password-stdin <<< "${GL_TOKEN}"
-    # 如果您没有使用环境变量，您可以直接输入：
-    # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
-    # (然后会提示您输入密码/PAT)
-    ```
+  ```sh
+  helm registry login registry.gitlab.com \
+    --username "${GL_USERNAME}" \
+    --password-stdin <<< "${GL_TOKEN}"
+  # 如果您没有使用环境变量，您可以直接输入：
+  # helm registry login registry.gitlab.com -u <Your_GitLab_Username>
+  # (然后会提示您输入密码/PAT)
+  ```
 
 ## `find`
 
@@ -1261,50 +1535,6 @@ i
 - `:set nu`: show line number
 - `:set nonu`: close line number
 
-# 控制结构
-
-## 选择结构
-
-使用方括号 `[ ... ]` 或双层方括号 `[[ ... ]]` 进行条件测试。
-
-```sh
-if [ -f "venv/bin/activate" ]; then
-    # Linux/macOS/Git Bash
-    source venv/bin/activate
-elif [ -f "venv/Scripts/activate" ]; then
-    # Windows (WSL 或部分环境可能需要)
-    source venv/Scripts/activate
-else
-    echo "错误：无法找到虚拟环境激活脚本。"
-    exit 1
-fi
-```
-
-## 循环结构
-
-```sh
-for file in *.log; do
-    echo "Processing $file"
-done
-
-i=0
-while [ $i -lt 5 ]; do
-    echo $i
-    i=$((i + 1)) # Bash 算术扩展
-done
-```
-
-# 函数
-
-```sh
-my_function() {
-    echo "Executing function with argument: $1"
-    return 0
-}
-
-my_function "test_value"
-```
-
 # Shell 花括号扩展
 
 **花括号扩展**是 Shell 语言（特指 Bash、Zsh 等）提供的一种**字符串生成机制**，它主要用于方便地创建文件列表、路径或一系列命令参数。它在 Shell **解析命令行时**发生在变量替换和命令执行**之前**。
@@ -1422,21 +1652,20 @@ Fields：被用作 utility 名称及其 argument
 
 - 使用转义字符 `\` 进行转义
 
-    ```sh
-    # 使用反斜杠 \ 转义
-    cd /media/jerry/VMware\ Tools
-    ```
+  ```sh
+  # 使用反斜杠 \ 转义
+  cd /media/jerry/VMware\ Tools
+  ```
 
 - 使用边界标记
 
-    ```sh
-    # 使用引号标记
-    cd '/media/jerry/VMware Tools'
-    ```
+  ```sh
+  # 使用引号标记
+  cd '/media/jerry/VMware Tools'
+  ```
 
 # 待学习
 
-- [Shell Commands](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
 - [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
 
 # 相关条目

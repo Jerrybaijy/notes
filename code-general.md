@@ -1172,7 +1172,7 @@ console.log(!(6 > 3)); // false
 - `switch`
 - 三元表达式
 
-### `if`
+### if 语句
 
 **`if`**：相当于 `如果`，会先对条件表达式进行布尔值判断：
 
@@ -1183,7 +1183,7 @@ console.log(!(6 > 3)); // false
 
 **`else`**：相当于 `否则`，即前面的条件都不满足时，运行行最后一个执行语句。
 
-### `switch`
+### switch 语句
 
 `switch 语句` 类似于 `if-elif-else 语句`，但用于进行全等判断。
 
@@ -1229,7 +1229,7 @@ switch (num) {
 
 ## 三元条件运算符
 
-**三元条件运算符**是一种简单的*选择结构*：`条件表达式 ? 值1 ： 值2 `
+[**三元条件运算符**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator)是一种简单的*选择结构*：`条件表达式 ? 值1 ： 值2 `
 
 - 在执行时，会先对条件表达式进行判断；
 - 如果条件表达式为 `true`，则取值1；
@@ -1272,7 +1272,7 @@ for (初始化变量; 条件表达式; 更新表达式) {
 
 #### JS
 
-- JS 中，`for-in` 语句用于遍历对象的**属性键**。
+- JS 中，[`for-in` 语句](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for...in)用于遍历对象的**属性键**。
 - **语法**
 
   ```javascript
@@ -1300,10 +1300,11 @@ for (初始化变量; 条件表达式; 更新表达式) {
 
 ### while 语句
 
-- `while` 语句通过判断条件表达式的布尔值，来控制循环体重复执行：
+- [`while` 语句](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Conditionals#switch_语句)通过判断条件表达式的布尔值，来控制循环体重复执行：
+  
   - 如果结果为 `true`，则执行循环体；
   - 如果结果为 `false`，则循环结束。
-
+  
 - **语法**
 
   ```javascript
@@ -1341,10 +1342,10 @@ for (初始化变量; 条件表达式; 更新表达式) {
 
 跳转结构用于在不同的代码块之间跳转，也称流程控制语句。
 
-- **`continue`**：跳过本次循环的剩余部分，程序继续执行下一次该循环。
-- **`break`**：用于跳出当前循环或 `switch` 语句，程序向下执行当前循环或 `switch` 语句以外内容。
-- **`return`**：结束函数的执行并返回值。（Python 中的 [`try...except...finally`](python.md#`try...except...finally`) 异常处理除外）
-- **`goto`**：无条件跳转到程序的指定位置。
+- [`continue`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Loops_and_iteration#continue_语句)：跳过本次循环的剩余部分，程序继续执行下一次该循环。
+- [`break`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Loops_and_iteration#break_语句)：用于跳出当前循环或 `switch` 语句，程序向下执行当前循环或 `switch` 语句以外内容。
+- `return`：结束函数的执行并返回值。
+- `goto`：无条件跳转到程序的指定位置。
 - `throw`
 - `throws`
 

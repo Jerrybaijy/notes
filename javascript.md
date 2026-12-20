@@ -211,7 +211,7 @@ console.log(age); // 20
   ```javascript
   let num1 = 07;
   console.log(num1); // 7
-
+  
   let num2 = 010;
   console.log(num2); // 8
   ```
@@ -348,7 +348,7 @@ JS 是一门**弱类型语言**，对数据类型要求没那么严格，如果�
   ```javascript
   let data = true;
   res = data.toString();
-
+  
   console.log(res); // true
   console.log(typeof res); // string
   ```
@@ -357,11 +357,11 @@ JS 是一门**弱类型语言**，对数据类型要求没那么严格，如果�
 
   ```javascript
   // ITEM也许可以是任意数据类型
-
+  
   let res1 = 10 + "5"; // 将数字10转为字符串 "10"
   console.log(res1); // 105
   console.log(typeof res1); // string
-
+  
   let res2 = true + ""; // 将布尔值 true 自动转换为字符串 "true"
   console.log(res2); // true
   console.log(typeof res2); // string
@@ -685,6 +685,8 @@ JS 中有 `if`、`switch` 和 `三元表达式` 三种[选择结构](https://dev
 
 ## if 语句
 
+[if 语句](<code-general.md#if 语句>)
+
 ### if
 
 ```javascript
@@ -755,7 +757,7 @@ if (score >= 90) {
 
 ## switch 语句
 
-> [switch 语句](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Conditionals#switch_语句)
+[switch 语句](code-general.md#switch 语句)
 
 ### 语法
 
@@ -814,7 +816,7 @@ switch (day) {
 
 ## 三元条件运算符
 
-> [三元条件运算符](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator)
+[三元条件运算符](code-general.md#三元条件运算符)
 
 ```javascript
 条件表达式 ? 真值 : 假值;
@@ -830,7 +832,9 @@ console.log(result); // 及格
 
 JS 中有 `for`、`for-in`、`for-of`、`while` 和 `do-while` 五种[循环结构](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Loops_and_iteration)。
 
-## `for`
+## for 语句
+
+[for 语句](<code-general.md#for 语句>)
 
 ```javascript
 for (初始化表达式; 条件表达式; 更新表达式) {
@@ -854,7 +858,9 @@ for (let i = 0; i < arr.length; i++) {
 }
 ```
 
-## `for-of`
+## for-of 语句
+
+[for-in 语句](<code-general.md#for-in 语句>)
 
 ```javascript
 for (let 变量名 of 可迭代对象) {
@@ -869,9 +875,9 @@ for (let data of arr) {
 }
 ```
 
-## `for-in`
+## for-in 语句
 
-[`for-in`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for...in) 语句迭代一个对象的所有[可枚举字符串属性](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties)。
+[for-in 语句](<code-general.md#for-in 语句>)
 
 ```javascript
 for (let 变量名 in 对象) {
@@ -887,7 +893,9 @@ for (let k in user) {
 }
 ```
 
-## `while`
+## while 语句
+
+[while 语句](<code-general.md#while 语句>)
 
 ```javascript
 while (条件表达式) {
@@ -903,7 +911,9 @@ while (i <= 3) {
 }
 ```
 
-## `do-while`
+## do-while 语句
+
+[do-while 语句](<code-general.md#do-while 语句>)
 
 ```javascript
 do {
@@ -941,9 +951,9 @@ for (;;) {
 
 # 跳转结构
 
-JS 中有 `continue`、`break`、`return`、`throw`、`throws` 五种跳转结构。
+JS 中有 `continue`、`break`、`return`、`throw`、`throws` 五种[跳转结构](code-general.md#跳转结构)。
 
-[`continue`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Loops_and_iteration#continue_语句) 和 [`break`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Loops_and_iteration#break_语句) 示例：
+`continue` 和 `break` 示例：
 
 ```javascript
 for (let year = 1; year < 11; year++) {
