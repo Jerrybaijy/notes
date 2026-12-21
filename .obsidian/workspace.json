@@ -67,8 +67,7 @@
               "title": "javascript"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -102,7 +101,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "食谱",
+                "query": "python",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -147,7 +146,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "javascript.md",
+                "file": "shell.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -223,8 +222,8 @@
   },
   "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
-    "apex.md",
     "javascript.md",
+    "apex.md",
     "java.md",
     "python.md",
     "code-general.md",

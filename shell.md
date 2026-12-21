@@ -175,6 +175,18 @@ set +o posix
 
 [**Character String**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)（字符串），一个连续字符序列，以（包含）第一个空字节结束。
 
+## 文本单元
+
+**文本单元**是自己创造的概念，是在 shell 命令处理过程中，不同阶段的单元。
+
+```
+输入字符
+  ↓ Token Recognition
+Tokens = Words + Operators
+  ↓ Word Expansions
+Fields：被用作 utility 名称及其 argument
+```
+
 # Shell Command
 
 > [Shell Command](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09)
@@ -641,14 +653,30 @@ DIR=/d/projects/todo-fullstack/terraform/argocd && mkdir -p $DIR && cd $DIR
 
 [**Token**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_399)，是 [token recognition](<shell.md#Token Recognition>) 之后、[word expansion](<shell.md#Word Expansion>) 之前的一种[**文本单元**](shell.md#文本单元)。Token 有两种类型：
 
-- [word](shell.md#Word)
-- [operator](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)
+- [Word](shell.md#Word)
+- [Operator](shell.md#Operator)
 
 ## Token Recognition
 
-[**Token Recognition**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_03)（Token 识别），把原始字符流切分成 shell 可处理的 [token](shell.md#Token)。
-
 Shell 按行读取输入。输入行的长度不受限制。这些行使用两种主要模式进行解析：Token Recognition 以及 here-document 的处理。
+
+[**Token Recognition**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_03)（Token 识别），是 Shell 解析命令的第一步，把原始字符流切分成 shell 可处理的 [token](shell.md#Token)。
+
+Shell 先读取字符，再根据 `<blank>`、[operator](shell.md#Operator) 和 [reserved word](<shell.md#Reserved Word>) 等识别 [token](shell.md#Token)。
+
+例如：
+
+```sh
+ls -l my-dir
+```
+
+会根据 `<blank>` 被识别为3个 token：
+
+```
+ls
+-l
+my-dir
+```
 
 # Word
 
@@ -656,81 +684,11 @@ Shell 按行读取输入。输入行的长度不受限制。这些行使用两�
 
 [**Word**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_420)，属于一种 [token](shell.md#Token)，在某些情况下，一个 word 也是 word token 的一部分。
 
-## Reserved Word
-
-[**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字）
-
-### Reserved Words
-
-|    Reserved Word    |     名称      | POSIX 状态 |                        作用                        |
-| :-----------------: | :-----------: | :--------: | :------------------------------------------------: |
-| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |               否定其后命令的退出状态               |
-|         `{`         |   分组开始    |  强制识别  |           开始分组命令；必须以 `}` 结束            |
-|         `}`         |   分组结束    |  强制识别  |              结束 `{ ... }` 分组命令               |
-|       `case`        |   case 开始   |  强制识别  |                开始 `case` 选择结构                |
-|        `do`         |  循环体开始   |  强制识别  |        开始 `for`、`while`、`until` 循环体         |
-|       `done`        |   循环结束    |  强制识别  |         结束 `for`、`while`、`until` 循环          |
-|       `elif`        |   elif 分支   |  强制识别  |            `if` 结构中的“否则如果”分支             |
-|       `else`        |   else 分支   |  强制识别  |               `if` 结构中的默认分支                |
-|       `esac`        |   case 结束   |  强制识别  |                  结束 `case` 结构                  |
-|        `fi`         |    if 结束    |  强制识别  |                   结束 `if` 结构                   |
-|        `for`        |   for 循环    |  强制识别  |                  开始 `for` 循环                   |
-|        `if`         |    if 条件    |  强制识别  |                  开始条件判断结构                  |
-|        `in`         | 词表/模式列表 |  强制识别  |   用于 `for` 循环的词表，也用于 `case` 模式列表    |
-|       `then`        |   then 分支   |  强制识别  |         `if` 条件成立后执行的命令列表开始          |
-|       `until`       |  until 循环   |  强制识别  |            开始条件为假时继续执行的循环            |
-|       `while`       |  while 循环   |  强制识别  |            开始条件为真时继续执行的循环            |
-|        `[[`         | 扩展条件开始  |  可选识别  |               扩展条件表达式开始标记               |
-|        `]]`         | 扩展条件结束  |  可选识别  |               扩展条件表达式结束标记               |
-|     `function`      |   函数定义    |  可选识别  |                   函数定义关键字                   |
-|     `namespace`     | 命名空间定义  |  可选识别  |    命名空间定义关键字，主要见于特定 shell 扩展     |
-|      `select`       |  交互式菜单   |  可选识别  |                   交互式菜单循环                   |
-|       `time`        |     计时      |  可选识别  | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
-
-### `!`
-
-`!` 是一个 [reserved word](<shell.md#Reserved Word>)，用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
-
-- 原命令成功，退出状态为 `0`；`!` 后变为非零。
-- 原命令失败，退出状态为非零；`!` 后变为 `0`。
-
-#### 基础实现
-
-`my-file.txt`：
-
-```
-my-text aaa my-text bbb
-
-ccc
-
-ddd
-```
-
-默认的退出状态：
-
-```bash
-cat my-file.txt | grep my-text
-# my-text aaa my-text bbb
-
-echo "$?"
-# 0
-```
-
-使用 `!` 保留字反转后的退出状态：
-
-```bash
-! cat my-file.txt | grep my-text
-# my-text aaa my-text bbb
-
-echo "$?"
-# 1
-```
-
 ## Word Expansion
 
 ### Word Expansion
 
-[**Word Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)
+[**Word Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)（词展开），用于将 [word token](shell.md#Word) 展开为 [field](shell.md#Field)。
 
 - [Tilde Expansion](<shell.md#Tilde Expansion>)
 - [Parameter Expansion](<shell.md#Parameter Expansion>)
@@ -742,31 +700,232 @@ echo "$?"
 
 ### Tilde Expansion
 
-[Tilde Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_01)（波浪号展开），
+[Tilde Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_01)（波浪号展开），是 [word expansion](<shell.md#Word Expansion>) 的第一步，用于把 `~` 开头的 [word](shell.md#Word) 替换成特定路径。只有在特定位置才会触发 tilde expansion：
+
+> [!CAUTION]
+>
+> [Quoting](shell.md#Quoting) 会阻止 tilde expansion。
+
+- Word 开头；
+- 赋值语句中 `=` 后面；
+- 某些重定向、参数展开等上下文中的特定位置。
+
+|     写法      |             展开结果             |
+| :-----------: | :------------------------------: |
+|      `~`      |       当前用户的 home 目录       |
+| `~<username>` |     用户 `user` 的 home 目录     |
+|     `~+`      |   当前工作目录，等价于 `$PWD`    |
+|     `~-`      | 上一次工作目录，等价于 `$OLDPWD` |
 
 ### Parameter Expansion
 
-[Parameter Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_02)（参数展开），
+[Parameter Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_02)（参数展开），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤，用于把 [parameter](shell.md#Parameter) 的值替换到当前位置。
+
+#### 基础实现
+
+```sh
+$parameter
+${parameter}
+```
+
+```sh
+name="Jerry"
+echo "$name"
+# Jerry
+
+# 当变量名后面紧跟其他字符时，建议使用 {} 规定 parameter 的边界
+name="world"
+echo "Hello, ${name}!"
+# Hello, world!
+```
+
+#### 获取长度
+
+```sh
+${#parameter}
+```
+
+```sh
+name="Jerry"
+echo "${#name}"
+# 5
+```
+
+#### 切片
+
+```sh
+${parameter:offset}
+${parameter:offset:length}
+```
+
+```sh
+name="Jerry"
+
+echo "${name:1}"
+# erry
+
+echo "${name:0:3}"
+# Jer
+```
 
 ### Command Substitution
 
-[Command Substitution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_03)（命令替换），
+[Command Substitution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_03)（命令替换），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤，用于把 command 的标准输出替换到当前位置。
+
+```sh
+$(command)
+```
+
+```sh
+today=$(date +%Y-%m-%d)
+echo "$today"
+# 2026-12-21
+```
 
 ### Arithmetic Expansion
 
-[Arithmetic Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_04)（算数展开），
+[Arithmetic Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_04)（算数展开），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤，用于把 expression 的值替换到当前位置。
+
+```sh
+$(( expression ))
+```
+
+```sh
+echo $(( 1 + 2 ))
+# 3
+```
 
 ### Field Splitting
 
-[Field Splitting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)（字段分割），
+[Field Splitting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)（字段拆分），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤：
+
+- 发生在 [parameter expansion](<shell.md#Parameter Expansion>)、[command substitution](shell.md#Command Substitution) 和 [arithmetic expansion](shell.md#Arithmetic Expansion) 之后
+- 根据 [`IFS`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03) 中的字符对展开和替换结果进行拆分
+- 只拆分未在双引号中进行展开和替换的结果
+- 拆分后的[文本单元](shell.md#文本单元)为 [field](shell.md#Field)
+
+默认 `IFS` 通常是：
+
+```sh
+空格、制表符、换行符
+```
+
+未加引号的 `$word` 会被拆分：
+
+```sh
+word="a b c"
+for item in $word; do
+    echo "$item"
+done
+
+# a
+# b
+# c
+```
+
+加引号的 `"$word"` 不会被拆分：
+
+```sh
+word="a b c"
+for item in "$word"; do
+    echo "$item"
+done
+
+# a b c
+```
 
 ### Pathname Expansion
 
-[Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），
+[Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤：
+
+- 发生在 [field splitting](<shell.md#Field Splitting>) 之后
+- 使用[通配符](computer.md#通配符)展开路径名
+
+> [Pattern Matching Notation](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_14)
+
+```sh
+ls *.txt
+# my-file1.txt  my-file2.txt
+```
 
 ### Quote Removal
 
-[Quote Removal](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_07)（引号移除），
+[Quote Removal](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_07)（引号移除），是 [word expansion](<shell.md#Word Expansion>) 的最后一步，去掉用于保护内容的引号字符，但保留引号原本的作用。
+
+```sh
+echo "hello world"
+# hello world
+```
+
+### Brace Expansion
+
+[**Brace Expansion**](https://pubs.opengroup.org/onlinepubs/9799919799/xrat/V4_xcu_chap01.html#tag_23_02_06)（花括号展开），是一种**字符串展开机制**，它主要用于方便地创建文件列表、路径或一系列命令参数。
+
+> [!CAUTION]
+>
+> 这是一种扩展语法，仅部分 shell 支持；
+>
+> 它必须在所有标准 [word expansion](<shell.md#Word Expansion>) 之前执行；
+>
+> 花括号内的元素间不能有空格，否则会被 shell 视为普通字符（例：`{a, b}` 会被解析为 `{a,` 和 `b}` 两个错误字符串）。
+
+#### 基本语法
+
+```sh
+# 花括号扩展
+前缀{项1,项2,项3...}后缀
+
+# 扩展之后
+前缀项1后缀 前缀项2后缀 前缀项3后缀 ...
+```
+
+```sh
+# 创建3个文件：等价于 touch file1.txt file2.txt file3.txt
+touch file{1,2,3}.txt
+```
+
+#### 展开嵌套
+
+```sh
+# 生成 a/b/x、a/b/y、a/c
+mkdir -p a/{b/{x,y},c}
+
+# 最终结构：
+a/
+├── b/
+│   ├── x/
+│   └── y/
+└── c/
+
+# 展开为: a1 a2 b1 b2
+echo {a,b}{1,2}
+```
+
+#### 展开范围
+
+```sh
+# 数字范围：生成 dir1~dir5（5个目录）
+mkdir dir{1..5}
+
+# 字母范围：生成 file_a~file_e（5个文件）
+touch file_{a..e}.txt
+
+# 逆序范围：生成 num10~num6（倒序目录）
+mkdir num{10..6}
+
+# 按步长展开（Bash 4.0+支持）：生成 step2~step6（步长为1）
+mkdir step{2..6..1}
+```
+
+#### 综合示例
+
+```sh
+# 前端（React）+ 后端（Flask）+ 数据库（MySQL）目录一次性创建
+mkdir -p \
+frontend/{public/{static/{css,js,images},favicon.ico},src/{components,hooks,pages,utils}} \
+backend/{app/{api,models,config,logs},src,requirements.txt} \
+db/{sql,migrations,backup}
+```
 
 # Operator
 
@@ -814,7 +973,9 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 # Field
 
-[**Field**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_137) 是 [word expansion](<shell.md#Word Expansion>) 之后的一种[**文本单元**](shell.md#文本单元)。在命令处理过程中，生成的 field 被用作 [utility](shell.md#Utility) 名称及其 argument。
+[**Field**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_137) 是 [field splitting](<shell.md#Field Splitting>) 之后的一种[**文本单元**](shell.md#文本单元)。在命令处理过程中，生成的 field 被用作 [utility](shell.md#Utility) 名称及其 argument。
+
+> [Field Splitting](<shell.md#Field Splitting>)
 
 # Parameter
 
@@ -822,7 +983,7 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 ## Parameter
 
-[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（形参），是存储值的实体，可以用名称、数字或 [special parameter](<shell.md#Special Parameter>) 中列出的特殊字符表示。Parameter 有三种类型：
+[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（形参），是存储值的实体，引入字符为 `$`。Parameter 有三种类型：
 
 - [Positional Parameter](<shell.md#Positional Parameter>)
 - [Special Parameter](<shell.md#Special Parameter>)
@@ -832,7 +993,7 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 [**Positional Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_01)（位置参数），是由正整数的十进制表示表示的 [Parameter](shell.md#Parameter)。
 
-在 `my-sh.sh` 中规定位置参数：`$<n>`，其中 `<n>` 代表第几个形参
+在 `my-sh.sh` 中规定位置参数：`$n`，其中 `n` 代表第几个形参
 
 ```sh
 #!/bin/bash
@@ -892,35 +1053,32 @@ bash my-sh.sh 1 2 3
 
 [**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)（变量），是一个 [Parameter](shell.md#Parameter)。
 
-### 赋值
+### Variable Assignment
 
-> [4.23 Variable Assignment](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)
+[Variable Assignment 4.23](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)（变量分配），即变量赋值。
+
+> [Variable Assignments](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_02)
 >
 > [Variable Assignments](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_02)
 
-等号之间不能有空格
+> [!CAUTION]
+>
+> 在 shell 中进行变量赋值时，`=` 两侧不能有空格。
 
 ```sh
-NAME="World"
-AGE=30
+varname=value
 ```
 
-### 引用变量
-
-通过[参数展开](<shell.md#Parameter Expansion>)引用变量
+变量分配：
 
 ```sh
-NAME="World"
-echo "Hello, $NAME"
+name="Jerry"
 ```
 
-使用 `{}` 可规定变量的边界
+引用变量：通过 [parameter expansion](<shell.md#Parameter Expansion>)
 
 ```sh
-NAME="World"
-
-echo "Hello, $NAME!" # 此种写法也可以运行，容易产生歧义，但不易维护。
-echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
+echo "Hello, $name"
 ```
 
 ### 环境变量
@@ -931,25 +1089,54 @@ echo "Hello, ${NAME}!" # 使用花括号使变量名更清晰
 
 [**Quoting**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)（引用），用于消除某些 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 或 [Word](shell.md#Word) 对 Shell 的特殊含义。Quoting 可以：
 
-- 保留后续段落中[特殊字符](shell.md#特殊字符)的字面含义
+- 保留某些[特殊字符](<shell.md#Special Quoting Character>)的特殊含义
 - 阻止 [reserved word](<shell.md#Reserved Word>) 被识别为 Reserved Word
 - 在 here-document 处理过程中阻止[参数展开](<shell.md#Parameter Expansion>)和[命令替换](<shell.md#Command Substitution>)
 
-## 特殊字符
+## Special Quoting Character
 
-> [Qupting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)
+**Special Quoting Character**（特殊引用字符），即在 POSIX 文档 [Quoting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02) 章节中的提到的**特殊字**符：
 
-```
-|  &  ;  <  >  (  )  $  `  \  "  '  <space>  <tab>  <newline>
+- 未引用、[Double-Quotes](shell.md#Double-Quotes)：表示特殊含义
+- [Escape Character](shell.md#Escape Character)、[Single-Quotes](shell.md#Single-Quotes)：表示字面含义
 
-*  ?  [  ]  ^  -  !  #  ~  =  %  {  ,  }
-```
+| Special Quoting Character |     名称      | POSIX 状态 |                             作用                             |
+| :-----------------------: | :-----------: | :--------: | :----------------------------------------------------------: |
+|            `|`            | 竖线 / 管道符 |  必须引用  |              管道操作符，连接命令并传递标准输出              |
+|            `&`            |      与       |  必须引用  |              后台执行、命令分隔或异步列表操作符              |
+|            `;`            |     分号      |  必须引用  |                          命令分隔符                          |
+|            `<`            |    小于号     |  必须引用  |                       输入重定向操作符                       |
+|            `>`            |    大于号     |  必须引用  |                       输出重定向操作符                       |
+|            `(`            |   左圆括号    |  必须引用  |              子 Shell、分组或语法结构的起始符号              |
+|            `)`            |   右圆括号    |  必须引用  |              子 Shell、分组或语法结构的结束符号              |
+|            `$`            |   美元符号    |  必须引用  |           参数展开、命令替换、算术展开等的引入字符           |
+|          `` ` ``          |    反引号     |  必须引用  |                    旧式命令替换的引入字符                    |
+|          `` \ ``          |    反斜杠     |  必须引用  |               转义字符，保留其后字符的字面含义               |
+|            `"`            |    双引号     |  必须引用  |   双引号引用边界；内部仍保留 `$`、反引号、反斜杠等特定含义   |
+|            `'`            |    单引号     |  必须引用  |         单引号引用边界；内部字符通常全部保持字面含义         |
+|         `<space>`         |     空格      |  必须引用  |                 空白分隔符；未引用时用于分词                 |
+|          `<tab>`          |    制表符     |  必须引用  |                 空白分隔符；未引用时用于分词                 |
+|        `<newline>`        |    换行符     |  必须引用  | 行结束符；未引用时可作为命令分隔符，被反斜杠转义时可用于行连接 |
+| `*`  | 星号     | 特定上下文可能特殊 | 文件名模式匹配中的任意字符串通配符                           |
+| `?`  | 问号     | 特定上下文可能特殊 | 文件名模式匹配中的单字符通配符                               |
+| `[`  | 左方括号 | 特定上下文可能特殊 | 引入括号表达式，用于匹配指定字符集合                         |
+| `]`  | 右方括号 | 特定上下文可能特殊 | 结束括号表达式；在特定位置也可能作为普通字符                 |
+| `^`  | 脱字符   | 特定上下文可能特殊 | 在部分语法或实现中可能具有特殊含义；Shell 文件名模式的取反通常使用 `!` |
+| `-`  | 连字符   | 特定上下文可能特殊 | 可用于选项、范围表达式等；POSIX 注明它属于可移植文件名字符集 |
+| `!`  | 感叹号   | 特定上下文可能特殊 | 在 Shell 模式括号表达式中表示非匹配列表；也可能用于历史展开等实现扩展 |
+| `#`  | 井号     | 特定上下文可能特殊 | 位于 token 起始位置且未引用时，开始注释；也可出现在参数展开等语法中 |
+| `~`  | 波浪号   | 特定上下文可能特殊 | 引入波浪号展开，如 `~`、`~user`                              |
+| `=`  | 等号     | 特定上下文可能特殊 | 赋值、参数展开默认值等语法中的操作符                         |
+| `%`  | 百分号   | 特定上下文可能特殊 | 参数展开中的后缀删除操作符，如 `${parameter%word}`           |
+| `{`  | 左花括号 | 特定上下文可能特殊 | 引入大括号展开、参数展开等语法结构                           |
+| `,`  | 逗号     | 特定上下文可能特殊 | 可用于大括号展开中的列表分隔；具体是否特殊取决于上下文       |
+| `}`  | 右花括号 | 特定上下文可能特殊 | 结束参数展开、大括号展开等语法结构                           |
 
 ## Escape Character
 
-[Escape Character](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_01)（转义字符），未被引用的 `\` 应保留其后 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 的字面值，但换行符除外。
+[Escape Character](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_01)（转义字符），`\` 用于转义其后的特殊字符。
 
-使用转义字符 `\` 对**不以单引号引用**的[字符串](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)中的 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 进行转义。
+对**不以 [single-quotes ](shell.md#Single-Quotes) 引用的 [operand](shell.md#Operand)** 内的特殊字符进行转义：
 
 ```sh
 # 转义双引号字符串中的双引号
@@ -960,6 +1147,15 @@ echo Hello, \"World\"! # Hello, "World"!
 
 # 不能转义单引号字符串中的双引号
 echo 'Hello, \"World\"!' # Hello, \"World\"!
+```
+
+转义换行符：
+
+```sh
+echo \
+"Hello, \
+world!"
+# Hello, world!
 ```
 
 ## Single-Quotes
@@ -989,6 +1185,76 @@ echo "Hello, \"World\"!" # Hello, "World"!
 ## Dollar-Single-Quotes
 
 [Dollar-Single-Quotes](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_04)
+
+# Reserved Word
+
+[**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字），是对 shell 有特殊意义的 [word](shell.md#Word)。
+
+## Reserved Words
+
+|    Reserved Word    |     名称      | POSIX 状态 |                        作用                        |
+| :-----------------: | :-----------: | :--------: | :------------------------------------------------: |
+| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |               否定其后命令的退出状态               |
+|         `{`         |   分组开始    |  强制识别  |           开始分组命令；必须以 `}` 结束            |
+|         `}`         |   分组结束    |  强制识别  |              结束 `{ ... }` 分组命令               |
+|       `case`        |   case 开始   |  强制识别  |                开始 `case` 选择结构                |
+|        `do`         |  循环体开始   |  强制识别  |        开始 `for`、`while`、`until` 循环体         |
+|       `done`        |   循环结束    |  强制识别  |         结束 `for`、`while`、`until` 循环          |
+|       `elif`        |   elif 分支   |  强制识别  |            `if` 结构中的“否则如果”分支             |
+|       `else`        |   else 分支   |  强制识别  |               `if` 结构中的默认分支                |
+|       `esac`        |   case 结束   |  强制识别  |                  结束 `case` 结构                  |
+|        `fi`         |    if 结束    |  强制识别  |                   结束 `if` 结构                   |
+|        `for`        |   for 循环    |  强制识别  |                  开始 `for` 循环                   |
+|        `if`         |    if 条件    |  强制识别  |                  开始条件判断结构                  |
+|        `in`         | 词表/模式列表 |  强制识别  |   用于 `for` 循环的词表，也用于 `case` 模式列表    |
+|       `then`        |   then 分支   |  强制识别  |         `if` 条件成立后执行的命令列表开始          |
+|       `until`       |  until 循环   |  强制识别  |            开始条件为假时继续执行的循环            |
+|       `while`       |  while 循环   |  强制识别  |            开始条件为真时继续执行的循环            |
+|        `[[`         | 扩展条件开始  |  可选识别  |               扩展条件表达式开始标记               |
+|        `]]`         | 扩展条件结束  |  可选识别  |               扩展条件表达式结束标记               |
+|     `function`      |   函数定义    |  可选识别  |                   函数定义关键字                   |
+|     `namespace`     | 命名空间定义  |  可选识别  |    命名空间定义关键字，主要见于特定 shell 扩展     |
+|      `select`       |  交互式菜单   |  可选识别  |                   交互式菜单循环                   |
+|       `time`        |     计时      |  可选识别  | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
+
+## `!`
+
+`!` 是一个 [reserved word](<shell.md#Reserved Word>)，用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
+
+- 原命令成功，退出状态为 `0`；`!` 后变为非零。
+- 原命令失败，退出状态为非零；`!` 后变为 `0`。
+
+### 基础实现
+
+`my-file.txt`：
+
+```
+my-text aaa my-text bbb
+
+ccc
+
+ddd
+```
+
+默认的退出状态：
+
+```bash
+cat my-file.txt | grep my-text
+# my-text aaa my-text bbb
+
+echo "$?"
+# 0
+```
+
+使用 `!` 保留字反转后的退出状态：
+
+```bash
+! cat my-file.txt | grep my-text
+# my-text aaa my-text bbb
+
+echo "$?"
+# 1
+```
 
 # Utilities
 
@@ -1055,38 +1321,36 @@ Regular Built-In Utility 属于 [Built-In Utility](<shell.md#Built-In Utility>)�
 
 以下 Standard Utility 属于 Declaration Utility：：[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/export.html)、[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/readonly.html)，以及在特定条件下的 [`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html)。
 
-## Utility Argument Syntax
+## Argument
 
-[Utility Argument Syntax](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12) 是 [Standard Utility](<shell.md#Standard Utility>) 的参数语法。
+**Argument**（实参），是 [Utility](shell.md#Utility) 的实参，包括 [option](shell.md#Option)、[option-argument](shell.md#Option Argument) 和 [operand](shell.md#Operand)。
 
-### 基础实现
+### Utility Argument Syntax
+
+[**Utility Argument Syntax**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12_01) 是 [Standard Utility](<shell.md#Standard Utility>) 的参数语法。
+
+> [Utility Syntax Guidelines](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12_02)
 
 ```sh
-utility_name [-a] [-b] [-c option_argument]
- [-d|-e] [-f[option_argument]] [operand...]
+utility-name [-a] [-b] [-c option-argument]
+ [-d|-e] [-f[option-argument]] [operand...]
 ```
 
-- `utility_name`：utility 名称
-- `option`：选项
-- `option_argument`：选项的实参
-- [`operand`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_243)：操作数
+- `utility-name`：utility 名称
+- [`option`](shell.md#Option)：选项
+- [`option-argument`](shell.md#Option Argument)：选项的实参
+- [`operand`](shell.md#Operand)：操作数
 - `[]`：可选
 - `|`：互斥
-- `...`：允许出现一个或多个
+- `...`：允许出现一个或多个 [operand](shell.md#Operand)
 
-### 组合 `option`
+### Option
 
-可以将所有不带 `option_argument` 的独立 `option` 组合在一起
+Option 是 [Utility](shell.md#Utility) 的选项。
 
-```sh
-utility_name [-abcDxyz]
-# e.g.
-ls -al
-```
+#### Option 的位置
 
-### `option` 的位置
-
-虽然一部分 Shell 对选项的位置兼容宽松，但 POSIX 标准是选项应当放在操作数前面：
+虽然一部分 Shell 对选项的位置兼容宽松，但 POSIX 标准是选项应当放在 operand 前面：
 
 ```sh
 # POSIX 标准，选项放在操作数前面
@@ -1096,12 +1360,30 @@ ls -a my-dir
 ls my-dir -a
 ```
 
-### 不同命令的 `option`
+#### 组合 Option
+
+可以将所有不带 option-argument 的独立 option 组合在一起
+
+```sh
+utility-name [-abcDxyz]
+# e.g.
+ls -al
+```
+
+#### 不同命令的 Option
 
 POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含义是什么，不同命令的同名选项含义可能不同，比如 `-y`：
 
 - `--yes`
 - `--year`
+
+### Option Argument
+
+**Option Argument**，是 [option](shell.md#Option) 的实参。
+
+### Operand
+
+[**Operand**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_242)，
 
 ## Utility Lists
 
@@ -1169,7 +1451,7 @@ cd my-dir
 
 ### `cd` 技巧
 
-不指定 `<dir>` 时将进入 user 目录，等同于 `cd ~`。
+不指定 `<dir>` 时将进入当前用户的 home 目录，等同于 `cd ~`。
 
 ## `cp`
 
@@ -1291,8 +1573,11 @@ ls my-dir
 
 ```sh
 ls -a <dir>
+```
+
+```sh
 ls -a my-dir
-# .  ..  .env
+# .  ..  my-file.txt
 ```
 
 ### `ls -l`
@@ -1301,9 +1586,12 @@ ls -a my-dir
 
 ```sh
 ls -l <dir>
+```
+
+```sh
 ls -l my-dir
-# total 4
-# drwxr-xr-x 2 jerry jerry 4096 Dec 16 18:22 test
+total 0
+-rw-r--r-- 1 jerry jerry 0 Dec 21 05:50 my-file.txt
 ```
 
 ## `mkdir`
@@ -1313,22 +1601,21 @@ ls -l my-dir
 ### 基础实现
 
 ```sh
-mkdir <dir>
+mkdir <dir...>
 # e.g.
 mkdir my-dir
 ```
 
-多种创建目录
+### `mkdir -p`
+
+`mkdir -p` 用于递归创建缺失的目录，缺哪个创建哪个。
 
 ```sh
-# 创建 b 目录（必须有 a）
-mkdir a/b
+mkdir -p <dir>[/<child-dir>...]
+```
 
-# 递归创建缺失的目录（缺哪个创建哪个）
-mkdir -p a/b
-
-# 创建多个目录：a 和 b
-mkdir a b
+```sh
+mkdir -p my-dir/my-dir1/my-dir2
 ```
 
 ## `mv`
@@ -1434,7 +1721,7 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 2. **文件已存在**：更新它的时间戳（默认同时更新访问时间 `atime`、修改时间 `mtime`；注意一般不能直接改 `ctime`）。
 
 ```sh
-touch <file>
+touch <file...>
 # e.g.
 touch my-file.txt
 ```
@@ -1535,85 +1822,6 @@ i
 - `:set nu`: show line number
 - `:set nonu`: close line number
 
-# Shell 花括号扩展
-
-**花括号扩展**是 Shell 语言（特指 Bash、Zsh 等）提供的一种**字符串生成机制**，它主要用于方便地创建文件列表、路径或一系列命令参数。它在 Shell **解析命令行时**发生在变量替换和命令执行**之前**。
-
-**注意**：花括号内的元素间不能有空格，否则 Shell 会视为普通字符（例：`{a, b}` 会被解析为 `{a,` 和 `b}` 两个错误字符串）。
-
-## 基本语法
-
-```sh
-# 花括号扩展
-前缀{项1,项2,项3...}后缀
-
-# 扩展之后
-前缀项1后缀 前缀项2后缀 前缀项3后缀 ...
-```
-
-## 创建多个同级目录/文件
-
-```sh
-# 目录：等价于 mkdir -p a b c（生成3个同级目录）
-mkdir -p {a,b,c}
-
-# 文件：等价于 touch file1.txt file2.txt file3.txt（生成3个文件）
-touch file{1,2,3}.txt
-```
-
-## 共享前缀/后缀
-
-```sh
-# 目录：等价于 mkdir -p a/b a/c a/d（a下创建b、c、d子目录）
-mkdir -p a/{b,c,d}
-
-# 文件：等价于 touch src/index.js src/app.js src/utils.js（src目录下生成3个JS文件）
-touch src/{index,app,utils}.js
-```
-
-## 嵌套扩展
-
-```sh
-# 目录：生成 a/b/x、a/b/y、a/c（嵌套+平级结合）
-mkdir -p a/{b/{x,y},c}
-
-# 最终结构：
-a/
-├── b/
-│   ├── x/
-│   └── y/
-└── c/
-
-# 扩展为: a1 a2 b1 b2
-echo {a,b}{1,2}
-```
-
-## 范围扩展
-
-```sh
-# 数字范围：生成 dir1~dir5（5个目录）
-mkdir -p dir{1..5}
-
-# 字母范围：生成 file_a~file_e（5个文件）
-touch file_{a..e}.txt
-
-# 逆序范围：生成10~6（倒序目录）
-mkdir -p num{10..6}
-
-# 步长扩展（Bash 4.0+支持）：生成2、4、6（步长为2）
-mkdir -p step{2..6..2}
-```
-
-## 综合示例
-
-```sh
-# 前端（React）+ 后端（Flask）+ 数据库（MySQL）目录一次性创建
-mkdir -p \
-frontend/{public/{static/{css,js,images},favicon.ico},src/{components,hooks,pages,utils}} \
-backend/{app/{api,models,config,logs},src,requirements.txt} \
-db/{sql,migrations,backup}
-```
-
 # FAQ
 
 ## 文本
@@ -1632,18 +1840,6 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 echo "<content>" > <file>
 # e.g.
 echo "Hello World!" > my-file.txt
-```
-
-### 文本单元
-
-**文本单元**是自己造的概念，是在 shell 命令处理过程中，不同阶段的单元。
-
-```
-输入字符
-  ↓ Token Recognition
-Tokens = Words + Operators
-  ↓ Word Expansions
-Fields：被用作 utility 名称及其 argument
 ```
 
 ## 路径中的特殊字符
