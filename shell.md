@@ -17,6 +17,19 @@ tags:
 
 它是一系列 Unix-like 操作系统的 Shell 规范，最常见和最有影响力的是 Bourne Shell (sh) 及其衍生品，如 [bash](bash.md)、[Zsh](zsh.md)、dash 等。
 
+Shell 与终端、操作系统内核之间的关系：
+
+```
+用户
+  ↓ 输入命令
+终端（Terminal / PTY）
+  ↓ 把键盘输入交给
+Shell（命令行解释器）
+  ↓ 解析、执行、调用系统调用
+操作系统内核（Kernel）
+  ↓ 管理进程、文件、网络、硬件
+```
+
 ## POSIX
 
 [**POSIX**](https://pubs.opengroup.org/onlinepubs/9799919799/nframe.html)（Portable Operating System Interface，可移植操作系统接口），是 [IEEE](https://zh.wikipedia.org/wiki/IEEE) 为要在各种[类 UNIX](https://zh.wikipedia.org/wiki/类Unix系统) 操作系统上运行软件，而定义的一系列标准的总称，是一系列 Unix-like 操作系统 Shell 的规范。
@@ -186,6 +199,61 @@ Tokens = Words + Operators
   ↓ Word Expansions
 Fields：被用作 utility 名称及其 argument
 ```
+
+## File Descriptor
+
+[**File Descriptor**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_141)（文件描述符），是每个进程内唯一的非负整数，用于标识一个 [open file](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_240)，以便进行文件访问。
+
+除非在 [redirection](shell.md#Redirection) 中显示指定 file descriptor，否则程序根据默认文件描述符编号进行输入、输出和报错。
+
+ 默认文件描述符编号：
+
+| File Descriptor |                             作用                             |
+| :-------------: | :----------------------------------------------------------: |
+|        0        | [标准输入](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_354) |
+|        1        | [标准输出](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_355) |
+|        2        |                           标准错误                           |
+
+## File Mode Bit
+
+[**File Mode Bit**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_145)（文件模式位），用于设置文件的权限。
+
+- 查看权限：[`ls -l`](shell.md#`ls -l`)
+- 修改权限：[`chmod`](shell.md#`chmod`)
+
+| Who  |   含义   |
+| :--: | :------: |
+| `u`  |  所有者  |
+| `g`  |  所属组  |
+| `o`  | 其他用户 |
+| `a`  | 所有用户 |
+
+| Operator |      含义      |
+| :------: | :------------: |
+|   `+`    |    添加权限    |
+|   `-`    |    删除权限    |
+|   `=`    | 覆盖为指定权限 |
+
+| Permission |            含义             |
+| :--------: | :-------------------------: |
+|    `r`     |             读              |
+|    `w`     |             写              |
+|    `x`     | 执行；目录中表示进入 / 查找 |
+|    `-`     |           无权限            |
+
+## Pattern Matching Notation
+
+[Pattern Matching Notation](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_14)（模式匹配符），类似于[通配符](computer.md#通配符)，可用于 [pathname expansion](<shell.md#Pathname Expansion>)。
+
+## Special Character
+
+**Special Character** 是自己创造的概念，指一切具有特殊含义的字符。
+
+- [Reserved Word](<shell.md#Reserved Word>)
+- [Operator](shell.md#Operator)
+- [Quoting Character](<shell.md#Quoting Character>)
+- [Pattern Matching Notation](<shell.md#Pattern Matching Notation>)
+- [Special Quoting Character](<shell.md#Special Quoting Character>)
 
 # Shell Command
 
@@ -670,7 +738,7 @@ Shell 先读取字符，再根据 `<blank>`、[operator](shell.md#Operator) 和 
 ls -l my-dir
 ```
 
-会根据 `<blank>` 被识别为3个 token：
+会根据 `<blank>` 被识别为3个 token：
 
 ```
 ls
@@ -839,9 +907,7 @@ done
 [Pathname Expansion](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_06)（路径名展开），是 [word expansion](<shell.md#Word Expansion>) 的一个步骤：
 
 - 发生在 [field splitting](<shell.md#Field Splitting>) 之后
-- 使用[通配符](computer.md#通配符)展开路径名
-
-> [Pattern Matching Notation](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_14)
+- 使用 [pattern matching notation](<shell.md#Pattern Matching Notation>) 展开路径名
 
 ```sh
 ls *.txt
@@ -938,7 +1004,7 @@ db/{sql,migrations,backup}
 
 ## Control Operator
 
-[**Control Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_85)（控制操作符），属于一种 [operator](shell.md#Operator)，是执行 control function 的 [token](shell.md#Token)。
+[**Control Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_85)（控制操作符），是执行 control function 的 [operator](shell.md#Operator)。
 
 Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
@@ -957,7 +1023,7 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 ## Redirection Operator
 
-[**Redirection Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_304)（重定向操作符），属于一种 [operator](shell.md#Operator)，是执行 redirection function 的 [token](shell.md#Token)。
+[**Redirection Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_304)（重定向操作符），是执行 [redirection](shell.md#Redirection) 的 [operator](shell.md#Operator)。
 
 | Redirection Operator | 名称 | 作用 |
 | :---: | :---: | :--- |
@@ -1021,16 +1087,16 @@ bash my-sh.sh 1 2 3
 
 ### Special Parameters
 
-| Special Parameter |        名称        |                                                                                作用                                                                                 |
-| :---------------: | :----------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|       `$0`        |  `.sh`&#32;文件名  |                                                                          `.sh`&#32;文件名                                                                           |
-|       `$#`        |    位置参数数量    |                                          展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量                                          |
-|       `$*`        | 位置参数合并字符串 |                     以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。                     |
-|       `$$`        | 当前 Shell 进程 ID |                                                                      脚本运行的当前进程 ID 号                                                                       |
-|       `$!`        |  最近后台进程 ID   |                                                                   后台运行的最后一个进程的 ID 号                                                                    |
-|       `$@`        |    位置参数数组    | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
-|       `$-`        |   Shell 选项标志   |                                            显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。                                             |
-|       `$?`        |      退出状态      |                                                            显示最后命令的[退出状态](shell.md#%60!%60)。                                                             |
+|   Special Parameter   |                名称                |                             作用                             |
+| :-------------------: | :--------------------------------: | :----------------------------------------------------------: |
+|         `$0`          |          `.sh`&#32;文件名          |                       `.sh`&#32;文件名                       |
+|         `$#`          |            位置参数数量            | 展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量 |
+|         `$*`          |         位置参数合并字符串         | 以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。 |
+|         `$$`          |         当前 Shell 进程 ID         |                   脚本运行的当前进程 ID 号                   |
+|         `$!`          |          最近后台进程 ID           |                后台运行的最后一个进程的 ID 号                |
+|         `$@`          |            位置参数数组            | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
+|         `$-`          |           Shell 选项标志           | 显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。 |
+| [`$?`](shell.md#`$?`) | [退出状态](<shell.md#Exit Status>) |                   显示最后命令的退出状态。                   |
 
 ### 基础实现
 
@@ -1081,62 +1147,41 @@ name="Jerry"
 echo "Hello, $name"
 ```
 
-### 环境变量
+## Environment Variable
 
-> [`export`](shell.md#`export`)
+[**Environment Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html)
 
 # Quoting
 
 [**Quoting**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)（引用），用于消除某些 [Character](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_58) 或 [Word](shell.md#Word) 对 Shell 的特殊含义。Quoting 可以：
 
 - 保留某些[特殊字符](<shell.md#Special Quoting Character>)的特殊含义
-- 阻止 [reserved word](<shell.md#Reserved Word>) 被识别为 Reserved Word
-- 在 here-document 处理过程中阻止[参数展开](<shell.md#Parameter Expansion>)和[命令替换](<shell.md#Command Substitution>)
+- 阻止 [reserved word](<shell.md#Reserved Word>) 被识别为 reserved word
+- 在 here-document 处理过程中阻止 [parameter expansion](<shell.md#Parameter Expansion>) 和 [command substitution](<shell.md#Command Substitution>)
 
-## Special Quoting Character
+有以下几种：
 
-**Special Quoting Character**（特殊引用字符），即在 POSIX 文档 [Quoting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02) 章节中的提到的**特殊字**符：
+- [Escape Character](<shell.md#Escape Character>)
+- [Single-Quotes](shell.md#Single-Quotes)
+- [Double-Quotes](shell.md#Double-Quotes)
+- [Dollar-Single-Quotes](shell.md#Dollar-Single-Quotes)
 
-- 未引用、[Double-Quotes](shell.md#Double-Quotes)：表示特殊含义
-- [Escape Character](shell.md#Escape Character)、[Single-Quotes](shell.md#Single-Quotes)：表示字面含义
+## Quoting Character
 
-| Special Quoting Character |     名称      | POSIX 状态 |                             作用                             |
-| :-----------------------: | :-----------: | :--------: | :----------------------------------------------------------: |
-|            `|`            | 竖线 / 管道符 |  必须引用  |              管道操作符，连接命令并传递标准输出              |
-|            `&`            |      与       |  必须引用  |              后台执行、命令分隔或异步列表操作符              |
-|            `;`            |     分号      |  必须引用  |                          命令分隔符                          |
-|            `<`            |    小于号     |  必须引用  |                       输入重定向操作符                       |
-|            `>`            |    大于号     |  必须引用  |                       输出重定向操作符                       |
-|            `(`            |   左圆括号    |  必须引用  |              子 Shell、分组或语法结构的起始符号              |
-|            `)`            |   右圆括号    |  必须引用  |              子 Shell、分组或语法结构的结束符号              |
-|            `$`            |   美元符号    |  必须引用  |           参数展开、命令替换、算术展开等的引入字符           |
-|          `` ` ``          |    反引号     |  必须引用  |                    旧式命令替换的引入字符                    |
-|          `` \ ``          |    反斜杠     |  必须引用  |               转义字符，保留其后字符的字面含义               |
-|            `"`            |    双引号     |  必须引用  |   双引号引用边界；内部仍保留 `$`、反引号、反斜杠等特定含义   |
-|            `'`            |    单引号     |  必须引用  |         单引号引用边界；内部字符通常全部保持字面含义         |
-|         `<space>`         |     空格      |  必须引用  |                 空白分隔符；未引用时用于分词                 |
-|          `<tab>`          |    制表符     |  必须引用  |                 空白分隔符；未引用时用于分词                 |
-|        `<newline>`        |    换行符     |  必须引用  | 行结束符；未引用时可作为命令分隔符，被反斜杠转义时可用于行连接 |
-| `*`  | 星号     | 特定上下文可能特殊 | 文件名模式匹配中的任意字符串通配符                           |
-| `?`  | 问号     | 特定上下文可能特殊 | 文件名模式匹配中的单字符通配符                               |
-| `[`  | 左方括号 | 特定上下文可能特殊 | 引入括号表达式，用于匹配指定字符集合                         |
-| `]`  | 右方括号 | 特定上下文可能特殊 | 结束括号表达式；在特定位置也可能作为普通字符                 |
-| `^`  | 脱字符   | 特定上下文可能特殊 | 在部分语法或实现中可能具有特殊含义；Shell 文件名模式的取反通常使用 `!` |
-| `-`  | 连字符   | 特定上下文可能特殊 | 可用于选项、范围表达式等；POSIX 注明它属于可移植文件名字符集 |
-| `!`  | 感叹号   | 特定上下文可能特殊 | 在 Shell 模式括号表达式中表示非匹配列表；也可能用于历史展开等实现扩展 |
-| `#`  | 井号     | 特定上下文可能特殊 | 位于 token 起始位置且未引用时，开始注释；也可出现在参数展开等语法中 |
-| `~`  | 波浪号   | 特定上下文可能特殊 | 引入波浪号展开，如 `~`、`~user`                              |
-| `=`  | 等号     | 特定上下文可能特殊 | 赋值、参数展开默认值等语法中的操作符                         |
-| `%`  | 百分号   | 特定上下文可能特殊 | 参数展开中的后缀删除操作符，如 `${parameter%word}`           |
-| `{`  | 左花括号 | 特定上下文可能特殊 | 引入大括号展开、参数展开等语法结构                           |
-| `,`  | 逗号     | 特定上下文可能特殊 | 可用于大括号展开中的列表分隔；具体是否特殊取决于上下文       |
-| `}`  | 右花括号 | 特定上下文可能特殊 | 结束参数展开、大括号展开等语法结构                           |
+**Quoting Character** 是用于 [quoting](shell.md#Quoting) 的特殊字符。
+
+|           Quoting Character           |     名称     |          作用          |
+| :-----------------------------------: | :----------: | :--------------------: |
+|  [`\`](<shell.md#Escape Character>)   |   转义字符   |   转义其后的特殊字符   |
+|    [`''`](shell.md#Single-Quotes)     |  单引号引用  |  保留所有字符的字面值  |
+|    [`""`](shell.md#Double-Quotes)     |  双引号引用  | 允许特殊字符的特殊含义 |
+| [`$'`](shell.md#Dollar-Single-Quotes) | $ 单引号引用 |        特殊含义        |
 
 ## Escape Character
 
 [Escape Character](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_01)（转义字符），`\` 用于转义其后的特殊字符。
 
-对**不以 [single-quotes ](shell.md#Single-Quotes) 引用的 [operand](shell.md#Operand)** 内的特殊字符进行转义：
+对**不以 [single-quotes ](shell.md#Single-Quotes) 引用的 [operand](shell.md#Operand)** 内的特殊字符进行转义：
 
 ```sh
 # 转义双引号字符串中的双引号
@@ -1186,6 +1231,80 @@ echo "Hello, \"World\"!" # Hello, "World"!
 
 [Dollar-Single-Quotes](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02_04)
 
+## Special Quoting Character
+
+**Special Quoting Character**（特殊引用字符），是自己创造的概念，即在 POSIX 文档 [Quoting](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02) 章节中的提到的**特殊字**符：
+
+- 未引用、[Double-Quotes](shell.md#Double-Quotes)：表示特殊含义
+- [Escape Character](shell.md#Escape Character)、[Single-Quotes](shell.md#Single-Quotes)：表示字面含义
+
+| Special Quoting Character |     名称      | POSIX 状态 |                             作用                             |
+| :-----------------------: | :-----------: | :--------: | :----------------------------------------------------------: |
+|            `|`            | 竖线 / 管道符 |  必须引用  |              管道操作符，连接命令并传递标准输出              |
+|            `&`            |      与       |  必须引用  |              后台执行、命令分隔或异步列表操作符              |
+|            `;`            |     分号      |  必须引用  |                          命令分隔符                          |
+|            `<`            |    小于号     |  必须引用  |                       输入重定向操作符                       |
+|            `>`            |    大于号     |  必须引用  |                       输出重定向操作符                       |
+|            `(`            |   左圆括号    |  必须引用  |              子 Shell、分组或语法结构的起始符号              |
+|            `)`            |   右圆括号    |  必须引用  |              子 Shell、分组或语法结构的结束符号              |
+|            `$`            |   美元符号    |  必须引用  |           参数展开、命令替换、算术展开等的引入字符           |
+|          `` ` ``          |    反引号     |  必须引用  |                    旧式命令替换的引入字符                    |
+|          `` \ ``          |    反斜杠     |  必须引用  |               转义字符，保留其后字符的字面含义               |
+|            `"`            |    双引号     |  必须引用  |   双引号引用边界；内部仍保留 `$`、反引号、反斜杠等特定含义   |
+|            `'`            |    单引号     |  必须引用  |         单引号引用边界；内部字符通常全部保持字面含义         |
+|         [`<space>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_346)         |     空格      |  必须引用  |                 空白分隔符；未引用时用于分词                 |
+|          [`<tab>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_383)          |    制表符     |  必须引用  |                 空白分隔符；未引用时用于分词                 |
+|        [`<newline>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_224)        |    换行符     |  必须引用  | 行结束符；未引用时可作为命令分隔符，被反斜杠转义时可用于行连接 |
+| `*`  | 星号     | 特定上下文可能特殊 | 文件名模式匹配中的任意字符串通配符                           |
+| `?`  | 问号     | 特定上下文可能特殊 | 文件名模式匹配中的单字符通配符                               |
+| `[`  | 左方括号 | 特定上下文可能特殊 | 引入括号表达式，用于匹配指定字符集合                         |
+| `]`  | 右方括号 | 特定上下文可能特殊 | 结束括号表达式；在特定位置也可能作为普通字符                 |
+| `^`  | 脱字符   | 特定上下文可能特殊 | 在部分语法或实现中可能具有特殊含义；Shell 文件名模式的取反通常使用 `!` |
+| `-`  | 连字符   | 特定上下文可能特殊 | 可用于选项、范围表达式等；POSIX 注明它属于可移植文件名字符集 |
+| `!`  | 感叹号   | 特定上下文可能特殊 | 在 Shell 模式括号表达式中表示非匹配列表；也可能用于历史展开等实现扩展 |
+| `#`  | 井号     | 特定上下文可能特殊 | 位于 token 起始位置且未引用时，开始注释；也可出现在参数展开等语法中 |
+| `~`  | 波浪号   | 特定上下文可能特殊 | 引入波浪号展开，如 `~`、`~user`                              |
+| `=`  | 等号     | 特定上下文可能特殊 | 赋值、参数展开默认值等语法中的操作符                         |
+| `%`  | 百分号   | 特定上下文可能特殊 | 参数展开中的后缀删除操作符，如 `${parameter%word}`           |
+| `{`  | 左花括号 | 特定上下文可能特殊 | 引入大括号展开、参数展开等语法结构                           |
+| `,`  | 逗号     | 特定上下文可能特殊 | 可用于大括号展开中的列表分隔；具体是否特殊取决于上下文       |
+| `}`  | 右花括号 | 特定上下文可能特殊 | 结束参数展开、大括号展开等语法结构                           |
+
+# Redirection
+
+[**Redirection**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_07)（重定向），是把命令的输入、输出或错误输出连接到文件、设备或其他命令的机制。
+
+> [Redirection Operator](<shell.md#Redirection Operator>)
+
+## 基本实现
+
+Redirection 内部：
+
+```sh
+[n]redir-op word
+```
+
+- `n`：[文件描述符编号](<shell.md#File Descriptor>)；
+- [`redir-op`](shell.md#Redirection Operator)：重定向操作符；
+- `word`：文件名、Here-Document 结束标记或目标文件描述符等。
+
+```sh
+> file.txt
+```
+
+Shell command 里的 redirection：
+
+```sh
+command [redirection ...]
+```
+
+```sh
+ls -l > output.txt
+# 将命令的标准输出写入 output.txt，而不是终端命令行里。
+```
+
+
+
 # Reserved Word
 
 [**Reserved Word**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_04)（保留字），是对 shell 有特殊意义的 [word](shell.md#Word)。
@@ -1194,7 +1313,7 @@ echo "Hello, \"World\"!" # Hello, "World"!
 
 |    Reserved Word    |     名称      | POSIX 状态 |                        作用                        |
 | :-----------------: | :-----------: | :--------: | :------------------------------------------------: |
-| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |               否定其后命令的退出状态               |
+| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |                        取反                        |
 |         `{`         |   分组开始    |  强制识别  |           开始分组命令；必须以 `}` 结束            |
 |         `}`         |   分组结束    |  强制识别  |              结束 `{ ... }` 分组命令               |
 |       `case`        |   case 开始   |  强制识别  |                开始 `case` 选择结构                |
@@ -1219,41 +1338,15 @@ echo "Hello, \"World\"!" # Hello, "World"!
 
 ## `!`
 
-`!` 是一个 [reserved word](<shell.md#Reserved Word>)，用于反转它后面的 [pipeline](shell.md#Pipeline) 的退出状态：
+`!` 是一个 [reserved word](<shell.md#Reserved Word>)，用于取反。
 
-- 原命令成功，退出状态为 `0`；`!` 后变为非零。
-- 原命令失败，退出状态为非零；`!` 后变为 `0`。
-
-### 基础实现
-
-`my-file.txt`：
-
-```
-my-text aaa my-text bbb
-
-ccc
-
-ddd
+```sh
+! command
 ```
 
-默认的退出状态：
-
-```bash
-cat my-file.txt | grep my-text
-# my-text aaa my-text bbb
-
-echo "$?"
-# 0
-```
-
-使用 `!` 保留字反转后的退出状态：
-
-```bash
-! cat my-file.txt | grep my-text
-# my-text aaa my-text bbb
-
-echo "$?"
-# 1
+```sh
+! false && echo "执行了"
+# 执行了
 ```
 
 # Utilities
@@ -1323,7 +1416,7 @@ Regular Built-In Utility 属于 [Built-In Utility](<shell.md#Built-In Utility>)�
 
 ## Argument
 
-**Argument**（实参），是 [Utility](shell.md#Utility) 的实参，包括 [option](shell.md#Option)、[option-argument](shell.md#Option Argument) 和 [operand](shell.md#Operand)。
+**Argument**（实参），是 [Utility](shell.md#Utility) 的实参，包括 [option](shell.md#Option)、[option-argument](shell.md#Option Argument) 和 [operand](shell.md#Operand)。
 
 ### Utility Argument Syntax
 
@@ -1346,7 +1439,7 @@ utility-name [-a] [-b] [-c option-argument]
 
 ### Option
 
-Option 是 [Utility](shell.md#Utility) 的选项。
+[**Option**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_04) 是 [Utility](shell.md#Utility) 的选项。
 
 #### Option 的位置
 
@@ -1385,6 +1478,27 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 
 [**Operand**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_242)，
 
+## Exit Status
+
+[**Exit Status**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_04)（退出状态），用于描述 [utility](shell.md#Utility) 应返回给调用程序或 shell 的值，以及导致这些值返回的条件。
+
+默认的退出状态：
+
+| Exit Status | 作用 |
+| :---------: | :--: |
+|      0      | 成功 |
+|      1      | 失败 |
+
+### `$?`
+
+`$?` 是用于获取最后 [utility](shell.md#Utility) [exit status](<shell.md#Exit Status>) 的 [special parameter](<shell.md#Special Parameter>)。
+
+```sh
+false
+echo $?
+# 1
+```
+
 ## Utility Lists
 
 此处列出常用的 utilities
@@ -1421,13 +1535,16 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 <!-- prettier-ignore -->
 |                   命令                   |                  操作                   |
 | :--------------------------------------: | :-------------------------------------: |
-|   [`type`](<shell.md#`type`>)   |              获取命令类型               |
+| [`chmod`](shell.md#`chmod`) | 修改文件的 [file mode bit](<shell.md#File Mode Bit>) |
+| [`chown`](shell.md#`chown`) | 修改文件的归属权 |
 |   [`echo`](<shell.md#`echo`>)   |                  输出                   |
 | [`export`](<shell.md#`export`>) |          将变量导出为环境变量           |
+|   [`type`](<shell.md#`type`>)   |              获取命令类型               |
+| [`command`](shell.md#`command`) | 绕过同名函数或别名 |
 
 ## `cat`
 
-[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) 命令用于链接并打印文件内容。
+[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) utility 用于链接并打印文件内容。
 
 ### 基础实现
 
@@ -1439,7 +1556,7 @@ cat my-file.txt # 在终端打印 my-file.txt 的内容
 
 ## `cd`
 
-[`cd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html) 命令用于切换工作目录。
+[`cd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html) utility 用于切换工作目录。
 
 ### 基础实现
 
@@ -1453,9 +1570,31 @@ cd my-dir
 
 不指定 `<dir>` 时将进入当前用户的 home 目录，等同于 `cd ~`。
 
+## `command`
+
+### 基础实现
+
+[`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html) utility 用于绕过同名函数或别名，以及显示 utility 详细类型。
+
+```sh
+command [option] command_name [argument...]
+```
+
+```sh
+command ls
+```
+
+### `command -option`
+
+| Option |                             作用                             |
+| :----: | :----------------------------------------------------------: |
+|  `-v`  | 输出 `command_name` 的解析结果；如果是 builtin、函数等，输出命令名；如果是可执行文件，输出路径 |
+|  `-V`  |                   输出更详细的命令类型信息                   |
+|  `-p`  |   使用默认的 `PATH` 搜索，忽略当前 Shell 中的 `PATH` 修改    |
+
 ## `cp`
 
-[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) 命令用于复制文件或目录。
+[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) utility 用于复制文件或目录。
 
 ### 基础实现
 
@@ -1477,13 +1616,33 @@ cp -R <dir> <target-dir>
 cp -R my-dir my-dir2
 ```
 
+## `chmod`
+
+[`chmod`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html)（change mode）utility 用于修改某个文件的 [file mode bit](<shell.md#File Mode Bit>)。
+
+```sh
+chmod [-R] mode file...
+
+# mode
+[who...][operator][perm symbol]
+```
+
+```sh
+chmod u+x my-sh.sh
+# 为当前用户添加 my-sh.sh 的执行权限
+```
+
+## `chown`
+
+[`chown`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html)（change ownnership）utility 用于修改某个文件的归属权。
+
 ## `echo`
 
-[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 命令用于为标准输出写入参数。
+[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) utility 用于为标准输出写入参数。
 
 ### 基础实现
 
-`echo` 命令用于在标准输出（终端）上打印文本。
+`echo` utility 用于在标准输出（终端）上打印文本。
 
 ```sh
 echo "输出文本"
@@ -1501,7 +1660,7 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 ## `export`
 
-[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 命令用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
+[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) utility 用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
 
 ### 基础实现
 
@@ -1539,7 +1698,7 @@ export PATH="/usr/local/bin:$PATH"
 
 ## `find`
 
-[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 命令用于查找文件。
+[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) utility 用于查找文件。
 
 ### 基础实现
 
@@ -1551,11 +1710,11 @@ find . -name jquery* -print # 查找当前目录下所有文件名以jquery开�
 
 ## `grep`
 
-[`grep`](shell.md#`grep`) 命令用于在文件中搜索文本，默认情况下会输出文本所在的行。
+[`grep`](shell.md#`grep`) utility 用于在文件中搜索文本，默认情况下会输出文本所在的行。
 
 ## `ls`
 
-[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) 命令用于列出目录中的内容。
+[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) utility 用于列出目录中的内容。
 
 ### 基础实现
 
@@ -1582,21 +1741,72 @@ ls -a my-dir
 
 ### `ls -l`
 
-`ls -l` 用于以详细长格式列出目录中的内容
+`ls -l` 用于以详细长格式列出目录或文件的元数据。
+
+> [File Mode Bit](<shell.md#File Mode Bit>)
 
 ```sh
-ls -l <dir>
+ls -l [operand...]
 ```
 
 ```sh
-ls -l my-dir
-total 0
--rw-r--r-- 1 jerry jerry 0 Dec 21 05:50 my-file.txt
+ls -l
+# total 4
+# drwxr-xr-x 2 jerry jerry 4096 Dec 22 00:25 muy-dir
+# -rw-r--r-- 1 jerry jerry    0 Dec 22 00:25 my-file.txt
 ```
+
+| 列号          | 1               | 2        | 3       | 4       | 5           | 6              | 7             |
+| :------------ | :-------------- | :------- | :------ | :------ | :---------- | :------------- | :------------ |
+| 字段          | 文件类型 + 权限 | 硬链接数 | 所有者  | 所属组  | 大小        | 最后修改时间   | 文件名        |
+| `muy-dir`     | `drwxr-xr-x`    | `2`      | `jerry` | `jerry` | `4096` 字节 | `Dec 22 00:25` | `muy-dir`     |
+| `my-file.txt` | `-rw-r--r--`    | `1`      | `jerry` | `jerry` | `0` 字节    | `Dec 22 00:25` | `my-file.txt` |
+
+```
+d  rwx  r-x  r-x
+│  │    │    └── 其他用户权限
+│  │    └──────── 组用户权限
+│  └───────────── 文件所有者权限
+└──────────────── 文件类型
+```
+
+| 位置     | 字符 | 含义                                                         |
+| :------- | :--- | :----------------------------------------------------------- |
+| 第 1 位  | `d`  | **文件类型**：目录。`d` 表示目录，`-` 表示普通文件，`l` 表示符号链接，`b` 表示块设备，`c` 表示字符设备，`p` 表示管道，`s` 表示套接字 |
+| 第 2 位  | `r`  | 所有者读权限：允许读取目录内容                               |
+| 第 3 位  | `w`  | 所有者写权限：允许在目录中新建、删除、重命名文件             |
+| 第 4 位  | `x`  | 所有者执行权限：对目录来说，表示允许进入目录、访问其中的文件 |
+| 第 5 位  | `r`  | 用户组读权限                                                 |
+| 第 6 位  | `-`  | 用户组没有写权限                                             |
+| 第 7 位  | `x`  | 用户组可进入 / 访问目录                                      |
+| 第 8 位  | `r`  | 其他用户读权限                                               |
+| 第 9 位  | `-`  | 其他用户没有写权限                                           |
+| 第 10 位 | `x`  | 其他用户可进入 / 访问目录                                    |
+
+```
+-  rw-  r--  r--
+│  │    │    └── 其他用户权限
+│  │    └──────── 组用户权限
+│  └───────────── 文件所有者权限
+└──────────────── 文件类型
+```
+
+| 位置     | 字符 | 含义                                                         |
+| :------- | :--- | :----------------------------------------------------------- |
+| 第 1 位  | `-`  | **文件类型**：普通文件。`d` 表示目录，`-` 表示普通文件，`l` 表示符号链接，`b` 表示块设备，`c` 表示字符设备，`p` 表示管道，`s` 表示套接字 |
+| 第 2 位  | `r`  | 所有者读权限：允许读取文件内容                               |
+| 第 3 位  | `w`  | 所有者写权限：允许修改文件内容                               |
+| 第 4 位  | `-`  | 所有者没有执行权限                                           |
+| 第 5 位  | `r`  | 用户组读权限：允许读取文件内容                               |
+| 第 6 位  | `-`  | 用户组没有写权限                                             |
+| 第 7 位  | `-`  | 用户组没有执行权限                                           |
+| 第 8 位  | `r`  | 其他用户读权限：允许读取文件内容                             |
+| 第 9 位  | `-`  | 其他用户没有写权限                                           |
+| 第 10 位 | `-`  | 其他用户没有执行权限                                         |
 
 ## `mkdir`
 
-[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) 命令用于创建目录。
+[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) utility 用于创建目录。
 
 ### 基础实现
 
@@ -1608,10 +1818,10 @@ mkdir my-dir
 
 ### `mkdir -p`
 
-`mkdir -p` 用于递归创建缺失的目录，缺哪个创建哪个。
+`mkdir -p`，创建目录时，如果父目录不存在，就一并创建；目录已存在也不会报错。
 
 ```sh
-mkdir -p <dir>[/<child-dir>...]
+mkdir -p <dir>[/<parent-dir>...]
 ```
 
 ```sh
@@ -1620,7 +1830,7 @@ mkdir -p my-dir/my-dir1/my-dir2
 
 ## `mv`
 
-[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) 命令用于移动文件或目录。
+[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) utility 用于移动文件或目录。
 
 ### 基础实现
 
@@ -1652,7 +1862,7 @@ cp -R my-dir my-dir2
 
 ## `pwd`
 
-[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) 命令用于返回当前工作目录的绝对路径。
+[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) utility 用于返回当前工作目录的绝对路径。
 
 ### 基础实现
 
@@ -1663,7 +1873,7 @@ pwd
 
 ## `rm`
 
-[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) 命令用于删除文件或非空目录。
+[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) utility 用于删除文件或非空目录。
 
 ### 基础实现
 
@@ -1687,7 +1897,7 @@ rmdir -r my-dir # 删除非空目录 my-dir
 
 ## `rmdir`
 
-[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) 命令用于删除**空目录**。
+[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) utility 用于删除**空目录**。
 
 ### 基础实现
 
@@ -1713,7 +1923,7 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 
 ## `touch`
 
-[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) 命令用于创建或修改文件。
+[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) utility 用于创建或修改文件。
 
 ### 基础实现
 
@@ -1728,7 +1938,7 @@ touch my-file.txt
 
 ## `type`
 
-[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 命令用于获取一个命令的类型。
+[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) utility 用于获取一个命令的类型。
 
 ### 基础实现
 
@@ -1755,7 +1965,7 @@ type -a grep
 
 ## `vi`
 
-[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) 命令用于启动 vi 文本编辑器。
+[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) utility 用于启动 vi 文本编辑器。
 
 ### 基础实现
 

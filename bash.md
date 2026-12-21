@@ -15,17 +15,69 @@ tags:
 > [Bash Docs](https://www.gnu.org/software/bash/manual/bash.html)：所有节点都在同一页
 >
 > [Bash Docs](https://www.gnu.org/software/bash/manual/html_node/index.html)：每个节点都有独立页
+>
+> [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Bash Utilities
 
 Bash 能解析全部 [POSIX Shell](shell.md)，但语义有已知偏差，它在 POSIX Shell 的基础上扩展出很多语法和命令。
 
 在 Linux 中能体验到最纯正的 bash。
 
-# Bash 命令
+# Pattern Matching
 
-除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](<shell.md#Utility>)，此处列出常用 utilities。
+[**Pattern Matching**](https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html) 用于指定
+
+# Bash Utility
+
+除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](<shell.md#Utility>)，此处列出常用 utilities。
+
+> [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Bash Utilities；网络不稳定
+>
+> [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+
+## Bash Utility List
 
 <!-- prettier-ignore -->
-|   命令   |        操作        |      类型      |
-| :------: | :----------------: | :------------: |
-| ==全局== |                    |                |
-|  `help`  | Shell 内置命令帮助 | Shell 内置命令 |
+|           命令           |        操作        |
+| :----------------------: | :----------------: |
+| [`help`](bash.md#`help`) | Shell 内置命令帮助 |
+| [`stat`](bash.md#`stat`) | 显示指定文件的信息 |
+
+## `help`
+
+[`help`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-help) utility 用于显示有关内置命令的有用信息。
+
+```bash
+help [-dms] [pattern]
+```
+
+- `pattern`：模式匹配符，[Pattern Matching - Bash](https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html) | [Pattern Matching Notation - POSIX](<shell.md#Pattern Matching Notation>)
+
+```bash
+help cd
+# 在终端打印 cd 的帮助信息
+```
+
+## `stat`
+
+### `stat`
+
+[`stat`](https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html) utility 用于显示指定文件的信息。
+
+```bash
+stat [option]... [file]..
+```
+
+### `stat -c`
+
+`-c` 选项，是 `--format` 的简写，用于格式化 [`stat`](bash.md#`stat`) 显示的信息。
+
+```sh
+stat -c <format-directive...> <file>
+```
+
+```bash
+stat -c %w my-file.txt
+# 2026-12-22 00:25:52.130289474 +0800
+```
+
+- `%w`：格式符，创建时间
