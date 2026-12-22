@@ -4,15 +4,33 @@ author: Jerry.Baijy
 tags:
   - dev
   - os
+  - unix
+  - linux
 ---
 
 # Overview
 
-Linux 是一个开源的类 Unix 操作系统内核。它是一个多用户、多任务、支持多种处理器架构的操作系统。
+[Linux]() 是一个开源的[类 Unix](unix.md) 操作系统内核。它是一个多用户、多任务、支持多种处理器架构的操作系统。
 
-> [菜鸟教程](https://www.runoob.com/linux/linux-tutorial.html)
+> [Referenced Specifications](https://refspecs.linuxfoundation.org/)：Linux Foundation 的规范文档托管站
 >
-> [Linux 命令 @菜鸟教程](https://www.runoob.com/linux/linux-command-manual.html)
+> - [**LSB 5.0**](https://refspecs.linuxfoundation.org/lsb.shtml#LSB_5.0_0)：Linux Standard Base，定义 Linux 发行版应提供的基础接口、命令、库、包格式等。
+>   - Common Specification
+>     - [Common Specification](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Common/LSB-Common/book1.html)
+>     - [Common Specification](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Common/LSB-Common.html)：One page
+>   - Core Specification
+>     - [Core Specification - Generic](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Core-generic/LSB-Core-generic/book1.html)
+>     - [Core Specification - Generic](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Core-generic/LSB-Core-generic.html)：On one page
+> - [**FHS 3.0**](https://refspecs.linuxfoundation.org/fhs.shtml#FHS_3.0)：Filesystem Hierarchy Standard，文件系统层级结构，例如 `/etc`、`/usr`、`/var` 的用途。
+>   - [FHS 3.0](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html)
+>   - [FHS 3.0](https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html)：One page
+>
+> 菜鸟教程
+>
+> - [Linux 教程](https://www.runoob.com/linux/linux-tutorial.html)
+> - [Linux 命令](https://www.runoob.com/linux/linux-command-manual.html)
+>
+> [Linux man pages online](https://man7.org/linux/man-pages/index.html)：第三方 Linux 在线手册
 
 # Install
 
@@ -449,31 +467,21 @@ apt show <package_name>
 - **APT / DPKG (Debian / Ubuntu)**：这些传统的包管理器更依赖于操作系统的软件仓库和软件源，包通常不包含依赖，依赖库必须单独处理。
 - **Snap**：相比之下，Snap 包包含所有必需的依赖，并且是跨发行版的兼容格式。Snap 的安装、更新和沙箱化提供了更高的便捷性和安全性，但可能在性能上有所牺牲。
 
-# `grep`
+# Commands and Utilities
 
-[`grep`](https://www.gnu.org/software/grep/manual/grep.html) 工具用于打印包含与一个或多个模式匹配的行。
+> [Commands and Utilities](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Core-generic/LSB-Core-generic/toccommand.html)
 
-```bash
-grep [选项]... [模式] [文件]...
+## `chsh`
+
+[`chsh`](https://refspecs.linuxfoundation.org/LSB_5.0.0/LSB-Core-generic/LSB-Core-generic/chsh.html)（change login shell），用于[修改 login shell](<unix.md#修改 Login Shell>)。
+
+```sh
+chsh [-s login_shell] [user]
 ```
 
-```bash
-grep "Hello" test.txt
-
-# 忽略大小写
-grep -i "hello" test.txt
-
-# 反向搜索
-grep -v "hello" test.txt
-
-# 显示行号
-grep -n "hello" test.txt
-
-# 结合管道符使用，过滤其他命令的输出。
-netstat -an | grep "LISTEN"
-
-# 结合正则表达式，搜索以 "I" 开头的行
-grep "^I" test.txt
+```sh
+chsh -s /bin/bash
+# 修改 login shell 为 bash
 ```
 
 # FAQ

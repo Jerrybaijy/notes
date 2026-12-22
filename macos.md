@@ -5,11 +5,12 @@ tags:
   - dev
   - os
   - macos
+  - unix
 ---
 
 # Overview
 
-MacOS 是苹果电脑的操作系统。
+MacOS 是苹果电脑的操作系统，是一个[类 Unix](unix.md) 操作系统。
 
 # Shortcut Key
 
@@ -31,7 +32,7 @@ MacOS 是苹果电脑的操作系统。
 
 ## macOS 中的 Shell 解释器
 
-- 从 macOS Catalina 起，macOS 默认的 [login shell](shell.md#Login Shell) 是 [Zsh](zsh.md)。
+- 从 macOS Catalina 起，macOS 默认的 [login shell](unix.md#Login Shell) 是 [Zsh](zsh.md)。
 
 - 在 macOS 中查看系统中是否装了以下 shell 解释器
 
@@ -43,14 +44,12 @@ MacOS 是苹果电脑的操作系统。
 
 - `/bin/sh` 不是 dash，是 bash 3.2
 
-    ```bash
-    /bin/sh --version
-    
-    # GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24)
-    # Copyright (C) 2007 Free Software Foundation, Inc.
-    ```
+  ```bash
+  /bin/sh --version
 
-    
+  # GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24)
+  # Copyright (C) 2007 Free Software Foundation, Inc.
+  ```
 
 ## macOS 中的 Bash
 
@@ -60,73 +59,11 @@ Bash 4.0 起改用 GPLv3，苹果不接受 GPLv3，就永远停在 Bash 3.2.57 �
 
 ### 在 macOS 中修改 Bash 的命令提示符
 
-1. [修改 Login Shell](<shell.md#修改 Login Shell>) 为 Bash
+1. [修改 login shell](<unix.md#修改 Login Shell>) 为 bash
 
-2. 以下为[修改命令提示符](shell.md#修改命令提示符)
+2. 完成[修改命令提示符](unix.md#修改命令提示符)通用步骤
 
-3. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
-
-    ```bash
-    nano ~/.bashrc
-    ```
-
-4. 在文件末尾添加以下内容并保存
-
-   ```bash
-   # ============================================================
-   #  Git 分支显示
-   # ============================================================
-
-   # 加载 git-prompt.sh，提供 __git_ps1
-   for _f in \
-       /usr/share/git-core/contrib/completion/git-prompt.sh \
-       /usr/local/share/git-core/contrib/completion/git-prompt.sh \
-       /etc/bash_completion.d/git-prompt \
-       "$HOME/.git-prompt.sh"
-   do
-       [ -r "$_f" ] && . "$_f" && break
-   done
-   unset _f
-
-   # 可选：显示工作区状态标记（* 未提交、+ 已暂存）
-   # GIT_PS1_SHOWDIRTYSTATE=1
-
-   # 分支段：青色；不在 Git 仓库时输出空串
-   # 注意：这里必须用 $'\001' / $'\002' 而非 \[ \]，
-   # 因为命令替换的输出不经过 PS1 的解码阶段，\[ \] 会被原样打印。
-   __git_branch_ps1() {
-       local branch
-       branch=$(__git_ps1 "%s")
-       [ -n "$branch" ] && printf ' %s(%s)%s' \
-           $'\001\e[36m\002' "$branch" $'\001\e[0m\002'
-   }
-
-   # 兜底：系统没有 __git_ps1 时自行读取分支名
-   if ! declare -F __git_ps1 >/dev/null 2>&1; then
-       __git_branch_ps1() {
-           local ref
-           ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
-               || ref=$(git rev-parse --short HEAD 2>/dev/null) \
-               || return
-           printf ' %s(%s)%s' \
-               $'\001\e[36m\002' "$ref" $'\001\e[0m\002'
-       }
-   fi
-
-   # ============================================================
-   #  命令行提示符
-   #  用户名@主机 绿色 / 路径 橙黄(214) / 分支 青色 / $ 或 # 换行到行首
-   # ============================================================
-   PS1='\[\e[32m\]\u@\h\[\e[0m\] \[\e[38;5;214m\]\w\[\e[0m\]$(__git_branch_ps1)\n\$ '
-   ```
-
-5. 重置生效
-
-   ```bash
-   source ~/.bashrc
-   ```
-
-6. macOS 的终端默认启动的是 **login shell**。bash 作为登录 shell 启动时，只会依次查找 `~/.bash_profile`、`~/.bash_login`、`~/.profile`，读完第一个存在的就停，根本不会去读 `~/.bashrc`。所以手动 `source` 有效，重开窗口就丢。因此需要执行以下命令，创建并配置 `~/.bash_profile`
+3. macOS 的终端默认启动的是 **login shell**。bash 作为登录 shell 启动时，只会依次查找 `~/.bash_profile`、`~/.bash_login`、`~/.profile`，读完第一个存在的就停，根本不会去读 `~/.bashrc`。所以手动 `source` 有效，重开窗口就丢。因此需要执行以下命令，创建并配置 `~/.bash_profile`
 
    ```bash
    cat > ~/.bash_profile <<'EOF'

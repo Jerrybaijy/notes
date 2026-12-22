@@ -8,31 +8,25 @@ tags:
 
 # Overview
 
-[**Bash**](https://www.gnu.org/software/bash/)（Bourne Again SHell）是 GNU 项目开发的 [Unix Shell](shell.md)，也是绝大多数 Linux 发行版的默认 shell。它既是**交互式的命令解释器**，也是一门**脚本编程语言**。
+[**Bash**](https://www.gnu.org/software/bash/)（Bourne Again SHell）是 [GNU](https://www.gnu.org/) 开发的 [POSIX 兼容 Shell](shell.md)，也是绝大多数 Linux 发行版的默认 shell。它在 POSIX Shell 的基础上扩展出很多语法和命令。在 Linux 中能体验到最纯正的 bash。它既是**交互式的命令解释器**，也是一门**脚本编程语言**。
 
-> [Bash Docs Index](https://www.gnu.org/software/bash/manual/)
+> [GNU Bash Manual](https://www.gnu.org/software/bash/manual/)：Bash Shell
 >
-> [Bash Docs](https://www.gnu.org/software/bash/manual/bash.html)：所有节点都在同一页
+> - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/html_node/index.html)
+> - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)：One page
 >
-> [Bash Docs](https://www.gnu.org/software/bash/manual/html_node/index.html)：每个节点都有独立页
+> [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Core GNU utilities
 >
-> [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Bash Utilities
-
-Bash 能解析全部 [POSIX Shell](shell.md)，但语义有已知偏差，它在 POSIX Shell 的基础上扩展出很多语法和命令。
-
-在 Linux 中能体验到最纯正的 bash。
-
-# Pattern Matching
-
-[**Pattern Matching**](https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html) 用于指定
+> - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/index.html)
+> - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/coreutils.html)：One page
 
 # Bash Utility
 
 除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](<shell.md#Utility>)，此处列出常用 utilities。
 
-> [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Bash Utilities；网络不稳定
+> [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)：Bash builtin utilities
 >
-> [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)
+> [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Core GNU utilities
 
 ## Bash Utility List
 

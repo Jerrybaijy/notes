@@ -25,6 +25,14 @@ tags:
 - **Windows** ：CMD、[PowerShell](powershell.md)、[Windows Terminal](windows-terminal.md) 和 Git Bash
 - **Linux / macOS**：Terminal
 
+## 命令来源
+
+CLI 中的命令来自于3个方面：
+
+- Shell
+- 系统工具
+- 用户自装的 CLI 程序
+
 # 常识和快捷键
 
 在命令行界面有以下常识和快捷键：
@@ -52,65 +60,7 @@ tags:
 | ==其它== |  |
 | 向上/下翻一条命令 | <kbd>↑</kbd> \| <kbd>↓</kbd> |
 
-# Curl
+# 相关条目
 
-`curl` 是一个用于与网络服务器进行数据交换的命令行工具。
-
-## Install
-
-```bash
-sudo apt install curl
-curl --version
-```
-
-## 下载文件
-
-- 下载并显示文件内容
-
-    ```bash
-    curl http://example.com/file.txt
-    ```
-
-- 下载的文件，并按原文件名保存
-
-    ```bash
-    curl -O http://example.com/file.txt
-    ```
-
-- 下载的文件，并按指定路径和文件名保存
-
-    ```bash
-    curl -o myfile.txt http://example.com/file.txt
-    ```
-
-## 上传文件
-
-- 上传文件
-
-    ```bash
-    curl -X POST -F "file=@myfile.txt" http://example.com/upload
-    ```
-
-# tldr
-
-**tldr** 是一个简化的命令行工具，名字来源于 "Too Long; Didn't Read"，旨在提供比传统 `man` 页面更简洁、更实用的命令帮助信息。
-
-- 安装
-
-    ```bash
-    sudo apt update && sudo apt full-upgrade
-    sudo apt install tldr
-    ```
-
-- 升级
-
-    ```bash
-    tldr --update
-    ```
-
-- 使用（以 `apt` 为例）
-
-    ```bash
-    tldr apt
-    ```
-
+- [curl](curl.md)
+- [tldr](shell.md#tldr)
