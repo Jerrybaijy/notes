@@ -72,9 +72,9 @@ sudo apt autoremove
 
 # FAQ
 
-## 更新下载源
+## 更新 apt 下载源
 
-- 当执行 `sudo apt update` 时，提示以下信息
+- 当执行 `sudo apt update` 时，如果提示以下信息：
 
     ```bash
     E: 仓库 “file:/cdrom noble Release” 不再含有 Release 文件。
@@ -82,10 +82,18 @@ sudo apt autoremove
     N: 参见 apt-secure(8) 手册以了解仓库创建和用户配置方面的细节。
     ```
 
-- 错误信息表明，系统无法从指定的仓库（`file:/cdrom noble Release`）获取 `Release` 文件，因此该源被禁用。这通常发生在你尝试从一个无效或不可用的源更新软件包时。
+    ```
+    Error: The repesitory 'cdrom://[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47] trixie Release' does not have a Release file.
+    ```
 
-- 右键打开 `/etc/apt/sources.list` 文件，检查是否有指向 `file:/cdrom` 的源。
+- 表明系统无法从指定的仓库（`file:/cdrom noble Release`）获取 `Release` 文件，因此该源被禁用。这通常发生在你尝试从一个无效或不可用的源更新软件仓库。
 
-- 如果发现 `file:/cdrom` 相关的行，可以将其注释掉（在行首添加 `#`）或删除，然后保存。
+- 打开 `/etc/apt/sources.list` 文件，检查是否有指向 `file:/cdrom` 的源。
+
+    ```
+    deb cdrom:[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47]/ trixie contrib main non-free-firmuare
+    ```
+
+- 如果发现 `file:/cdrom` 相关的行，可以将其注释掉或删除，然后保存。
 
 - 重新更新。

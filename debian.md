@@ -22,6 +22,12 @@ tags:
 
 # Utilities
 
+# FAQ
+
+## Debian Server
+
+Debian Server 的新系统无 `sudo` utility，需要使用 root 用户安装，然后[将普通用户加入 sudo 组](linux.md#将普通用户加入 sudo 组)。
+
 # 相关条目
 
 - [apt](apt.md)

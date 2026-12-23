@@ -20,70 +20,6 @@ tags:
 >
 > [Ubuntu Core documentation](https://documentation.ubuntu.com/core/index.html)
 
-# Install
-
-## 在 Windows 中安装
-
-1. 在 Windows 中安装 Linux 有以下方法：虚拟机、WSL、Live CD/USB、远程服务器。
-
-2. 接下来使用 WSL 方法。
-
-3. 确保 [WSL](../windows/windows.md#WSL) 已安装。
-
-4. 在 Microsoft Store 中选择的 Linux 发行版，例如 "Ubuntu 20.04 LTS"。
-
-5. 安装完成后，点击启动，设置用户名和密码。
-
-> [!CAUTION]
->
-> 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
-
-## 在物理机上安装
-
-- [官网下载 Ubuntu Desktop 的 ISO 文件](https://ubuntu.com/download/desktop)，存入 Ventoy 启动 U 盘。
-
-- 从 BIOS 进入 U 盘启动，选择 Ubuntu。
-
-- 选择 `Try Or Install Ubuntu`，进入类似 PE 的 Ubuntu 系统。
-
-- 右下角双击 `Install Ubuntu` 图标开始安装。
-
-- 安装过程中会询问如何分区
-  - 如果想把整个磁盘作为 Ubuntu 的运行磁盘，选择 `擦除磁盘并安装 Ubuntu` 即可，安装程序会自动修改分区类型和重新分区。
-
-      <img src="assets/image-20250214220744413.png" alt="image-20250214220744413" style="zoom:50%;" />
-
-  - 如果是双系统
-    - 提前使用 `磁盘管理工具` 或 `DiskGenius` 准备一个空分区供 Ubuntu 使用
-
-    - 选择 `在 Windows Boot Manager 中安装 Ubuntu`
-
-        <img src="assets/image-20250214220639232.png" alt="image-20250214220639232" style="zoom:50%;" />
-
-    - 根据磁盘容量选择分区，并将分区拉满
-
-        <img src="assets/image-20250214221137495.png" alt="image-20250214221137495" style="zoom:50%;" />
-
-- 正常下一步设置其他项，直到安装
-
-    <img src="assets/image-20250214221957424.png" alt="image-20250214221957424" style="zoom:50%;" />
-
-- 安装完成后，手动重启，根据提示，应先拔掉 U 盘，然后按 `Enter` 重启。
-
-- 重启后即可进行初始设置。
-
-- 如果是双系统，可以在 Ubuntu 安装完成后，进行引导设置，详见 `Linux > 系统引导`。
-
-## 新系统配置
-
-- VMware Tools
-- 系统更新
-- 系统设置
-  - Dock 栏：图标，底部，最小化
-  - 终端光标
-  - 密码反馈
-- VPN，Chrome，VSCode，Git，python，docker
-
 # Shortcut Keys
 
 <!-- prettier-ignore -->
@@ -182,7 +118,7 @@ tags:
 
   ```shell
   if [ "$color_prompt" = yes ]; then
-      PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+      PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[000m\]\$ '
   else
       PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
   fi
