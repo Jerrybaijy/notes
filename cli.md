@@ -25,15 +25,7 @@ tags:
 - **Windows** ：CMD、[PowerShell](powershell.md)、[Windows Terminal](windows-terminal.md) 和 Git Bash
 - **Linux / macOS**：Terminal
 
-## 命令来源
-
-CLI 中的命令来自于3个方面：
-
-- Shell
-- 系统工具
-- 用户自装的 CLI 程序
-
-# 常识和快捷键
+## CLI 常识
 
 在命令行界面有以下常识和快捷键：
 
@@ -42,7 +34,10 @@ CLI 中的命令来自于3个方面：
 - **跨行输入**：行尾使用 `\`
 - **多条命令**：以 `;` 隔开
 
+# Shortcut Keys
+
 <!-- prettier-ignore -->
+
 | 操作 | 快捷键 |
 | :---: | :---: |
 | ==光标== |  |
@@ -60,7 +55,39 @@ CLI 中的命令来自于3个方面：
 | ==其它== |  |
 | 向上/下翻一条命令 | <kbd>↑</kbd> \| <kbd>↓</kbd> |
 
+# CLI 命令
+
+**CLI 命令**，性质等同于 shell 中的 [utility](shell.md#Utility)。
+
+## 命令来源
+
+CLI 中的命令来自于3个方面：
+
+- Shell
+- 系统工具
+- 用户自装的 CLI 程序
+
+## 笔记归属
+
+在记笔记时，CLI [utility](shell.md#Utility) 可能来自多个来源，应该将命令记录在最基础的来源上，以便形成递归式管理。应按照以下优先级记录：
+
+**关于命令**：
+
+1. Shell 命令
+    1. [POSIX](shell.md#POSIX) 中的 utility 优先记录在 [shell utilities](shell.md#Utilities) 中
+    2. 具体 shell 扩展的  utility  记录在具体 shell 中
+2. 系统提供的外部  utility
+    1. 优先记录在 [Linux utilities](<linux.md#Utilities>) 中
+    2. 具体 Linux 发行版特有的  utility  记录在具体 Linux 发行版中
+    3. macOS 特有的  utility 记录在具体 Linux 发行版中
+    4. 独立的  utility 项目，记录在单独的笔记中
+
+**关于其它问题**：
+
+1. 通用 Unix 问题优先记录在 [Unix](unix.md) 中
+2. 通用 Linux 问题记录在 [Linux](linux.md) 中
+3. 具体问题记录在具体笔记中
+
 # 相关条目
 
-- [curl](curl.md)
-- [tldr](shell.md#tldr)
+- [命令提示符](unix.md#命令提示符)

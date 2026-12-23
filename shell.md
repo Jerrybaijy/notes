@@ -1433,10 +1433,10 @@ cd my-dir
 
 ### 基础实现
 
-[`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html) utility 用于绕过同名函数或别名，以及显示 utility 详细类型。
+[`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html) utility 用于绕过同名函数或别名。
 
 ```sh
-command [option] command_name [argument...]
+command [option] utility-name [argument...]
 ```
 
 ```sh
@@ -1447,7 +1447,7 @@ command ls
 
 | Option |                             作用                             |
 | :----: | :----------------------------------------------------------: |
-|  `-v`  | 输出 `command_name` 的解析结果；如果是 builtin、函数等，输出命令名；如果是可执行文件，输出路径 |
+|  `-v`  | 输出 utility 的解析结果；如果是 builtin、函数等，输出命令名；如果是可执行文件，输出路径 |
 |  `-V`  |                   输出更详细的命令类型信息                   |
 |  `-p`  |   使用默认的 `PATH` 搜索，忽略当前 Shell 中的 `PATH` 修改    |
 
@@ -1681,6 +1681,18 @@ d  rwx  r-x  r-x
 | 第 8 位  | `r`  | 其他用户读权限：允许读取文件内容                             |
 | 第 9 位  | `-`  | 其他用户没有写权限                                           |
 | 第 10 位 | `-`  | 其他用户没有执行权限                                         |
+
+## `man`
+
+[`man`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/man.html)（manual），用于在线查看手册。各平台的具体实现见 [man-db](man-db.md#`man`)。
+
+```sh
+man [-option] name...
+```
+
+```sh
+man man
+```
 
 ## `mkdir`
 
@@ -1951,8 +1963,6 @@ echo "Hello World!" > my-file.txt
 # 待学习
 
 - [Shell Grammar](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_10)
-- [`man`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/man.html)
-    - [man-db](https://man-db.nongnu.org/)
 
 # 相关条目
 

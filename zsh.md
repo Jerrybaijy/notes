@@ -20,48 +20,46 @@ tags:
 
 **Oh-My-Zsh** 是 [Zsh](zsh.md) 的插件。
 
-# 命令提示符
+# 修改 Zsh 命令提示符
 
-让 Zsh 的[命令提示符](shell.md#命令提示符)像 GitBash 那样：
+让 zsh 的[命令提示符](unix.md#命令提示符)像 GitBash 那样：
 
-1. 创建或编辑 Zsh 的启动脚本文件 `~/.zshrc`
+1. 创建或编辑 zsh 的启动脚本文件 `~/.zshrc`
 
-    ```bash
-    nano ~/.zshrc
-    ```
+   ```bash
+   nano ~/.zshrc
+   ```
 
 2. 在文件末尾添加以下内容并保存
 
-    ```bash
-    # 显示 Git 分支
-    autoload -Uz vcs_info
-    precmd_vcs_info() {
-        vcs_info
-    }
-    precmd_functions+=( precmd_vcs_info )
-    
-    # Git 分支显示格式（蓝绿色/青色）
-    zstyle ':vcs_info:git:*' formats '%F{cyan}(%b)%f'
-    zstyle ':vcs_info:git:*' actionformats '%F{cyan}(%b|%a)%f'
-    
-    # 启用提示符变量替换
-    setopt prompt_subst
-    
-    # 自定义命令行提示符
-    # 用户名@主机：绿色
-    # 路径：橙黄色 (214)
-    # 分支：蓝绿色 (cyan)
-    # %# 换行显示在行首
-    PROMPT='%F{green}%n@%m%f %F{214}%~%f ${vcs_info_msg_0_}
-    %# '
-    ```
+   ```bash
+   # 显示 Git 分支
+   autoload -Uz vcs_info
+   precmd_vcs_info() {
+       vcs_info
+   }
+   precmd_functions+=( precmd_vcs_info )
+
+   # Git 分支显示格式（蓝绿色/青色）
+   zstyle ':vcs_info:git:*' formats '%F{cyan}(%b)%f'
+   zstyle ':vcs_info:git:*' actionformats '%F{cyan}(%b|%a)%f'
+
+   # 启用提示符变量替换
+   setopt prompt_subst
+
+   # 自定义命令行提示符
+   # 用户名@主机：绿色
+   # 路径：橙黄色 (214)
+   # 分支：蓝绿色 (cyan)
+   # %# 换行显示在行首
+   PROMPT='%F{green}%n@%m%f %F{214}%~%f ${vcs_info_msg_0_}
+   %# '
+   ```
 
 3. 重置生效
 
-    ```bash
-    source ~/.zshrc
-    ```
+   ```bash
+   source ~/.zshrc
+   ```
 
 # 相关条目
-
-- [在 Ubuntu 中安装 Zsh](<linux.md#在 Ubuntu 中安装 Zsh>)

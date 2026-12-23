@@ -4,8 +4,7 @@ author: Jerry.Baijy
 tags:
   - dev
   - dev-tools
-  - project-managers
-  - package-managers
+  - package-manager
   - python
 ---
 

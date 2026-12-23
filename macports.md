@@ -3,8 +3,9 @@ title: macports
 author: Jerry.Baijy
 tags:
   - dev
-  - package-managers
+  - package-manager
   - macos
+  - unix
 ---
 
 # Overview

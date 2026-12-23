@@ -3,10 +3,9 @@ title: homebrew
 author: Jerry.Baijy
 tags:
   - dev
-  - package-managers
-  - linux
+  - package-manager
   - macos
-  - wsl
+  - unix
 ---
 
 # Overview

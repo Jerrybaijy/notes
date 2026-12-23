@@ -3,6 +3,8 @@ title: curl
 author: Jerry.Baijy
 tags:
   - dev
+  - utility
+  - unix
   - cli
 ---
 

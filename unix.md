@@ -98,9 +98,9 @@ tags:
 
 ### 修改命令提示符
 
-可以通过修改交互 shell 的**启动脚本文件**来修改命令提示符的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 bash 为例：
+可以通过修改 shell 的**启动脚本文件**来修改[命令提示符](unix.md#命令提示符)的组成和样式。每个交互 shell 的启动脚本文件和语言都不一样，以 macOS 中的 bash 为例：
 
-1. 创建或编辑 Bash 的启动脚本文件 `~/.bashrc`
+1. 创建或编辑 bash 的启动脚本文件 `~/.bashrc`
 
     ```sh
     nano ~/.bashrc
@@ -161,3 +161,56 @@ tags:
     ```sh
     source ~/.bashrc
     ```
+
+# Utilities
+
+本章节记录大多数[类 Unix](unix.md) 系统中都支持的 [utility](shell.md#Utility)，各家标准各不相同，默认以 [Debian](debian.md) 为例。
+
+> [Debian Manpages](https://manpages.debian.org/)
+
+## `chsh`
+
+[`chsh`](https://manpages.debian.org/trixie/passwd/chsh.1.en.html)（change login shell），用于[修改 login shell](<unix.md#修改 Login Shell>)。
+
+```sh
+chsh [-option] [user]
+```
+
+```sh
+chsh -s /bin/bash
+# 修改 login shell 为 bash
+```
+
+## `which`
+
+[`which`](https://manpages.debian.org/unstable/debianutils/which.1.en.html) 用于定位 [utility](shell.md#Utility) 的路径。
+
+```bash
+which [-a] filename ...
+```
+
+```bash
+which cd
+# 查看 cd 的路径
+```
+
+# FAQ
+
+## 密码反馈
+
+在 Unix 终端中，默认情况下，输入密码时是不可见的，这是出于安全性考虑。然而，如果你想让密码在输入时可见，有一些方法可以实现。
+
+- 通过 `vi` 打开 `sudoers` 文件：`sudo visudo`
+
+- 找到 `Defaults   env_reset` 行，添加 `pwfeedback`，如下
+
+    ```bash
+    Defaults env_reset,pwfeedback
+    ```
+
+- 这将启用密码反馈功能，使得在输入密码时可以看到 `*`，但仍然不是明文显示。
+
+# 相关条目
+
+- [Linux](linux.md)
+- [macOS](macos.md)

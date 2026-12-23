@@ -3,7 +3,7 @@ title: winget
 author: Jerry.Baijy
 tags:
   - dev
-  - package-managers
+  - package-manager
   - windows
 ---
 

@@ -3,7 +3,7 @@ title: win-scoop
 author: Jerry.Baijy
 tags:
   - dev
-  - package-managers
+  - package-manager
   - windows
 ---
 

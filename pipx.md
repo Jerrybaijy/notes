@@ -3,6 +3,7 @@ title: pipx
 author: Jerry.Baijy
 tags:
   - dev
+  - package-manager
   - dev-tools
   - python
 ---
@@ -17,11 +18,11 @@ tags:
 
 # Install
 
-> [Installing pipx](https://pipx.pypa.io/stable/how-to/install-pipx/)
+> [Installing pipx](https://pipx.pypa.io/latest/how-to/install-pipx.html)
 
 ## Windows
 
-- 使用 [**Scoop**](scoop.md) 安装
+- 使用 [Scoop](scoop.md) 安装
 
   ```bash
   scoop install pipx
@@ -39,4 +40,29 @@ tags:
   pipx --version
   ```
 
-  
+
+## Ubuntu
+
+```bash
+sudo apt update
+sudo apt install pipx
+pipx ensurepath
+pipx --version
+```
+
+# 常用命令
+
+```bash
+# 安装包
+pipx install <package-name>
+
+# 将 pipx 加入环境变量
+pipx ensurepath
+
+# 查看已安装包
+pipx list
+
+# 卸载包
+pipx uninstall tldr
+```
+

@@ -3,7 +3,7 @@ title: chocolatey
 author: Jerry.Baijy
 tags:
   - dev
-  - package-managers
+  - package-manager
   - windows
 ---
 
