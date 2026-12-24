@@ -25,6 +25,23 @@
             }
           },
           {
+            "id": "2d8ccf88d35904eb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "unix.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "unix"
+            }
+          },
+          {
             "id": "35bd90492a9ae740",
             "type": "leaf",
             "state": {
@@ -39,23 +56,6 @@
               },
               "icon": "lucide-file",
               "title": "shell-note-recommand"
-            }
-          },
-          {
-            "id": "0358cda44f5c1cc6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "homebrew.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "homebrew"
             }
           },
           {
@@ -76,7 +76,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -110,7 +110,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "vmwa",
+                "query": "network",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -155,7 +155,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wsl.md",
+                "file": "unix.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -231,8 +231,20 @@
   },
   "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
-    "homebrew.md",
+    "assets/image-20261224124336429.png",
+    "assets/image-20261224124249972.png",
+    "assets/image-20261224124021472.png",
+    "assets/image-20261224123740803.png",
+    "assets/image-20261224123644528.png",
+    "assets/image-20261224123542632.png",
+    "assets/image-20261224123338486.png",
+    "assets/image-20261224122425644.png",
+    "assets/image-20261224090132641.png",
+    "assets/image-20261224085958022.png",
+    "assets/image-20261224085848194.png",
     "shell.md",
+    "wsl.md",
+    "homebrew.md",
     "shell-note-recommand.md",
     "pipx.md",
     "debian.md",
@@ -255,18 +267,6 @@
     "macos.md",
     "cli.md",
     "docker.md",
-    "javascript.md",
-    "apex.md",
-    "assets/image-20261214052056883.png",
-    "assets/image-20261214033943493.png",
-    "assets/image-20261214033638440.png",
-    "assets/image-20261211015001743.png",
-    "assets/image-20261211014906933.png",
-    "assets/image-20261209220344036.png",
-    "assets/image-20261209214959994.png",
-    "assets/image-20261208193733779.png",
-    "assets/git-flow.svg",
-    "assets/image-20261204153746248.png",
     "assets/未确认 23208.crdownload",
     "assets/未确认 119159.crdownload",
     "其它格式未转换/claude-code/settings.json",

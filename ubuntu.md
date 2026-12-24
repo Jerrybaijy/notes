@@ -20,6 +20,77 @@ tags:
 >
 > [Ubuntu Core documentation](https://documentation.ubuntu.com/core/index.html)
 
+# Install
+
+## 下载 Ubuntu 镜像
+
+- 最新版本
+- [所有版本](https://releases.ubuntu.com/)
+
+## 安装系统
+
+## 配置系统
+
+1. 通用配置详见[配置 Linux 系统](<linux.md#配置 Linux 系统>)
+2. 如果在安装过程中选择了 `English`，需要在安装完成后手动[修改系统时区](linux.md#修改系统时区)。
+
+```
+全新系统
+
+1. 解挂 CD 光驱
+
+配置系统
+
+1. Terminal 光标
+2. 修改 apt 下载源
+5. 更新 apt 和系统
+6. Dock 栏
+    1. 清理多余图标
+    2. Dash to Dock
+7. 自动息屏和时区
+8. 显示隐藏文件
+```
+
+
+
+## 在物理机上安装 Ubuntu
+
+- [官网下载 Ubuntu Desktop 的 ISO 文件](https://ubuntu.com/download/desktop)，存入 Ventoy 启动 U 盘。
+
+- 从 BIOS 进入 U 盘启动，选择 Ubuntu。
+
+- 选择 `Try Or Install Ubuntu`，进入类似 PE 的 Ubuntu 系统。
+
+- 右下角双击 `Install Ubuntu` 图标开始安装。
+
+- 安装过程中会询问如何分区
+
+    - 如果想把整个磁盘作为 Ubuntu 的运行磁盘，选择 `擦除磁盘并安装 Ubuntu` 即可，安装程序会自动修改分区类型和重新分区。
+
+        <img src="assets/image-20250214220744413.png" alt="image-20250214220744413" style="zoom:50%;" />
+
+    - 如果是双系统
+
+        - 提前使用 `磁盘管理工具` 或 `DiskGenius` 准备一个空分区供 Ubuntu 使用
+
+        - 选择 `在 Windows Boot Manager 中安装 Ubuntu`
+
+            <img src="assets/image-20250214220639232.png" alt="image-20250214220639232" style="zoom:50%;" />
+
+        - 根据磁盘容量选择分区，并将分区拉满
+
+            <img src="assets/image-20250214221137495.png" alt="image-20250214221137495" style="zoom:50%;" />
+
+- 正常下一步设置其他项，直到安装
+
+    <img src="assets/image-20250214221957424.png" alt="image-20250214221957424" style="zoom:50%;" />
+
+- 安装完成后，手动重启，根据提示，应先拔掉 U 盘，然后按 `Enter` 重启。
+
+- 重启后即可进行初始设置。
+
+- 如果是双系统，可以在 Ubuntu 安装完成后，进行引导设置，详见 `Linux > 系统引导`。
+
 # Shortcut Keys
 
 <!-- prettier-ignore -->
@@ -29,17 +100,9 @@ tags:
 | 显示所有任务窗口 | <kbd>Win</kbd> |
 | 显示所有程序 | <kbd>双击 Win</kbd> |
 | 切换输入法 | <kbd>Win</kbd> + <kbd>Space</kbd> |
+| 显示隐藏文件 | <kbd>Ctrl</kbd> + <kbd>H</kbd> |
 
 # FAQ
-
-## Dock 栏最小化
-
-- 使用 Ubuntu LTS 时，点击 Dock 栏上已打开的应用图标时，无法最小化。
-- 终端运行如下代码
-
-  ```bash
-  gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize'
-  ```
 
 ## 在 Ubuntu 中安装 Zsh
 
@@ -129,3 +192,40 @@ tags:
   ```shell
   PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
   ```
+
+## Ubuntu 中的 Root 用户
+
+> [Ubuntu 中的 Root 用户](https://ubuntu.com/server/docs/how-to/security/user-management/)
+
+在 Ubuntu 里，root 用户默认是被禁用的，没有可用密码，所以执行 `su - root` 输入任何密码都会报：
+
+```
+su: Authentication failure
+```
+
+这不是你输错了，是系统默认设计。
+
+推荐：直接用 sudo 拿 root 环境，输入用户自己的密码即可，不需要 root 密码。：
+
+```
+sudo -i
+```
+
+如果一定要用 `su` 命令，先给 root 设置密码：
+
+```
+sudo passwd root
+```
+
+设置完成后，再执行：
+
+```
+su - root
+```
+
+用完想重新锁定 root：
+
+```
+sudo passwd -l root
+```
+

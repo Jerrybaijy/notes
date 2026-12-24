@@ -72,7 +72,7 @@ sudo apt autoremove
 
 # FAQ
 
-## 更新 apt 下载源
+## 修改 apt 下载源
 
 - 当执行 `sudo apt update` 时，如果提示以下信息：
 
@@ -88,7 +88,11 @@ sudo apt autoremove
 
 - 表明系统无法从指定的仓库（`file:/cdrom noble Release`）获取 `Release` 文件，因此该源被禁用。这通常发生在你尝试从一个无效或不可用的源更新软件仓库。
 
-- 打开 `/etc/apt/sources.list` 文件，检查是否有指向 `file:/cdrom` 的源。
+- 使用 `nano` 打开 `/etc/apt/sources.list` 文件，检查是否有指向 `file:/cdrom` 的源。
+
+    > [!CAUTION]
+    >
+    > 只有 root 用户或 sudo 组用户有权限
 
     ```
     deb cdrom:[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47]/ trixie contrib main non-free-firmuare

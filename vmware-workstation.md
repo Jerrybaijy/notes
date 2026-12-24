@@ -210,6 +210,8 @@ GA
 
 ## 在 Windows 中安装 VMware Tools
 
+> [在 Windows 中安装 VMware Tools](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools/installing-or-upgrading-vmware-tools/manually-install-vmware-tools-on-windows.html)
+
 ### Windows 通用安装
 
 - Windows 客户机系统已安装完成
@@ -232,7 +234,73 @@ GA
 
 在 Windows XP 中安装 VMware Tools 以后，不能在客户机和主机之间拖拽文件，但可以复制粘贴。
 
+## 在 Linux 中安装 VMware Tools
+
+> [在 Linux 中安装 VMware Tools](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools/installing-or-upgrading-vmware-tools.html)
+
+### open-vm-tools
+
+> [!WARNING]
+>
+> [某些版本的 Linux 并不支持此方法。VMware Tar Tool for Linux 虚拟机功能冻结在 10.3.10 版本，因此其中包含的 tar 工具（linux.iso）为 10.3.10，不会更新。](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools/installing-or-upgrading-vmware-tools/manually-install-vmware-tools-on-linux.html)
+
+- 官方推荐 [open-vm-tools](https://github.com/vmware/open-vm-tools)
+
+- 对于主流的 Linux 发行版，已经集成了 open-vm-tools 包。验证：
+
+    ```bash
+    apt list --installed | grep open-vm-tools
+    # open-vm-tools-desktop/stable,now 2:12.5.0-2+deb13u1 amd64 [installed]
+    # open-vm-tools/stable,now 2:12.5.0-2+deb13u1 amd64 [installed,automatic]
+    ```
+
+- 如果没有集成，可以通过命令行的方式安装 open-vm-tools。如 Debian 系：
+
+    ```bash
+    sudo apt update
+    sudo apt install open-vm-tools open-vm-tools-desktop -y
+    ```
+
+- 重启系统生效
+
+### Tar 包
+
+- 此种方法是一种保留备份，无特殊情况不再使用。
+
+- **挂载光驱**：点击虚拟机界面的 `虚拟机`，安装 VMware Tools
+
+- **安装依赖**
+
+    ```bash
+    sudo apt update
+    sudo apt install build-essential open-vm-tools-desktop linux-headers-$(uname -r)
+    ```
+
+- **解压 VMware Tools 安装包**
+
+    ```bash
+    cd /media/jerry/VMware\ Tools
+    
+    # 注意此处的 -C 为大写
+    tar -zxvf VMwareTools-10.3.23-16594550.tar.gz -C /tmp
+    ```
+
+- **运行安装脚本**
+
+    ```bash
+    cd /tmp/vmware-tools-distrib
+    sudo ./vmware-install.pl -d
+    ```
+
+- **重启系统**
+
+    ```bash
+    sudo reboot
+    ```
+
 ## 在 macOS 中安装 VMware Tools
+
+> [在 macOS 中安装 VMware Tools](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools/installing-or-upgrading-vmware-tools/manually-install-vmware-tools-on-macos.html)
 
 `darwin.iso` 是 macOS 的 VMware Tools 安装镜像，可用于挂载到 VMware 的 CD 驱动器安装 VMware Tools。
 
@@ -260,53 +328,6 @@ GA
 8. 完成安装以后，将 VMware 光驱设置回 `物理驱动器`
 
   <img src="assets/image-20250114175502021.png" alt="image-20250114175502021" style="zoom:50%;" />
-
-## 在 Ubuntu 中安装 VMware Tools
-
-### open-vm-tools
-
-- 此种方法通过 apt 安装 open-vm-tools，方法简单，但功能可能受限。
-- 安装 VMware 推荐的 `open-vm-tools`
-
-  ```bash
-  sudo apt update
-  sudo apt install open-vm-tools open-vm-tools-desktop -y
-  ```
-
-- 重启系统生效
-
-### Tar 包
-
-- 此种方法类似在 Windows 客户机中安装，方法复杂，但功能更完整。
-- **挂载光驱**：点击虚拟机界面的 `虚拟机`，安装 VMware Tools
-- **安装依赖**
-
-  ```bash
-  sudo apt update
-  sudo apt install build-essential open-vm-tools-desktop linux-headers-$(uname -r)
-  ```
-
-- **解压 VMware Tools 安装包**
-
-  ```bash
-  cd /media/jerry/VMware\ Tools
-
-  # 注意此处的 -C 为大写
-  tar -zxvf VMwareTools-10.3.23-16594550.tar.gz -C /tmp
-  ```
-
-- **运行安装脚本**
-
-  ```bash
-  cd /tmp/vmware-tools-distrib
-  sudo ./vmware-install.pl -d
-  ```
-
-- **重启系统**
-
-  ```bash
-  sudo reboot
-  ```
 
 # 快捷键
 

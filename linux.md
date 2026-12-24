@@ -38,11 +38,41 @@ tags:
 
 # Install
 
+## 安装 Linux 系统
+
+### 安装 Linux 系统
+
+1. 关于输入密码
+
+    > [!CAUTION]
+    >
+    > 1. 安装过程中及刚进入系统时，小键盘可能默认关闭，需要手动开启。
+    > 2. 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
+
+2. 如果使用 CD 镜像安装，安装过程可能将 apt 仓库指向 CD，在安装完成以后需要[更新 apt 下载源](<apt.md#更新 apt 下载源>)。
+
+### 配置 Linux 系统
+
+1. 结合具体 Linux 发行版
+2. 全新系统
+    1. 解挂 CD 光驱
+3. VMware Tools
+4. 配置系统
+    1. 终端：光标（仅 desktop）
+    2. [修改 apt 下载源](<apt.md#修改 apt 下载源>)
+    3. [将普通用户加入 sudo 组](<unix.md将普通用户加入 sudo 组>)
+    4. [密码反馈](unix.md#密码反馈)
+    5. 更新 apt 和系统
+    6. Dock 栏
+    7. 自动息屏
+    8. 边栏添加用户目录
+    9. 显示隐藏文件
+
 ## 在 Windows 中安装
 
 在 Windows 中安装 Linux 有以下方法：虚拟机、WSL、Live CD/USB、远程服务器。
 
-### 使用 WSL 安装 Linux
+## 使用 WSL 安装 Linux
 
 1. 确保 [WSL](wsl.md) 已安装。
 
@@ -62,10 +92,6 @@ tags:
 
 4. 安装成功以后会先设置 Linux 用户名和密码
 
-    > [!CAUTION]
-    >
-    > 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
-
 5. 然后自动进入 Linux 系统，执行 `exit` 命令退出 Linux 系统。
 
 6. 查看已安装的 Linux 分发版
@@ -78,59 +104,9 @@ tags:
 
 8. [配置网络](wsl.md#配置网络)
 
-### 使用 VMware Workstation 安装 Linux
-
-如果使用 CD 镜像安装，安装过程可能将 apt 仓库指向 CD，此时需要[更新 apt 下载源](<apt.md#更新 apt 下载源>)。
-
 ## 在物理机上安装 Linux
 
-- 以 Ubuntu 为例
-
-- [官网下载 Ubuntu Desktop 的 ISO 文件](https://ubuntu.com/download/desktop)，存入 Ventoy 启动 U 盘。
-
-- 从 BIOS 进入 U 盘启动，选择 Ubuntu。
-
-- 选择 `Try Or Install Ubuntu`，进入类似 PE 的 Ubuntu 系统。
-
-- 右下角双击 `Install Ubuntu` 图标开始安装。
-
-- 安装过程中会询问如何分区
-
-    - 如果想把整个磁盘作为 Ubuntu 的运行磁盘，选择 `擦除磁盘并安装 Ubuntu` 即可，安装程序会自动修改分区类型和重新分区。
-
-        <img src="assets/image-20250214220744413.png" alt="image-20250214220744413" style="zoom:50%;" />
-
-    - 如果是双系统
-
-        - 提前使用 `磁盘管理工具` 或 `DiskGenius` 准备一个空分区供 Ubuntu 使用
-
-        - 选择 `在 Windows Boot Manager 中安装 Ubuntu`
-
-            <img src="assets/image-20250214220639232.png" alt="image-20250214220639232" style="zoom:50%;" />
-
-        - 根据磁盘容量选择分区，并将分区拉满
-
-            <img src="assets/image-20250214221137495.png" alt="image-20250214221137495" style="zoom:50%;" />
-
-- 正常下一步设置其他项，直到安装
-
-    <img src="assets/image-20250214221957424.png" alt="image-20250214221957424" style="zoom:50%;" />
-
-- 安装完成后，手动重启，根据提示，应先拔掉 U 盘，然后按 `Enter` 重启。
-
-- 重启后即可进行初始设置。
-
-- 如果是双系统，可以在 Ubuntu 安装完成后，进行引导设置，详见 `Linux > 系统引导`。
-
-### 新系统配置
-
-- VMware Tools
-- 系统更新
-- 系统设置
-    - Dock 栏：图标，底部，最小化
-    - 终端光标
-    - 密码反馈
-- VPN，Chrome，VSCode，Git，python，docker
+> [在物理机上安装 Ubuntu](<ubuntu.md#在物理机上安装 Ubuntu>)
 
 # 发行版
 
@@ -419,31 +395,24 @@ graph TD
 cat system_config.txt
 ```
 
-## 将普通用户加入 sudo 组
+## 修改系统时区
 
-1. 切换至 root 用户
+- 查看当前系统时区
 
     ```bash
-    su - root
+    timedatectl
     ```
 
-2. 将 jerry 添加到 sudo 组
+- 修改当前系统时区
 
     ```bash
-    usermod -aG sudo jerry
+    sudo timedatectl set-timezone Asia/Shanghai
     ```
 
-3. 查看 sudo 用户组的用户
+- 查看当前系统时间
 
     ```bash
-    getent group sudo
-    # 有 jerry
-    ```
-
-4. 重启系统生效
-
-    ```bash
-    reboot
+    date
     ```
 
 # 相关条目
