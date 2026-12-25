@@ -12,7 +12,90 @@ tags:
 
 MacOS 是苹果电脑的操作系统，是一个[类 Unix](unix.md) 操作系统。
 
-# Shortcut Key
+# Install
+
+## 下载 macOS
+
+## 安装 macOS
+
+### 在 VMware Workstation 中安装 macOS
+
+#### 安装方法
+
+- 优先使用 [OC4VM](oc4vm.md) 方法安装，且 AMD 平台的宿主机只能使用此种方法。
+- Intel 平台的宿主机还可以使用 [Unlocker](unlocker.md) 方法安装
+
+#### 在 VMware Workstation 中配置 macOS 网络
+
+创建 Mac 客户机时，网络的表现很诡异：
+
+- 安装系统时，有时需要切换到 `仅主机模式` 或 `自定义模式`
+- 安装完以后，有的系统可以切换回 `NAT 模式`，有的需要停留在 `仅主机模式`
+
+##### 仅主机模式
+
+1. 主机：`网络和 Internet` > `高级网络设置` > 选择主机在用的网络，如 `以太网` > `更多适配器选项` > `共享` > `允许其它网络用户通过此计算机的internet连接来连接` > `家庭网络连接` 选择 `VMware net1`；
+
+    <img src="assets/image-20250114184028232.png" alt="image-20250114184028232" style="zoom:50%;" />
+
+2. 虚拟机：`设置` > `网络适配器` > `仅主机模式：与主机共享的专用网络`；
+
+    <img src="assets/image-20250114184318329.png" alt="image-20250114184318329" style="zoom:50%;" />
+
+3. Mac 客户机网络选择 `以太网`
+
+##### 自定义模式
+
+1. 这是在设置了 `仅主机模式` 之后的实验，在安装 `Tahoe` 版本时成功联网了。
+
+2. 虚拟机：`设置` > `网络适配器` > `自定义（U）：特定虚拟网络`；
+
+    <img src="assets/image-20261208193733779.png" alt="image-20261208193733779" style="zoom:50%;" />
+
+3. 这种模式在安装完系统以后，进入系统后无法联网，切换回 `NAT 模式` 又能联网了。
+
+## 配置 macOS
+
+使用 OC4VM 创建的 macOS 虚拟机，需要在关机状态下拍摄及恢复快照。
+
+1. 全新系统
+2. VMware Tools
+    1. 安装 VMware Tools
+    2. 授权
+3. 初始化设置
+    1. 清理程序扩展坞
+    2. 设置 Terminal：光标竖线、闪动光标，背景颜色，Zsh 启动脚本文件（弹出安装 Xcode CLT，带 Git）
+    3. 显示隐藏文件
+    4. 在访达边栏添加用户目录
+    5. 设置休眠
+    6. 墙纸
+    7. 桌面
+4. 安装并登录 Chrome：默认浏览器，标签页页脚，取消启动时选择用户安装 Xcode CLT
+    1. 自带 Git
+      设置 Git
+    2. 设置 Git 本身
+    3. 网页端登录 GitHub 和 GitLab
+    4. Git 登录 GitHub 和 GitLab
+5. VS Code
+    1. 安装
+    2. 登录同步
+    3. 手动复制配置文件
+    4. 复制 Claude Code 的 CLAUDE.MD 和 skills
+    5. 测试 Claude Code 能连通
+      拉取 GA
+    6. 切换到 dev 分支
+    7. 添加到 VS Code 并信任
+    8. 验证 Claude Code 可以识别
+6. WorkBuddy
+    1. 安装 python 依赖
+    2. 切换大模型为快速
+7. GA
+    1. 登录生产 GA
+    2. 插件
+    3. skill使用方法
+    4. 跑通一次
+
+# Shortcut Keys
 
 ## 系统
 
@@ -46,7 +129,7 @@ MacOS 是苹果电脑的操作系统，是一个[类 Unix](unix.md) 操作系统
 
   ```bash
   /bin/sh --version
-
+  
   # GNU bash, version 3.2.57(1)-release (x86_64-apple-darwin24)
   # Copyright (C) 2007 Free Software Foundation, Inc.
   ```

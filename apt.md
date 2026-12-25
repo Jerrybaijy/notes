@@ -63,8 +63,8 @@ sudo apt autoremove
 
 - `apt-get` 的输出格式稳定，适合脚本解析（如 CI/CD 流水线）。
 - `apt-get` vs `apt`
-    - **`apt-get`** 提供更强的控制，适合脚本和系统管理员使用。
-    - **`apt`** 是更现代化、更面向用户的工具，语法更简洁，通常在日常操作中推荐使用。
+  - **`apt-get`** 提供更强的控制，适合脚本和系统管理员使用。
+  - **`apt`** 是更现代化、更面向用户的工具，语法更简洁，通常在日常操作中推荐使用。
 
 # AptCLI
 
@@ -72,32 +72,94 @@ sudo apt autoremove
 
 # FAQ
 
-## 修改 apt 下载源
+## 清除指向 CD 光驱的 apt 下载源
 
 - 当执行 `sudo apt update` 时，如果提示以下信息：
 
-    ```bash
-    E: 仓库 “file:/cdrom noble Release” 不再含有 Release 文件。
-    N: 无法安全地用该源进行更新，所以默认禁用该源。
-    N: 参见 apt-secure(8) 手册以了解仓库创建和用户配置方面的细节。
-    ```
+  ```bash
+  E: 仓库 “file:/cdrom noble Release” 不再含有 Release 文件。
+  N: 无法安全地用该源进行更新，所以默认禁用该源。
+  N: 参见 apt-secure(8) 手册以了解仓库创建和用户配置方面的细节。
+  ```
 
-    ```
-    Error: The repesitory 'cdrom://[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47] trixie Release' does not have a Release file.
-    ```
+  ```
+  Error: The repesitory 'cdrom://[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47] trixie Release' does not have a Release file.
+  ```
 
 - 表明系统无法从指定的仓库（`file:/cdrom noble Release`）获取 `Release` 文件，因此该源被禁用。这通常发生在你尝试从一个无效或不可用的源更新软件仓库。
 
 - 使用 `nano` 打开 `/etc/apt/sources.list` 文件，检查是否有指向 `file:/cdrom` 的源。
 
-    > [!CAUTION]
-    >
-    > 只有 root 用户或 sudo 组用户有权限
+  > [!CAUTION]
+  >
+  > 只有 root 用户或 sudo 组用户有权限
 
-    ```
-    deb cdrom:[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47]/ trixie contrib main non-free-firmuare
-    ```
+  ```
+  deb cdrom:[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47]/ trixie contrib main non-free-firmuare
+  ```
 
 - 如果发现 `file:/cdrom` 相关的行，可以将其注释掉或删除，然后保存。
 
 - 重新更新。
+
+## 修改 apt 下载源镜像
+
+可将 apt 下载源设置为国内镜像。
+
+- **Ubuntu**：
+  
+    - 源文件：`/etc/apt/sources.list.d/ubuntu.sources`
+    
+        ```
+        Types: deb
+        URIs: http://us.archive.ubuntu.com/ubuntu/
+        Suites: resolute resolute-updates resolute-backports
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        
+        Types: deb
+        URIs: http://security.ubuntu.com/ubuntu/
+        Suites: resolute-security
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        ```
+    
+    - 将里面的两个 url 修改为清华镜像：`https://mirrors.tuna.tsinghua.edu.cn/ubuntu/`
+    
+        ```
+        Types: deb
+        URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu/
+        Suites: resolute resolute-updates resolute-backports
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        
+        Types: deb
+        URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu/
+        Suites: resolute-security
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        ```
+
+- **Debian**：
+    - 源文件：`/etc/apt/sources.list`，下面是修改之后的内容：
+
+        ```
+        # deb cdrom:[Debian GNU/Linux 13.8.0 _Trixie_ - Official amd64 DVD Binary-1 with firmware 20261121-09:47]/ trixie contrib main non-free-firmware
+        
+        deb http://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main non-free-firmware
+        deb-src http://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main non-free-firmware
+        
+        deb http://security.debian.org/debian-security trixie-security main non-free-firmware
+        deb-src http://security.debian.org/debian-security trixie-security main non-free-firmware
+        
+        # trixie-updates, to get updates before a point release is made;
+        # see https://www.debian.org/doc/manuals/debian-reference/ch02.en.html#_updates_and_backports
+        deb http://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main non-free-firmware
+        deb-src http://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main non-free-firmware
+        ```
+    
+- **重新登陆验证生效**：
+
+    ```bash
+    sudo apt update
+    ```

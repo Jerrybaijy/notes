@@ -5,7 +5,6 @@ tags:
   - dev
   - utility
   - unix
-  - cli
 ---
 
 # Overview

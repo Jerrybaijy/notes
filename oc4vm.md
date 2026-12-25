@@ -30,69 +30,63 @@ tags:
 4. 如果使用**完整镜像**，需要使用 [macos-iso-builder](macos-iso-builder.md) 构建并下载镜像。
 
 5. 如果使用**恢复镜像**，需要使用 OC4VM 下载镜像并转换镜像格式。
+   1. 双击运行 `tools/windows/recoveryOS.exe`
 
-    1. 双击运行 `tools/windows/recoveryOS.exe`
+   2. 下载 `.dwg` 格式的 macOS 恢复镜像
 
-    2. 下载 `.dwg` 格式的 macOS 恢复镜像
+      > [!TIP]
+      >
+      > [OC4VM 作者建议使用 Sonoma 或 Sequoia 版本，OC4VM 对 Tahoe 的支持将有限。](https://github.com/DrDonk/OC4VM/wiki/Tahoe-Limitations)
+      >
+      > Sequoia 体验最流畅
 
-        > [!TIP]
-        >
-        > [OC4VM 作者建议使用 Sonoma 或 Sequoia 版本，OC4VM 对 Tahoe 的支持将有限。](https://github.com/DrDonk/OC4VM/wiki/Tahoe-Limitations)
-        >
-        > Sequoia 体验最流畅
+   3. 下载完成选择 `VMware VMDK`，它会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。（需提前安装 [QEMU](qemu.md)）
 
-    3. 下载完成选择 `VMware VMDK`，它会调用 qemu-img 将恢复镜像的格式由 `.dmg` 转换为 VMware 能直接用的 `.vmdk`。（需提前安装 [QEMU](qemu.md)）
+   4. 转换完成后，这个目录里会有三个文件：
 
-    4. 转换完成后，这个目录里会有三个文件：
-
-        | 文件                | 说明                            |
-        | ------------------- | ------------------------------- |
-        | `sequoia.dmg`       | 从 Apple 下载的原始恢复镜像     |
-        | `sequoia.chunklist` | 校验清单                        |
-        | `sequoia.vmdk`      | 转换出来的、VMware 要用的恢复盘 |
+      | 文件                | 说明                            |
+      | ------------------- | ------------------------------- |
+      | `sequoia.dmg`       | 从 Apple 下载的原始恢复镜像     |
+      | `sequoia.chunklist` | 校验清单                        |
+      | `sequoia.vmdk`      | 转换出来的、VMware 要用的恢复盘 |
 
 6. **虚拟机设置**：
-
-    1. **内存**：32G
-    2. **CPU**：2*4（不要使用1个 CPU，否则无法进入恢复系统）
-    3. **挂载完整镜像**：
-        1. 如果使用**完整镜像**，需要将下载的 iso 完整镜像挂载到虚拟机 CD 光驱。
-        2. `CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `macOS_Sequoia_15.8.3.iso`
-    4. **挂载恢复镜像**：
-        1. 如果使用**恢复镜像**，需要向虚拟机添加 `sequoia.vmdk` 虚拟磁盘。
-        2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sequoia.vmdk`，弹出转换提示随便选、**别点 Cancel**
-    5. [网络配置](<vmware-workstation.md#macOS 网络配置>)
+   1. **内存**：32G
+   2. **CPU**：2\*4（不要使用1个 CPU，否则无法进入恢复系统）
+   3. **挂载完整镜像**：
+      1. 如果使用**完整镜像**，需要将下载的 iso 完整镜像挂载到虚拟机 CD 光驱。
+      2. `CD/DVD(SATA)` > 勾选 `启动时连接` > `使用 ISO 映像文件` > 选择 `macOS_Sequoia_15.8.3.iso`
+   4. **挂载恢复镜像**：
+      1. 如果使用**恢复镜像**，需要向虚拟机添加 `sequoia.vmdk` 虚拟磁盘。
+      2. `添加` > `硬盘` > `SATA` > `使用现有虚拟磁盘` > 选中刚生成的 `sequoia.vmdk`，弹出转换提示随便选、**别点 Cancel**
+   5. [网络配置](<macos.md#在 VMware Workstation 中配置 macOS 网络>)
 
 7. **安装 macOS**
+   1. 如果是**完整镜像**，正常离线安装系统。
 
-    1. 如果是**完整镜像**，正常离线安装系统。
+   2. 如果是**恢复镜像**，启动后选 `macOS Base System`，进 Recovery 后走 `重新安装 macOS`，联网把完整系统装到虚拟硬盘上。
 
-    2. 如果是**恢复镜像**，启动后选 `macOS Base System`，进 Recovery 后走 `重新安装 macOS`，联网把完整系统装到虚拟硬盘上。
+   3. OC4VM 模板中已经设置了硬盘，不需要重新抹掉硬盘，直接选择 `Macintosh HD` 安装即可。
 
-    3. OC4VM 模板中已经设置了硬盘，不需要重新抹掉硬盘，直接选择 `Macintosh HD` 安装即可。
-
-        <img src="assets/image-20261209214959994.png" alt="image-20261209214959994" style="zoom:50%;" />
-
-    4. 开始安装后，虚拟机会自动重启数次
+   <img src="assets/image-20261209214959994.png" alt="image-20261209214959994" style="zoom:50%;" />
+   4. 开始安装后，虚拟机会自动重启数次
 
 8. **解除挂载**
+   1. 关闭虚拟机
 
-    1. 关闭虚拟机
+   2. 如果使用**完整镜像**，可以解除虚拟机 CD 光驱挂载的 iso 完整镜像，设置为 `使用物理驱动器`，并取消 `启动时连接`。
 
-    2. 如果使用**完整镜像**，可以解除虚拟机 CD 光驱挂载的 iso 完整镜像，设置为 `使用物理驱动器`，并取消 `启动时连接`。
+   3. 如果使用**恢复镜像**，可以移除 `sequoia.vmdk` 虚拟磁盘。
 
-    3. 如果使用**恢复镜像**，可以移除 `sequoia.vmdk` 虚拟磁盘。
-
-        <img src="assets/image-20261209220344036.png" alt="image-20261209220344036" style="zoom:50%;" />
+   <img src="assets/image-20261209220344036.png" alt="image-20261209220344036" style="zoom:50%;" />
 
 9. **安装 VMware Tools**
+   1. 通过 OC4VM 方法安装的 macOS 客户机可以更方便地安装 VMware Tools，但未必是[官方最新版](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)。
+   2. 在 `访达` 的侧边栏中有 `OPENCORE`，是 OC4VM 的工具。
+   3. `OC4VM/iso/darwin.iso` 即 VMware Tools，双击即可正常安装。
+   4. 设置权限同 [macOS 通用安装方法](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)
 
-    1. 通过 OC4VM 方法安装的 macOS 客户机可以更方便地安装 VMware Tools，但未必是[官方最新版](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)。
-    2. 在 `访达` 的侧边栏中有 `OPENCORE`，是 OC4VM 的工具。
-    3. `OC4VM/iso/darwin.iso` 即 VMware Tools，双击即可正常安装。
-    4. 设置权限同 [macOS 通用安装方法](<vmware-workstation.md#在 macOS 中安装 VMware Tools>)
-
-10. [设置快照](<vmware-workstation.md#macOS 快照>)
+10. [设置快照](macos.md#配置 macOS>)
 
 # 版本说明
 

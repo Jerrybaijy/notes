@@ -86,7 +86,12 @@ cat ~/.ssh/id_ed25519.pub
 
 ### 登录服务器
 
-- 将公钥内容发送至服务器
+- 将公钥内容发送至[服务器 IP](<network.md#获取自己的 IP>)
+
+  > [!TIP]
+  >
+  > - 本地虚拟机使用客户机本机网卡 IP
+  > - 网络服务器使用公网 IP
 
   ```bash
   ssh-copy-id <user>@<server>
@@ -159,3 +164,33 @@ Host key verification failed.
   ```
 
 - 删除以后，[重新连接](#登录服务器)即可。
+
+## openssh-server
+
+出于安全考虑，某些系统（如 Ubuntu Desktop）默认只安装 openssh-client，未安装 openssh-server，即只允许本机通过 SSH 连接其它机器，而不允许其它机器通过 SSH 连接本机。如果想在其它机器通过 SSH 连接本机，则需要自己在本机安装 openssh-server。下面以 Ubuntu Desktop 为例安装 openssh-server
+
+- 查看本机是否
+
+    ```bash
+    dpkg -s openssh-server
+    # dpkg-query：package 'openssh-server' is not installed and no infomation is available
+    # 此反馈说明本机未安装 openssh-server
+    ```
+
+- 安装 openssh-server
+
+    ```bash
+    sudo apt update
+    sudo apt install openssh-server
+    ```
+
+- 验证
+
+    ```bash
+    dpkg -s openssh-server
+    # Package: openssh-server
+    # status: install ok installed
+    # ...
+    ```
+
+- 正常在其它机器[通过 SSH 连接本机](openssh.md#登录服务器)

@@ -38,57 +38,44 @@ tags:
 
 # Install
 
-## 安装 Linux 系统
+## 安装 Linux
 
-### 安装 Linux 系统
+### 安装 Linux
 
 1. 关于输入密码
 
-    > [!CAUTION]
-    >
-    > 1. 安装过程中及刚进入系统时，小键盘可能默认关闭，需要手动开启。
-    > 2. 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
+   > [!CAUTION]
+   >
+   > 1. 安装过程中及刚进入系统时，小键盘可能默认关闭，需要手动开启。
+   > 2. 即使你输入密码，也不会在屏幕上显示，就像没输入一样。
 
 2. 如果使用 CD 镜像安装，安装过程可能将 apt 仓库指向 CD，在安装完成以后需要[更新 apt 下载源](<apt.md#更新 apt 下载源>)。
 
-### 配置 Linux 系统
+### 在物理机上安装 Linux
 
-1. 结合具体 Linux 发行版
-2. 全新系统
-    1. 解挂 CD 光驱
-3. VMware Tools
-4. 配置系统
-    1. 终端：光标（仅 desktop）
-    2. [修改 apt 下载源](<apt.md#修改 apt 下载源>)
-    3. [将普通用户加入 sudo 组](<unix.md将普通用户加入 sudo 组>)
-    4. [密码反馈](unix.md#密码反馈)
-    5. 更新 apt 和系统
-    6. Dock 栏
-    7. 自动息屏
-    8. 边栏添加用户目录
-    9. 显示隐藏文件
+> [在物理机上安装 Ubuntu Desktop](<ubuntu.md#在物理机上安装 Ubuntu Desktop>)
 
-## 在 Windows 中安装
+### 在 Windows 中安装 Linux
 
 在 Windows 中安装 Linux 有以下方法：虚拟机、WSL、Live CD/USB、远程服务器。
 
-## 使用 WSL 安装 Linux
+#### 使用 WSL 安装 Linux
 
 1. 确保 [WSL](wsl.md) 已安装。
 
 2. 查看可用的 Linux 分发版
 
-    ```bash
-    wsl --list --online
-    ```
+   ```bash
+   wsl --list --online
+   ```
 
 3. 安装指定的 Linux 分发版，以 Ubuntu-24.04 为例
 
-    ```bash
-    wsl --install [Distro]
-    # e.g.
-    wsl --install Ubuntu-24.04
-    ```
+   ```bash
+   wsl --install [Distro]
+   # e.g.
+   wsl --install Ubuntu-24.04
+   ```
 
 4. 安装成功以后会先设置 Linux 用户名和密码
 
@@ -96,17 +83,37 @@ tags:
 
 6. 查看已安装的 Linux 分发版
 
-    ```bash
-    wsl -l -v
-    ```
+   ```bash
+   wsl -l -v
+   ```
 
 7. 重启终端，Windows Terminal 下拉菜单会自动出现 `Ubuntu-24.04` 选项。
 
 8. [配置网络](wsl.md#配置网络)
 
-## 在物理机上安装 Linux
+## 配置 Linux
 
-> [在物理机上安装 Ubuntu](<ubuntu.md#在物理机上安装 Ubuntu>)
+1. 结合具体 Linux 发行版
+2. 全新系统
+   1. 解挂 CD 光驱
+3. [发送主机 SSH 公钥至虚拟机](openssh.md#登录服务器)
+4. 更新系统
+5. [VMware Tools](<vmware-workstation.md#在 Linux 中安装 VMware Tools>)
+6. 配置系统
+   1. apt
+      1. [修改 apt 下载源镜像](<apt.md#修改 apt 下载源镜像>)
+      2. 使用 apt 更新包
+   2. sudo
+   3. [密码反馈](unix.md#密码反馈)
+   4. [修改系统时区](linux.md#修改系统时区)
+   5. Desktop
+      1. Dock
+      2. 添加中文
+      3. 显示隐藏文件
+      4. 终端：光标、背景跟随系统
+      5. 自动息屏和系统时间
+      6. 剩余 Desktop
+   6. chrome
 
 # 发行版
 
@@ -294,56 +301,54 @@ graph TD
 
 - 其次官网下载 `.deb` 包至本地，使用 `apt` 安装
 
-    ```shell
-    cd ~/下载
-    sudo apt install ./google-chrome-stable_current_amd64.deb
-    ```
+  ```shell
+  cd ~/下载
+  sudo apt install ./google-chrome-stable_current_amd64.deb
+  ```
 
 - 如果官网只有 `.tar.xz` 包
-
-    - 解压安装包 `tar -xf <package_name>`
-    - 根据 `README` 文件说明安装。
+  - 解压安装包 `tar -xf <package_name>`
+  - 根据 `README` 文件说明安装。
 
 - 再次官网下载官方脚本至本地，使用 `sh` 运行安装脚本
 
 - 再次，手动安装，以 Docker 为例
+  - 更新软件包列表
 
-    - 更新软件包列表
+    ```bash
+    sudo apt update
+    sudo apt upgrade -y
+    ```
 
-        ```bash
-        sudo apt update
-        sudo apt upgrade -y
-        ```
+  - 安装依赖
 
-    - 安装依赖
+    ```bash
+    sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
+    ```
 
-        ```bash
-        sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
-        ```
+  - 添加 Docker 官方 GPG 密钥
 
-    - 添加 Docker 官方 GPG 密钥
+    ```bash
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+    ```
 
-        ```bash
-        curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-        ```
+  - 添加 Docker 软件源
 
-    - 添加 Docker 软件源
+    ```bash
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+    ```
 
-        ```bash
-        echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-        ```
+  - 再次更新软件包列表，以确保新添加的 Docker 软件源已经包含在软件包列表中
 
-    - 再次更新软件包列表，以确保新添加的 Docker 软件源已经包含在软件包列表中
+    ```bash
+    sudo apt update
+    ```
 
-        ```bash
-        sudo apt update
-        ```
+  - 安装 Docker Engine
 
-    - 安装 Docker Engine
-
-        ```bash
-        sudo apt install -y docker-ce docker-ce-cli containerd.io
-        ```
+    ```bash
+    sudo apt install -y docker-ce docker-ce-cli containerd.io
+    ```
 
 - 最后，使用 `dpkg` 离线安装本地 `deb` 包，手动处理依赖，手动更新升级。
 
@@ -397,31 +402,33 @@ cat system_config.txt
 
 ## 修改系统时区
 
+如果在安装过程中选择了 `English`，需要在安装完成后手动修改系统时区。
+
 - 查看当前系统时区
 
-    ```bash
-    timedatectl
-    ```
+  ```bash
+  timedatectl
+  ```
 
 - 修改当前系统时区
 
-    ```bash
-    sudo timedatectl set-timezone Asia/Shanghai
-    ```
+  ```bash
+  sudo timedatectl set-timezone Asia/Shanghai
+  ```
 
 - 查看当前系统时间
 
-    ```bash
-    date
-    ```
+  ```bash
+  date
+  ```
 
 # 相关条目
 
 - 发行版
-    - [Ubuntu](ubuntu.md)
-    - [Debian](debian.md)
+  - [Ubuntu](ubuntu.md)
+  - [Debian](debian.md)
 - 包管理器
-    - [dpkg](dpkg.md)
-    - [apt](apt.md)
-    - [snap](snap.md)
+  - [dpkg](dpkg.md)
+  - [apt](apt.md)
+  - [snap](snap.md)
 - [grud](grud.md)

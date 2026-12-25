@@ -22,40 +22,18 @@ tags:
 
 # Install
 
-## 下载 Ubuntu 镜像
+## 下载 Ubuntu
 
-- 最新版本
+- [最新版本](https://ubuntu.com/download)
 - [所有版本](https://releases.ubuntu.com/)
 
-## 安装系统
+## 安装 Ubuntu
 
-## 配置系统
+### 在物理机上安装 Ubuntu Desktop
 
-1. 通用配置详见[配置 Linux 系统](<linux.md#配置 Linux 系统>)
-2. 如果在安装过程中选择了 `English`，需要在安装完成后手动[修改系统时区](linux.md#修改系统时区)。
+- 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
 
-```
-全新系统
-
-1. 解挂 CD 光驱
-
-配置系统
-
-1. Terminal 光标
-2. 修改 apt 下载源
-5. 更新 apt 和系统
-6. Dock 栏
-    1. 清理多余图标
-    2. Dash to Dock
-7. 自动息屏和时区
-8. 显示隐藏文件
-```
-
-
-
-## 在物理机上安装 Ubuntu
-
-- [官网下载 Ubuntu Desktop 的 ISO 文件](https://ubuntu.com/download/desktop)，存入 Ventoy 启动 U 盘。
+- 下载 [Ubuntu Desktop](https://ubuntu.com/download/desktop) 的 iso 镜像，存入 [Ventoy](ventoy.md) 启动 U 盘。
 
 - 从 BIOS 进入 U 盘启动，选择 Ubuntu。
 
@@ -64,22 +42,20 @@ tags:
 - 右下角双击 `Install Ubuntu` 图标开始安装。
 
 - 安装过程中会询问如何分区
+  - 如果想把整个磁盘作为 Ubuntu 的运行磁盘，选择 `擦除磁盘并安装 Ubuntu` 即可，安装程序会自动修改分区类型和重新分区。
 
-    - 如果想把整个磁盘作为 Ubuntu 的运行磁盘，选择 `擦除磁盘并安装 Ubuntu` 即可，安装程序会自动修改分区类型和重新分区。
+      <img src="assets/image-20250214220744413.png" alt="image-20250214220744413" style="zoom:50%;" />
 
-        <img src="assets/image-20250214220744413.png" alt="image-20250214220744413" style="zoom:50%;" />
+  - 如果是双系统
+    - 提前使用 `磁盘管理工具` 或 `DiskGenius` 准备一个空分区供 Ubuntu 使用
 
-    - 如果是双系统
+    - 选择 `在 Windows Boot Manager 中安装 Ubuntu`
 
-        - 提前使用 `磁盘管理工具` 或 `DiskGenius` 准备一个空分区供 Ubuntu 使用
+        <img src="assets/image-20250214220639232.png" alt="image-20250214220639232" style="zoom:50%;" />
 
-        - 选择 `在 Windows Boot Manager 中安装 Ubuntu`
+    - 根据磁盘容量选择分区，并将分区拉满
 
-            <img src="assets/image-20250214220639232.png" alt="image-20250214220639232" style="zoom:50%;" />
-
-        - 根据磁盘容量选择分区，并将分区拉满
-
-            <img src="assets/image-20250214221137495.png" alt="image-20250214221137495" style="zoom:50%;" />
+        <img src="assets/image-20250214221137495.png" alt="image-20250214221137495" style="zoom:50%;" />
 
 - 正常下一步设置其他项，直到安装
 
@@ -90,6 +66,27 @@ tags:
 - 重启后即可进行初始设置。
 
 - 如果是双系统，可以在 Ubuntu 安装完成后，进行引导设置，详见 `Linux > 系统引导`。
+
+### 在 VMware Workstation 上安装 Ubuntu Server
+
+1. 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
+2. 下载 [Ubuntu Server](https://ubuntu.com/download/server) 的 iso 镜像，挂载到 VMware Workstation CD 光驱。
+3. 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
+4. 除以下列出部分，其它部分默认即可。
+5. ...
+
+## 配置 Ubuntu
+
+1. 通用配置详见[配置 Linux](<linux.md#配置 Linux>)
+    1. [发送主机 SSH 公钥至虚拟机](openssh.md#登录服务器)
+        1. 如果是 Ubuntu Desktop，使用 `apt` 安装 [openssh-server](openssh.md#openssh-server)。
+2. Desktop
+   1. Dock
+       1. [Dock 栏固定停靠](<debian.md#Dock 栏固定停靠>)
+       2. [最小化到 Dock 栏](<debian.md#最小化到 Dock 栏>)
+   2. 剩余 Desktop
+       1. Display
+       2. Ubuntu Desktop
 
 # Shortcut Keys
 
@@ -211,7 +208,7 @@ su: Authentication failure
 sudo -i
 ```
 
-如果一定要用 `su` 命令，先给 root 设置密码：
+如果一定要用 `su` 命令，先给 root 设置密码：
 
 ```
 sudo passwd root
@@ -228,4 +225,3 @@ su - root
 ```
 sudo passwd -l root
 ```
-

@@ -18,6 +18,8 @@ tags:
 
 # Install
 
+## Install
+
 1. [官网下载 VMware Workstation Pro](https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true)
 
     1. 登录 Broadcom
@@ -39,7 +41,7 @@ tags:
 
 4. 设置客户机存储位置：`编辑` > `首选项` > `虚拟机默认存储位置`
 
-# 汉化
+## 汉化
 
 从 25H2 开始，VMware Workstation 官方移除了对中文的支持，可以使用 [VMware-Workstation-Chinese-Localization](https://github.com/BoHe-dev/VMware-Workstation-Chinese-Localization)（已 fork 至[自己仓库](https://github.com/Jerrybaijy/VMware-Workstation-Chinese-Localization)）进行汉化。
 
@@ -50,6 +52,14 @@ tags:
 3. 启动 VMware
 
 脚本会：找到安装目录 → 检查版本 → 校验文件 → 备份已有的 `messages\zh_CN` → 复制三个文件 → 在 `%APPDATA%\VMware\preferences.ini` 写入 `pref.locale = "zh_CN"`。
+
+# Shortcut Keys
+
+<!-- prettier-ignore -->
+| 操作 | 快捷键 |
+| :---: | :---: |
+| 释放鼠标 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> |
+| 打开任务管理器 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Insert</kbd> |
 
 # 创建虚拟机
 
@@ -79,7 +89,7 @@ tags:
 - 使用 CD 或启动 U 盘安装系统。
 - 安装 VMware Tools，重启客户机生效。
 
-## CD 安装系统
+## 使用 CD 安装系统
 
 - **挂载 ISO 镜像文件**：`编辑虚拟机设置` > `硬件` > `CD/DVD`
 
@@ -96,9 +106,12 @@ tags:
   <img src="assets/image-20250215035649268.png" alt="image-20250215035649268" style="zoom:50%;" />
 
 - 正常分区、安装系统
-- 系统安装完毕以后，需要关闭客户机，然后在设置里把 `CD` 切换至 `使用物理驱动器` > `自动选择`。
 
-## U 盘安装系统
+- 系统安装完毕以后，需要关闭客户机，然后解挂 CD 光驱： `使用物理驱动器` > `自动检测`，并取消 `启动时连接`。
+
+    <img src="assets/image-20261225102133884.png" alt="image-20261225102133884" style="zoom:50%;" />
+
+## 使用 U 盘安装系统
 
 - **挂载 U 盘**
   - `编辑虚拟机设置` > `添加硬盘` > `NVMe` > `使用物理磁盘` > 设备选最后一个
@@ -113,89 +126,19 @@ tags:
   - 选择代表 U 盘的选项启动进入 U 盘启动
 
 - 正常分区、安装系统
-- 系统安装完毕以后，需要关闭客户机，然后在设置里把新添加的硬盘移除。
+- 系统安装完毕以后，需要关闭客户机，然后解挂 U 盘：在设置里把新添加的硬盘移除。
 
-## 安装 macOS
+## 在 VMware Workstation 中安装系统的快照顺序
 
-### 安装方法
-
-- 优先使用 [OC4VM](oc4vm.md) 方法安装，且 AMD 平台的宿主机只能使用此种方法。
-- Intel 平台的宿主机还可以使用 [Unlocker](unlocker.md) 方法安装
-
-### macOS 网络配置
-
-创建 Mac 客户机时，网络的表现很诡异：
-
-- 安装系统时，有时需要切换到 `仅主机模式` 或 `自定义模式`
-- 安装完以后，有的系统可以切换回 `NAT 模式`，有的需要停留在 `仅主机模式`
-
-#### 仅主机模式
-
-1. 主机：`网络和 Internet` > `高级网络设置` > 选择主机在用的网络，如 `以太网` > `更多适配器选项` > `共享` > `允许其它网络用户通过此计算机的internet连接来连接` > `家庭网络连接` 选择 `VMware net1`；
-
-    <img src="assets/image-20250114184028232.png" alt="image-20250114184028232" style="zoom:50%;" />
-
-2. 虚拟机：`设置` > `网络适配器` > `仅主机模式：与主机共享的专用网络`；
-
-    <img src="assets/image-20250114184318329.png" alt="image-20250114184318329" style="zoom:50%;" />
-
-3. Mac 客户机网络选择 `以太网`
-
-#### 自定义模式
-
-1. 这是在设置了 `仅主机模式` 之后的实验，在安装 `Tahoe` 版本时成功联网了。
-
-2. 虚拟机：`设置` > `网络适配器` > `自定义（U）：特定虚拟网络`；
-
-    <img src="assets/image-20261208193733779.png" alt="image-20261208193733779" style="zoom:50%;" />
-
-3. 这种模式在安装完系统以后，进入系统后无法联网，切换回 `NAT 模式` 又能联网了。
-
-### macOS 快照
-
-使用 OC4VM 创建的 macOS 虚拟机，需要在关机状态下拍摄及恢复快照。
-
-```
-全新系统
-VMware Tools
-1. 安装 VMware Tools
-2. 授权
-初始化设置
-1. 清理程序扩展坞
-2. 设置 Terminal：光标竖线、闪动光标，背景颜色，Zsh 启动脚本文件（弹出安装 Xcode CLT，带 Git）
-3. 显示隐藏文件
-4. 在访达边栏添加用户目录
-5. 设置休眠
-6. 墙纸
-7. 桌面
-8. 安装并登录 Chrome：默认浏览器，标签页页脚，取消启动时选择用户
-安装 Xcode CLT
-1. 自带 Git
-设置 Git
-1. 设置 Git 本身
-2. 网页端登录 GitHub 和 GitLab
-3. Git 登录 GitHub 和 GitLab
-VS Code
-1. 安装
-2. 登录同步
-3. 手动复制配置文件
-4. 复制 Claude Code 的 CLAUDE.MD 和 skills
-5. 测试 Claude Code 能连通
-拉取 GA
-1. 切换到 dev 分支
-2. 添加到 VS Code 并信任
-3. 验证 Claude Code 可以识别
-WorkBuddy
-1. 安装 python 依赖
-2. 切换大模型为快速
-GA
-1. 登录生产 GA
-2. 插件
-3. skill使用方法
-4. 跑通一次
-```
+1. 全新系统
+    1. 解挂 CD 光驱
+2. 更新系统
+3. VMware Tools
+4. 配置系统
 
 # VMware Tools
+
+## VMware Tools
 
 [**VMware Tools**](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/fusion-pro/26H1/using-vmware-fusion/creating-virtual-machines/installing-and-using-vmware-tools.html) 是 VMware Workstation 的一组实用程序：
 
@@ -258,10 +201,15 @@ GA
 
     ```bash
     sudo apt update
+    
+    # Linux Desktop
     sudo apt install open-vm-tools open-vm-tools-desktop -y
+    
+    # Linux Server
+    sudo apt install open-vm-tools -y
     ```
 
-- 重启系统生效
+- 重新登录生效
 
 ### Tar 包
 
@@ -328,14 +276,6 @@ GA
 8. 完成安装以后，将 VMware 光驱设置回 `物理驱动器`
 
   <img src="assets/image-20250114175502021.png" alt="image-20250114175502021" style="zoom:50%;" />
-
-# 快捷键
-
-<!-- prettier-ignore -->
-| 操作 | 快捷键 |
-| :---: | :---: |
-| 释放鼠标 | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> |
-| 打开任务管理器 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Insert</kbd> |
 
 # 共享宿主机文件
 
@@ -406,6 +346,22 @@ GA
 - 正常开启 CPU 虚拟化即可。
 
 # FAQ
+
+## 全部虚拟机
+
+```
+# debian-desktop
+ssh jerry@192.168.86.147
+
+# debian-server
+ssh jerry@192.168.86.165
+
+# ubuntu-desktop
+ssh jerry@192.168.86.162
+
+# ubuntu-server
+ssh jerry@192.168.86.164
+```
 
 ## 释放鼠标
 
