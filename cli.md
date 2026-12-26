@@ -55,13 +55,13 @@ tags:
 | ==其它== |  |
 | 向上/下翻一条命令 | <kbd>↑</kbd> \| <kbd>↓</kbd> |
 
-# CLI 命令
+# CLI 命令工具
 
-**CLI 命令**，性质等同于 shell 中的 [utility](shell.md#Utility)。
+**CLI 命令工具**，性质等同于 shell 中的 [utility](shell.md#Utility)。
 
 ## 命令来源
 
-CLI 中的命令来自于3个方面：
+CLI 中的命令工具来自于3个方面：
 
 - Shell
 - 系统工具
@@ -77,10 +77,11 @@ CLI 中的命令来自于3个方面：
     1. [POSIX](shell.md#POSIX) 中的 utility 优先记录在 [shell utilities](shell.md#Utilities) 中
     2. 具体 shell 扩展的  utility  记录在具体 shell 中
 2. 系统提供的外部  utility
-    1. 优先记录在 [Linux utilities](<linux.md#Utilities>) 中
-    2. 具体 Linux 发行版特有的  utility  记录在具体 Linux 发行版中
-    3. macOS 特有的  utility 记录在具体 Linux 发行版中
-    4. 独立的  utility 项目，记录在单独的笔记中
+    1. 大部分命令记录在 [Debian Utilitis](<debian.md#Utilities>) 中
+    2. 有独立项目的（如 [curl](curl.md)），记录在独立笔记中。
+    3. 具体 Linux 发行版特有的  utility  记录在具体 Linux 发行版中
+    4. macOS 特有的  utility 记录在 macOS 中
+    5. 独立的 utility 项目，记录在单独的笔记中
 
 **关于其它问题**：
 

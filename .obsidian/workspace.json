@@ -42,6 +42,23 @@
             }
           },
           {
+            "id": "3b5042ea830fada8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "unix.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "unix"
+            }
+          },
+          {
             "id": "55b8db479d884564",
             "type": "leaf",
             "state": {
@@ -93,7 +110,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -127,7 +144,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "netw",
+                "query": "切换用户",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -172,7 +189,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "vmware-workstation.md",
+                "file": "ubuntu.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -246,16 +263,21 @@
       "bases:新建数据库": false
     }
   },
-  "active": "b7f8989d35ed3ef0",
+  "active": "f626462003b6c0a8",
   "lastOpenFiles": [
+    "vmware-workstation.md",
+    "unix.md",
+    "debian.md",
+    "assets/image-20261226112847781.png",
+    "ubuntu.md",
+    "linux.md",
+    "assets/image-20261226093317608.png",
+    "bash.md",
+    "gnu.md",
     "assets/image-20261225152652972.png",
     "assets/image-20261225152129126.png",
     "assets/image-20261225102133884.png",
-    "linux.md",
-    "ubuntu.md",
-    "debian.md",
     "curl.md",
-    "unix.md",
     "shell-note-recommand.md",
     "shell.md",
     "assets/image-20261224124336429.png",
@@ -263,9 +285,6 @@
     "assets/image-20261224124021472.png",
     "assets/image-20261224123740803.png",
     "assets/image-20261224123644528.png",
-    "assets/image-20261224123542632.png",
-    "assets/image-20261224123338486.png",
-    "assets/image-20261224122425644.png",
     "wsl.md",
     "homebrew.md",
     "pipx.md",
@@ -281,9 +300,6 @@
     "pip.md",
     "pdm.md",
     "chocolatey.md",
-    "macos.md",
-    "cli.md",
-    "docker.md",
     "assets/未确认 23208.crdownload",
     "assets/未确认 119159.crdownload",
     "其它格式未转换/claude-code/settings.json",

@@ -33,7 +33,7 @@ tags:
 
 - 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
 
-- 下载 [Ubuntu Desktop](https://ubuntu.com/download/desktop) 的 iso 镜像，存入 [Ventoy](ventoy.md) 启动 U 盘。
+- 下载 [Ubuntu Desktop](https://ubuntu.com/download/desktop) 的 iso 镜像，存入 [Ventoy](ventoy.md) 启动 U 盘。
 
 - 从 BIOS 进入 U 盘启动，选择 Ubuntu。
 
@@ -70,10 +70,14 @@ tags:
 ### 在 VMware Workstation 上安装 Ubuntu Server
 
 1. 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
-2. 下载 [Ubuntu Server](https://ubuntu.com/download/server) 的 iso 镜像，挂载到 VMware Workstation CD 光驱。
-3. 整体步骤详见[安装 Linux](<linux.md#安装 Linux>)
-4. 除以下列出部分，其它部分默认即可。
-5. ...
+
+2. 下载 [Ubuntu Server](https://ubuntu.com/download/server) 的 iso 镜像，挂载到 VMware Workstation CD 光驱。
+
+3. 除以下列出部分，其它部分默认即可。
+
+4. 选择 `Install openSSH server`
+
+    <img src="assets/image-20261226093317608.png" alt="image-20261226093317608" style="zoom:50%;" />
 
 ## 配置 Ubuntu
 

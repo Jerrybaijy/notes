@@ -4,11 +4,12 @@ author: Jerry.Baijy
 tags:
   - dev
   - shell
+  - gnu
 ---
 
 # Overview
 
-[**Bash**](https://www.gnu.org/software/bash/)（Bourne Again SHell）是 [GNU](https://www.gnu.org/) 开发的 [POSIX 兼容 Shell](shell.md)，也是绝大多数 Linux 发行版的默认 shell。它在 POSIX Shell 的基础上扩展出很多语法和命令。在 Linux 中能体验到最纯正的 bash。它既是**交互式的命令解释器**，也是一门**脚本编程语言**。
+[**Bash**](https://www.gnu.org/software/bash/)（Bourne Again SHell）是 [GNU](gnu.md) 开发的 [POSIX 兼容 Shell](shell.md)，也是绝大多数 Linux 发行版的默认 shell。它在 POSIX Shell 的基础上扩展出很多语法和命令。在 Linux 中能体验到最纯正的 bash。它既是**交互式的命令解释器**，也是一门**脚本编程语言**。
 
 > [GNU Bash Manual](https://www.gnu.org/software/bash/manual/)：Bash Shell
 >

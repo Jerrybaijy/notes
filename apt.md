@@ -124,7 +124,7 @@ sudo apt autoremove
         Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
         ```
     
-    - 将里面的两个 url 修改为清华镜像：`https://mirrors.tuna.tsinghua.edu.cn/ubuntu/`
+    - 将第一个 url 修改为清华镜像：`https://mirrors.tuna.tsinghua.edu.cn/ubuntu/`
     
         ```
         Types: deb
@@ -134,7 +134,7 @@ sudo apt autoremove
         Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
         
         Types: deb
-        URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu/
+        URIs: http://security.ubuntu.com/ubuntu/
         Suites: resolute-security
         Components: main restricted universe multiverse
         Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg

@@ -162,38 +162,6 @@ tags:
     source ~/.bashrc
     ```
 
-# Utilities
-
-本章节记录大多数[类 Unix](unix.md) 系统中都支持的 [utility](shell.md#Utility)，各家标准各不相同，默认以 [Debian](debian.md) 为例。
-
-> [Debian Manpages](https://manpages.debian.org/)
-
-## `chsh`
-
-[`chsh`](https://manpages.debian.org/trixie/passwd/chsh.1.en.html)（change login shell），用于[修改 login shell](<unix.md#修改 Login Shell>)。
-
-```sh
-chsh [-option] [user]
-```
-
-```sh
-chsh -s /bin/bash
-# 修改 login shell 为 bash
-```
-
-## `which`
-
-[`which`](https://manpages.debian.org/unstable/debianutils/which.1.en.html) 用于定位 [utility](shell.md#Utility) 的路径。
-
-```bash
-which [-a] filename ...
-```
-
-```bash
-which cd
-# 查看 cd 的路径
-```
-
 # FAQ
 
 ## 将普通用户加入 sudo 组
@@ -236,6 +204,10 @@ which cd
     ```
 
 3. 这将启用密码反馈功能，使得在输入密码时可以看到 `*`，但仍然不是明文显示。
+
+    > [!CAUTION]
+    >
+    > 如果 `NumLock` 键未开，会出现若干 `*`。
 
 # 相关条目
 
