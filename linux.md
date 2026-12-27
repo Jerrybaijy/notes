@@ -119,12 +119,12 @@ tags:
    2. [密码反馈](unix.md#密码反馈)
    3. [修改系统时区](linux.md#修改系统时区)
    5. Desktop
-      1. Dock
-      2. 添加中文
-      3. 显示隐藏文件
-      4. 终端：光标、背景跟随系统
-      5. 自动息屏和系统时间
-      6. 150% 显示
+      1. 150% 显示
+      2. 自动息屏和系统时间
+      3. 添加中文
+      4. Dock
+      5. 显示隐藏文件
+      6. 终端：光标、背景跟随系统
       7. 剩余 Desktop
    6. chrome
 
@@ -238,81 +238,11 @@ graph TD
     K --> VOID[Void Linux<br/>xbps]
 ```
 
-# 系统管理
-
-## 服务管理 systemctl
-
-- 开机启动
-
-  ```bash
-  # 设置开机启动
-  sudo systemctl enable $APP
-
-  # 禁用开机启动
-  sudo systemctl disable $APP
-
-  # 查看开机启动
-  sudo systemctl is-enabled $APP
-  ```
-
-- 运行和停止
-
-  ```bash
-  # 运行应用
-  sudo systemctl start $APP
-
-  # 停止应用
-  sudo systemctl stop $APP
-
-  # 查看应用状态
-  sudo systemctl status $APP
-  ```
-
-- 其它服务管理
-
-  ```bash
-  # 以超级权限执行命令（让普通用户变成root用户）
-  sudo $COMMAND
-  ```
-
-## 用户管理 usermod
-
-- 修改用户组
-
-  ```bash
-  sudo usermod -aG docker jerry
-  ```
-
-  - 默认情况下，只有 `root` 用户或使用 `sudo` 前缀才能运行某些命令，如 `docker`。将当前用户加入 `docker` 组以后，可以不使用 `sudo` 来执行 Docker 命令。
-  - 修改用户组以后，需退出当前终端并注销系统重新登录，使用户组生效。如果不想注销，可以直接在终端中使用 `newgrp docker` 命令，这个命令会让你切换到新的组，并使更改立即生效。但关闭当前终端再进入时，还是会失效，除非注销重新登录。
-
-- 其它用户管理命令
-
-  ```bash
-  # 查看当前用户
-  whoami
-  
-  # 创建用户
-  sudo useradd -m jerry
-  
-  # 设置密码
-  sudo passwd jerry
-  
-  # 切换用户
-  su - jerry
-  
-  # 将 jerry 添加到 sudo 组（重启会话生效）
-  usermod -aG sudo jerry
-  
-  # 查看 sudo 用户组的用户
-  getent group sudo
-  ```
-
 # FAQ
 
 ## 安装软件
 
-- 优先使用 `apt` 或 `snap` 包管理器在线安装
+- 优先使用包管理器（如 `apt` 或 `snap`）在线安装
 
 - 其次官网下载 `.deb` 包至本地，使用 `apt` 安装
 
@@ -446,4 +376,5 @@ cat system_config.txt
   - [dpkg](dpkg.md)
   - [apt](apt.md)
   - [snap](snap.md)
-- [grud](grud.md)
+- [grud](grud.md)：引导加载程序
+- [GNU](gnu.md)

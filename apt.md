@@ -94,6 +94,10 @@ sudo apt autoremove
   >
   > 只有 root 用户或 sudo 组用户有权限
 
+  ```bash
+  sudo nano /etc/apt/sources.list
+  ```
+
   ```
   deb cdrom:[Debian GNU/linux 13.8.0 _Trixte OfficialL amd64 DVD Binary-1 with firmuare 20261121-09:47]/ trixie contrib main non-free-firmuare
   ```
@@ -129,7 +133,8 @@ sudo apt autoremove
         ```
         Types: deb
         URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu/
-        Suites: resolute resolute-updates resolute-backports
+        Suites: resolute resolute-u
+        pdates resolute-backports
         Components: main restricted universe multiverse
         Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
         
@@ -138,7 +143,7 @@ sudo apt autoremove
         Suites: resolute-security
         Components: main restricted universe multiverse
         Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-        ```
+      ```
 
 - **Debian**：
     - 源文件：`/etc/apt/sources.list`，下面是修改之后的内容：

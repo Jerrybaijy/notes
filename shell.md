@@ -1312,7 +1312,7 @@ Regular Built-In Utility 属于 [Built-In Utility](<shell.md#Built-In Utility>)�
 > [Utility Syntax Guidelines](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html#tag_12_02)
 
 ```sh
-utility-name [-a] [-b] [-c option-argument]
+<utility-name> [-a] [-b] [-c option-argument]
  [-d|-e] [-f[option-argument]] [operand...]
 ```
 
@@ -1481,11 +1481,9 @@ command ls
 
 ## `cp`
 
-[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) utility 用于复制文件或目录。
-
 ### 基础实现
 
-`cp` 用于复制文件
+[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) utility 用于复制文件或目录。
 
 ```sh
 cp <file> <target-dir>

@@ -164,33 +164,6 @@ tags:
 
 # FAQ
 
-## 将普通用户加入 sudo 组
-
-1. 切换至 root 用户
-
-    ```bash
-    su - root
-    ```
-
-2. 将 jerry 添加到 sudo 组
-
-    ```bash
-    usermod -aG sudo jerry
-    ```
-
-3. 查看 sudo 用户组的用户
-
-    ```bash
-    getent group sudo
-    # 有 jerry
-    ```
-
-4. 重新登录生效
-
-    ```bash
-    logout
-    ```
-
 ## 密码反馈
 
 在 Unix 终端中，默认情况下，输入密码时是不可见的，这是出于安全性考虑。然而，如果你想让密码在输入时可见，有一些方法可以实现。

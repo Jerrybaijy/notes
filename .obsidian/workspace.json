@@ -42,40 +42,6 @@
             }
           },
           {
-            "id": "3b5042ea830fada8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "unix.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "unix"
-            }
-          },
-          {
-            "id": "55b8db479d884564",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "vmware-workstation.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "vmware-workstation"
-            }
-          },
-          {
             "id": "6c61f58ad7f12d16",
             "type": "leaf",
             "state": {
@@ -108,9 +74,26 @@
               "icon": "lucide-file",
               "title": "ubuntu"
             }
+          },
+          {
+            "id": "55b8db479d884564",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "vmware-workstation.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "vmware-workstation"
+            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -144,7 +127,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "切换用户",
+                "query": "grep",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -189,7 +172,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ubuntu.md",
+                "file": "vmware-workstation.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -263,14 +246,18 @@
       "bases:新建数据库": false
     }
   },
-  "active": "f626462003b6c0a8",
+  "active": "55b8db479d884564",
   "lastOpenFiles": [
-    "vmware-workstation.md",
-    "unix.md",
-    "debian.md",
-    "assets/image-20261226112847781.png",
     "ubuntu.md",
+    "debian.md",
     "linux.md",
+    "vmware-workstation.md",
+    "assets/image-20261226213329707.png",
+    "assets/image-20261226213154705.png",
+    "assets/image-20261226213134425.png",
+    "assets/image-20261226212809343.png",
+    "unix.md",
+    "assets/image-20261226112847781.png",
     "assets/image-20261226093317608.png",
     "bash.md",
     "gnu.md",
@@ -281,10 +268,6 @@
     "shell-note-recommand.md",
     "shell.md",
     "assets/image-20261224124336429.png",
-    "assets/image-20261224124249972.png",
-    "assets/image-20261224124021472.png",
-    "assets/image-20261224123740803.png",
-    "assets/image-20261224123644528.png",
     "wsl.md",
     "homebrew.md",
     "pipx.md",

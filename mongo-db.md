@@ -54,7 +54,7 @@ tags:
 - 设置 MongoDB 服务开机自启动
 
   ```bash
-  sudo systemctl enable mongod、
+  sudo systemctl enable mongod
   ```
 
 - 查看状态

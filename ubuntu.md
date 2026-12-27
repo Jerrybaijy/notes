@@ -75,18 +75,26 @@ tags:
 
 3. 除以下列出部分，其它部分默认即可。
 
-4. 选择 `Install openSSH server`
+4. 设置 apt 下载镜像
 
-    <img src="assets/image-20261226093317608.png" alt="image-20261226093317608" style="zoom:50%;" />
+    <img src="assets/image-20261226212809343.png" alt="image-20261226212809343" style="zoom:50%;" />
+
+5. 设置用户信息
+
+    <img src="assets/image-20261226213154705.png" alt="image-20261226213154705" style="zoom:50%;" />
+
+6. 选择 `Install openSSH server`
+
+    <img src="assets/image-20261226213329707.png" alt="image-20261226213329707" style="zoom:50%;" />
 
 ## 配置 Ubuntu
 
 1. 通用配置详见[配置 Linux](<linux.md#配置 Linux>)
-    1. [发送主机 SSH 公钥至虚拟机](openssh.md#登录服务器)
-        1. 如果是 Ubuntu Desktop，使用 `apt` 安装 [openssh-server](openssh.md#openssh-server)。
-2. Desktop
+2. SSH 公钥
+    1. 如果是 Ubuntu Desktop，使用 `apt` 安装 [openssh-server](openssh.md#openssh-server)。
+3. Desktop
    1. Dock
-       1. [Dock 栏固定停靠](<debian.md#Dock 栏固定停靠>)
+       1. [窗口遮挡时不隐藏 Dock 栏](<debian.md#窗口遮挡时不隐藏 Dock 栏>)
        2. [最小化到 Dock 栏](<debian.md#最小化到 Dock 栏>)
    2. 剩余 Desktop
        1. Display

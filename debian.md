@@ -96,18 +96,207 @@ tags:
 
 > [Debian Manpages](https://manpages.debian.org/)
 
+## Utility Lists
+
+### Users
+
+<!-- prettier-ignore -->
+
+|                   命令                   |                  操作                   |
+| :--------------------------------------: | :-------------------------------------: |
+|     [`useradd`](<debian.md#`useradd`>)     |                添加用户               |
+| [`adduser`](<debian.md#`adduser`>) | 添加用户（Debian 系） |
+| [`passwd`](debian.md#`passwd`) | 修改密码 |
+| [`su`](debian.md#`su`) | 切换用户或组 ID |
+| [`sudo`](debian.md#`sudo`) | 以其他用户身份执行命令 |
+| [`usermod`](debian.md#`usermod`) | 修改用户账户文件 |
+
+### Others
+
+<!-- prettier-ignore -->
+|                   命令                   |                  操作                   |
+| :--------------------------------------: | :-------------------------------------: |
+| [`getent`](debian.md#`getent`) | 获取 entries |
+
+## `adduser`
+
+[`adduser`](https://manpages.debian.org/trixie/adduser/adduser.8.en.html) 用于添加或操作用户，与 [`addgroup`](debian.md#`addgroup`) 用法相同。
+
+> [!CAUTION]
+>
+> `adduser` 只适用于 Debian 系
+>
+> [`useradd`](debian.md#`useradd`) 更通用
+
+```bash
+sudo adduser jerry
+```
+
+## `addgroup`
+
+[`addgroup`](https://manpages.debian.org/trixie/adduser/addgroup.8.en.html) 用于添加或操作组，与 [`adduser`](debian.md#`adduser`) 用法相同。
+
 ## `chsh`
 
 [`chsh`](https://manpages.debian.org/trixie/passwd/chsh.1.en.html)（change login shell），用于[修改 login shell](<unix.md#修改 Login Shell>)。
 
 ```sh
-chsh [-option] [user]
+chsh [options] [login]
 ```
 
 ```sh
 chsh -s /bin/bash
 # 修改 login shell 为 bash
 ```
+
+## `getent`
+
+[`getent`](https://manpages.debian.org/trixie/manpages/getent.1.en.html) 用于从 Name Service Switch libraries 获取 entries。
+
+```bash
+getent [option...] <database-key...>
+# e.g.
+getent group sudo
+# 查看 sudo 组的用户
+```
+
+## `passwd`
+
+[`passwd`](https://manpages.debian.org/trixie/passwd/passwd.1.en.html) 用于修改用户密码。
+
+```bash
+passwd [option] [login]
+# e.g.
+sudo passwd jerry
+```
+
+## `sudo`
+
+### `sudo`
+
+[`sudo`](https://manpages.debian.org/trixie/sudo/sudo.8.en.html) 用于以其他用户身份执行命令。当未指定 user 的时候，默认以 root 用户执行命令。
+
+```bash
+sudo [-u user] <command>
+# e.g.
+sudo apt update
+```
+
+### 将普通用户加入 sudo 组
+
+```bash
+# 将 jerry 加入 sudo 组
+sudo usermod -aG sudo jerry
+# 查看 sudo 组的用户
+getent group sudo
+# 重新登录生效
+logout
+```
+
+## `su`
+
+[`su`](debian.md#`su`) 用于切换用户或组 ID。
+
+```bash
+su [option...] [user [argument...]]
+# e.g.
+su - jerry
+```
+
+- `-`：即 `--login`，将 shell 作为登录 shell 启动。
+- `user`：欲切换到的用户，缺省时为 `root`。
+
+## `systemctl`
+
+### `systemctl`
+
+[`systemctl`](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html) 用于检查和控制 [systemd(1)](https://manpages.debian.org/trixie/manpages-zh/systemd.1.zh_CN.html) 系统与服务管理器的状态。
+
+```bash
+systemctl [option...] <command> [unit...]
+```
+
+- [option](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#OPTIONS)
+- [command](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#COMMANDS)
+    - [Parameter Syntax](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Parameter_Syntax)
+    - [Unit Commands](<debian.md#`systemctl` Unit Commands>)
+    - [Unit File Commands](<debian.md#`systemctl` Unit File Commands>)
+    - [Machine Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Machine_Commands)
+    - [Job Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Job_Commands)
+    - [Environment Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Environment_Commands)
+    - [Manager State Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Manager_State_Commands)
+    - [System Commands](<debian.md#`systemctl` System Commands>)
+
+### `systemctl` Unit Commands
+
+`systemctl` [Unit Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_Commands_(Introspection_and_Modification))（单元命令）
+
+```bash
+# 查看状态
+sudo systemctl status [pattern...|pid...]
+# 启动
+sudo systemctl start <pattern...>
+# 停止
+sudo systemctl stop <pattern...>
+# 重启
+sudo systemctl restart <pattern...>
+```
+
+### `systemctl` Unit File Commands
+
+`systemctl` [Unit File Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_File_Commands)（单元文件命令）
+
+```bash
+# 查看开机启动
+sudo systemctl is-enabled <unit...>
+# 设置开机启动
+sudo systemctl enable <unit...|path...>
+# 禁用开机启动
+sudo systemctl disable <unit...>
+```
+
+### `systemctl` System Commands
+
+[System Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#System_Commands)（系统命令）
+
+```bash
+# 关机
+sudo systemctl poweroff
+# 重启
+sudo systemctl reboot
+```
+
+## `useradd`
+
+[`useradd`](https://manpages.debian.org/trixie/passwd/useradd.8.en.html) 用于创建新用户或更新默认新用户信息。它是一个通用的低级实用程序。在 Debian 系上，管理员通常使用 [`adduser`](debian.md#`adduser`) 来替代。
+
+```bash
+useradd [option] <login>
+# e.g.
+sudo useradd -m jerry
+# 创建 jerry 用户
+```
+
+## `usermod`
+
+[`usermod`](https://manpages.debian.org/trixie/passwd/usermod.8.en.html) 用于修改用户账户文件。
+
+```bash
+usermod [option...] <login>
+```
+
+```bash
+sudo usermod -aG sudo jerry
+# 将 jerry 加入 sudo 组（重新登录生效）
+```
+
+```bash
+sudo usermod -aG docker jerry
+# 将 jerry 加入 docker 组
+```
+
+- 默认情况下，只有 `root` 用户或使用 `sudo` 前缀才能运行某些命令，如 `docker`。将当前用户加入 `docker` 组以后，可以不使用 `sudo` 来执行 `docker` 命令。
+- 修改用户组以后，需重新登录，使用户组生效。
 
 ## `which`
 
@@ -122,28 +311,23 @@ which cd
 # 查看 cd 的路径
 ```
 
+## 其它命令
+
+```bash
+# 查看当前用户
+whoami
+```
+
+
+
 # FAQ
 
 ## Debian 设置 Root 密码的影响
 
 在安装 Debian 系系统时，是否设置了 Root 密码有以下影响：
 
-- 设置 Root 密码：默认可以切换至 root 用户，但Debian Server 无 `sudo`。
+- 设置 Root 密码：默认可以切换至 root 用户，但 Debian Server 无 `sudo`。
 - 未设置 Root 密码：默认不可以切换至 root 用户，但有 `sudo`，且会将安装系统时创建的普通用户加入 sudo 组。
-
-## Debian Server
-
-1. 新系统无 `sudo` utility，需要 root 用户使用 `apt` 安装，然后[将普通用户加入 sudo 组](unix.md#将普通用户加入 sudo 组)。
-
-2. 不能把光标改为 `|`
-
-3. 关机和重启
-
-   ```bash
-   sudo systemctl poweroff
-   
-   sudo systemctl reboot
-   ```
 
 ## Dash to Dock
 
