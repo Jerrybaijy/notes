@@ -1,0 +1,33 @@
+{
+  "source": "xml",
+  "computer_name": "PC-JERRY-2",
+  "memtest_version": "MemTest86 V12.0 Free Build: 1010 (64-bit)",
+  "machine_id": "00-00-00-00-00-00",
+  "system": { "model": "System Product Name", "board": "ASUSTeK COMPUTER INC. ROG STRIX X870E-E GAMING WIFI", "serial": "241248687600106", "bios": "American Megatrends Inc. 1003 (01/17/2025)" },
+  "cpu": { "model": "AMD Ryzen 9 7950X 16-Core" },
+  "memory": { "total": "65265MB RAM", "config": "DDR5 4800MT/s / x2 Channel / 40-39-39-77 / 1.100V" },
+  "modules": [
+    { "slot": "SPD #0", "description": "32GB DDR5 XMP 2Rx8 PC5-48000 UDIMM", "manufacturer": "Kingston", "part": "KF560C30-32", "serial": "C106545B" },
+    { "slot": "SPD #1", "description": "32GB DDR5 XMP 2Rx8 PC5-48000 UDIMM", "manufacturer": "Kingston", "part": "KF560C30-32", "serial": "C7063EAE" }
+  ],
+  "run": { "result": "PASS", "start": "2026-12-28 09:27:42", "duration": "3:32:17", "errors": 0, "tests_passed": "64/64", "tests_completed": "64/64", "mem_range": "0x0 - 107DE80000 (65025MB)", "cpu_mode": "Parallel (All CPUs)", "cpu_temp": "44C / 85C / 60C" },
+  "tests": [
+    { "num": 0, "name": "Address test, walking ones, 1 CPU", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 1, "name": "Address test, own address, 1 CPU", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 2, "name": "Address test, own address", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 3, "name": "Moving inversions, ones & zeroes", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 4, "name": "Moving inversions, 8-bit pattern", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 5, "name": "Moving inversions, random pattern", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 6, "name": "Block move, 64-byte blocks", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 7, "name": "Moving inversions, 32-bit pattern", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 8, "name": "Random number sequence", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 9, "name": "Modulo 20, random pattern", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 10, "name": "Bit fade test, 2 patterns, 1 CPU", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 13, "name": "Hammer test", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 15, "name": "Byte enable / data mask", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 16, "name": "Cache coherency contention", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 17, "name": "Random address order / bank conflict", "passes": "4/4 (100%)", "errors": 0 },
+    { "num": 18, "name": "Unaligned / line-straddling access", "passes": "4/4 (100%)", "errors": 0 }
+  ],
+  "files": ["MemTest86-Report-20261228-092742_892265.html", "MemTest86-Report-20261228-092742_515200.xml", "MemTest86-20261228-092736_808380.log", "mt86Screen-20261228-093745_865680.png"]
+}

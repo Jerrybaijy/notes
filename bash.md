@@ -21,25 +21,30 @@ tags:
 > - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/index.html)
 > - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/coreutils.html)：One page
 
-# Bash Utility
+# Utilities
 
-除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](<shell.md#Utility>)，此处列出常用 utilities。
+除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](shell.md#Utility)，此处列出常用 utilities。
 
 > [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)：Bash builtin utilities
 >
+> [Special Builtins](https://www.gnu.org/software/bash/manual/html_node/Special-Builtins.html)
+>
 > [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Core GNU utilities
 
-## Bash Utility List
+## Utility Index
 
 <!-- prettier-ignore -->
-|           命令           |        操作        |
-| :----------------------: | :----------------: |
-| [`help`](bash.md#`help`) | Shell 内置命令帮助 |
-| [`stat`](bash.md#`stat`) | 显示指定文件的信息 |
+|             命令             |              操作               |
+| :--------------------------: | :-----------------------------: |
+|   [`help`](bash.md#`help`)   |       Shell 内置命令帮助        |
+|   [`stat`](bash.md#`stat`)   |       显示指定文件的信息        |
+| [`source`](bash.md#`source`) | 在当前 Shell 环境中执行指定文件 |
 
 ## `help`
 
-[`help`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-help) utility 用于显示有关内置命令的有用信息。
+[`help`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-help) 是一个 bash builtin utility，用于显示有关内置命令的有用信息。
+
+> [`help` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#help)
 
 ```bash
 help [-dms] [pattern]
@@ -52,11 +57,27 @@ help cd
 # 在终端打印 cd 的帮助信息
 ```
 
+## `source`
+
+[`source`](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-source) 是一个 bash [Built-In Utility](<shell.md#Built-In Utility>)，用于在当前 Shell 环境中执行指定文件中的命令，即 POSIX 中的 [`.`](shell.md#dot)，二者在 bash 中等效，bash 中提供了扩展。
+
+> [`source` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#source)
+
+```bash
+source [-p path] <file> [arguments]
+# e.g.
+. ~/.bashrc
+source ~/.bashrc
+# 让 .bashrc 文件中的内容在当前 Shell 环境中立即生效
+```
+
 ## `stat`
 
 ### `stat`
 
 [`stat`](https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html) utility 用于显示指定文件的信息。
+
+> [`stat` on Debian](https://manpages.debian.org/trixie/coreutils/stat.1.en.html)
 
 ```bash
 stat [option]... [file]..

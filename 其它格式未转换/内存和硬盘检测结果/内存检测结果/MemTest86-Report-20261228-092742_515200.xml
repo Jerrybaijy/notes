@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PMP>
+<Header>
+<MessageID>TestResult</MessageID>
+<MachineID>00-00-00-00-00-00</MachineID>
+<AppName>MemTest86</AppName>
+<AppVer>V12.0 Free Build: 1010 (64-bit)</AppVer>
+</Header>
+<TestResult>
+<SysInfoSum name="System summary">
+<OS name="Operating System">UEFI 2.90 (64-bit)</OS>
+<CPU name="CPU">AMD Ryzen 9 7950X 16-Core</CPU>
+<Memory name="Memory">65265MB RAM</Memory>
+</SysInfoSum>
+<General name="General">
+<SysModel name="System Model">System Product Name</SysModel>
+<MBManuf name="Motherboard Manufacturer">ASUSTeK COMPUTER INC.</MBManuf>
+<MBName name="Motherboard Name">ROG STRIX X870E-E GAMING WIFI</MBName>
+<MBVersion name="Motherboard Version">Rev 1.xx</MBVersion>
+<BIOSManuf name="BIOS Manufacturer">American Megatrends Inc.</BIOSManuf>
+<BIOSVer name="BIOS Version">1003</BIOSVer>
+<BIOSDate name="BIOS Release Date">01/17/2025</BIOSDate>
+</General>
+<Details>
+<detail>
+<name>Motherboard Serial Number</name>
+<value>241248687600106</value>
+</detail>
+<detail>
+<name>CPU Clock</name>
+<value>4493 MHz [Turbo: 5491.1 MHz]</value>
+</detail>
+<detail>
+<name># Logical Processors</name>
+<value>32 (8 enabled for testing)</value>
+</detail>
+<detail>
+<name>L1 Cache</name>
+<value>16 x 64K (314614 MB/s)</value>
+</detail>
+<detail>
+<name>L2 Cache</name>
+<value>16 x 1024K (132590 MB/s)</value>
+</detail>
+<detail>
+<name>L3 Cache</name>
+<value>2 x 32768K (121724 MB/s)</value>
+</detail>
+<detail>
+<name>Memory</name>
+<value>65265M (51745 MB/s)</value>
+</detail>
+<detail>
+<name>RAM Configuration</name>
+<value>DDR5 4800MT/s / x2 Channel / 40-39-39-77 / 1.100V</value>
+</detail>
+<detail>
+<name>Number of RAM SPDs detected</name>
+<value>2</value>
+</detail>
+<detail>
+<name>SPD #0</name>
+<value>32GB DDR5 XMP 2Rx8 PC5-48000 UDIMM</value>
+<subdetail>
+<name>JEDEC Manufacturer</name>
+<value>Kingston</value>
+</subdetail>
+<subdetail>
+<name>Module Serial #</name>
+<value>C106545B</value>
+</subdetail>
+<subdetail>
+<name>Module Part #</name>
+<value>KF560C30-32</value>
+</subdetail>
+<subdetail>
+<name>Manufacture Date</name>
+<value>Week 29 of Year 2024</value>
+</subdetail>
+<subdetail>
+<name>Memory Capacity (MB)</name>
+<value>32768</value>
+</subdetail>
+<subdetail>
+<name>Module Manufacturer's Specific Data</name>
+<value>00083130343634393831000000000000000000000000004100000000000000000000000000010000000000000000000000000000000000000101000000000000000000008800000000000000000000000000000000</value>
+</subdetail>
+<subdetail>
+<name>Profiles</name>
+<subdetail>
+<name>JEDEC Profile</name>
+<value>4800MT/s 40-39-39-77 1.1V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 1</name>
+<value>6000MT/s 30-36-36-80 1.4V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 2</name>
+<value>5600MT/s 40-40-40-80 1.25V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 3</name>
+<value>4800MT/s 38-38-38-70 1.1V</value>
+</subdetail>
+</subdetail>
+</detail>
+<detail>
+<name>SPD #1</name>
+<value>32GB DDR5 XMP 2Rx8 PC5-48000 UDIMM</value>
+<subdetail>
+<name>JEDEC Manufacturer</name>
+<value>Kingston</value>
+</subdetail>
+<subdetail>
+<name>Module Serial #</name>
+<value>C7063EAE</value>
+</subdetail>
+<subdetail>
+<name>Module Part #</name>
+<value>KF560C30-32</value>
+</subdetail>
+<subdetail>
+<name>Manufacture Date</name>
+<value>Week 29 of Year 2024</value>
+</subdetail>
+<subdetail>
+<name>Memory Capacity (MB)</name>
+<value>32768</value>
+</subdetail>
+<subdetail>
+<name>Module Manufacturer's Specific Data</name>
+<value>00083130343634393831000000000000000000000000004100000000000000000000000000010000000000000000000000000000000000000102000000000000000000008800000000000000000000000000000000</value>
+</subdetail>
+<subdetail>
+<name>Profiles</name>
+<subdetail>
+<name>JEDEC Profile</name>
+<value>4800MT/s 40-39-39-77 1.1V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 1</name>
+<value>6000MT/s 30-36-36-80 1.4V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 2</name>
+<value>5600MT/s 40-40-40-80 1.25V</value>
+</subdetail>
+<subdetail>
+<name>XMP Profile 3</name>
+<value>4800MT/s 38-38-38-70 1.1V</value>
+</subdetail>
+</subdetail>
+</detail>
+<detail>
+<name>Number of RAM slots</name>
+<value>4</value>
+</detail>
+<detail>
+<name>Number of RAM modules</name>
+<value>2</value>
+</detail>
+<detail>
+<name>Number of SMBIOS memory devices</name>
+<value>4</value>
+</detail>
+<detail>
+<name>DIMM A1</name>
+<value>Empty</value>
+</detail>
+<detail>
+<name>DIMM A2</name>
+<value>32GB DDR5 2R PC5-38400</value>
+<subdetail>
+<name>JEDEC Manufacturer</name>
+<value>Kingston</value>
+</subdetail>
+<subdetail>
+<name>Module Serial #</name>
+<value>C106545B</value>
+</subdetail>
+<subdetail>
+<name>Module Part #</name>
+<value>KF560C30-32</value>
+</subdetail>
+<subdetail>
+<name>Manufacture Date</name>
+<value>Unknown</value>
+</subdetail>
+<subdetail>
+<name>Memory Capacity (MB)</name>
+<value>32768</value>
+</subdetail>
+<subdetail>
+<name>Module Manufacturer's Specific Data</name>
+<value></value>
+</subdetail>
+<subdetail>
+<name>SMBIOS Profile</name>
+<value>4800MT/s 1.1V</value>
+</subdetail>
+</detail>
+<detail>
+<name>DIMM B1</name>
+<value>Empty</value>
+</detail>
+<detail>
+<name>DIMM B2</name>
+<value>32GB DDR5 2R PC5-38400</value>
+<subdetail>
+<name>JEDEC Manufacturer</name>
+<value>Kingston</value>
+</subdetail>
+<subdetail>
+<name>Module Serial #</name>
+<value>C7063EAE</value>
+</subdetail>
+<subdetail>
+<name>Module Part #</name>
+<value>KF560C30-32</value>
+</subdetail>
+<subdetail>
+<name>Manufacture Date</name>
+<value>Unknown</value>
+</subdetail>
+<subdetail>
+<name>Memory Capacity (MB)</name>
+<value>32768</value>
+</subdetail>
+<subdetail>
+<name>Module Manufacturer's Specific Data</name>
+<value></value>
+</subdetail>
+<subdetail>
+<name>SMBIOS Profile</name>
+<value>4800MT/s 1.1V</value>
+</subdetail>
+</detail>
+</Details>
+<MT86Result>
+<Result>PASS</Result>
+<StartTime name="Test Start Time" type="timestamp">1798450062</StartTime>
+<StopTime name="Test Stop Time" type="timestamp">1798462799</StopTime>
+<Duration name="Test Duration" type="secs">12737</Duration>
+<MemRange name="Memory Range Tested">0x0 - 107DE80000 (65025MB)</MemRange>
+<CPUSelMode name="CPU Selection Mode">Parallel (All CPUs)</CPUSelMode>
+<CPUTemp min="44" max="85" ave="60">44C/85C/60C</CPUTemp>
+<RAMTemp name="TSOD0" min="33" max="46" ave="41">33C/46C/41C</RAMTemp>
+<RAMTemp name="TSOD1" min="32" max="46" ave="41">32C/46C/41C</RAMTemp>
+<MemSpeedLo speed="4800" cas="40" rcd="39" rp="39" ras="77">4800 MT/s (40-39-39-77)</MemSpeedLo>
+<MemSpeedHi speed="4800" cas="40" rcd="39" rp="39" ras="77">4800 MT/s (40-39-39-77)</MemSpeedHi>
+<TestsCompleted name="# Tests Completed">64/64 (100%)</TestsCompleted>
+<PassCount name="# Tests Passed">64/64 (100%)</PassCount>
+<TotalErrors name="Total Errors" data="0" ecccorr="0" eccuncorr="0" caparity="0">0</TotalErrors>
+<TestList>
+<Test>
+<Name name="Test">Test 0 [Address test, walking ones, 1 CPU]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 1 [Address test, own address, 1 CPU]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 2 [Address test, own address]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 3 [Moving inversions, ones &amp; zeroes]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 4 [Moving inversions, 8-bit pattern]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 5 [Moving inversions, random pattern]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 6 [Block move, 64-byte blocks]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 7 [Moving inversions, 32-bit pattern]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 8 [Random number sequence]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 9 [Modulo 20, random pattern]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 10 [Bit fade test, 2 patterns, 1 CPU]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 13 [Hammer test]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 15 [Byte enable / data mask]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 16 [Cache coherency contention]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 17 [Random address order / bank conflict]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+<Test>
+<Name name="Test">Test 18 [Unaligned / line-straddling access]</Name>
+<NumPassed name="# Tests Passed">4/4 (100%)</NumPassed>
+<Errors name="Errors">0</Errors>
+</Test>
+</TestList>
+</MT86Result>
+</TestResult>
+</PMP>

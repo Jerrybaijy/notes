@@ -27,11 +27,11 @@ tldr -v
 # Quickstart
 
 ```bash
-pipx [-option] <utility-name>
+tldr [option] <utility-name>
 ```
 
 ```bash
-pipx -L zh man
+tldr -L zh man
 # 以中文显示 man 命令的手册
 ```
 
@@ -59,4 +59,3 @@ tldr --platform linux tar
 # 指定语言
 tldr -L zh tar
 ```
-

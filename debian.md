@@ -11,7 +11,7 @@ tags:
 
 # Overview
 
-[**Debian**](https://www.debian.org/) 是一个 [Linux](linux.md) 发行版。
+[**Debian**](https://www.debian.org/)（/ˈdebiən/）是一个 [Linux](linux.md) 发行版。
 
 > [Docs](http://debian.org/doc/)
 >
@@ -37,21 +37,21 @@ tags:
 
 4. 选择 `Graphical install`
 
-    <img src="assets/image-20261224122425644.png" alt="image-20261224122425644" style="zoom:50%;" />
+<img src="assets/image-20261224122425644.png" alt="image-20261224122425644" style="zoom:50%;" />
 
 5. 语言选择默认的 `English`，可以在安装完成后手动[修改系统时区](linux.md#修改系统时区)。
 
 6. 主机名称
 
-    <img src="assets/image-20261225152129126.png" alt="image-20261225152129126" style="zoom:50%;" />
+<img src="assets/image-20261225152129126.png" alt="image-20261225152129126" style="zoom:50%;" />
 
 7. Root 密码留空，否则会[对 root 用户和 sudo 产生影响](<debian.md#Debian 设置 Root 密码的影响>)。
 
-    <img src="assets/image-20261226112847781.png" alt="image-20261226112847781" style="zoom:50%;" />
+<img src="assets/image-20261226112847781.png" alt="image-20261226112847781" style="zoom:50%;" />
 
 8. 将磁盘分区写入磁盘
 
-    <img src="assets/image-20261224123338486.png" alt="image-20261224123338486" style="zoom:50%;" />
+<img src="assets/image-20261224123338486.png" alt="image-20261224123338486" style="zoom:50%;" />
 
 9. 使用网络镜像站点，站点选择 `China` > `deb.debian.org`
 
@@ -75,10 +75,10 @@ tags:
 
 1. 通用配置详见[配置 Linux](<linux.md#配置 Linux>)
 2. apt
-    1. [清除指向 CD 光驱的 apt 下载源](<apt.md#清除指向 CD 光驱的 apt 下载源>)
-4. Desktop
+   1. [清除指向 CD 光驱的 apt 下载源](<apt.md#清除指向 CD 光驱的 apt 下载源>)
+3. Desktop
    1. Dock
-       1. [Dash to Dock](<debian.md#Dash to Dock>)
+      1. [Dash to Dock](<debian.md#Dash to Dock>)
 
 # Shortcut Keys
 
@@ -95,13 +95,14 @@ tags:
 本章节记录大多数[类 Unix](unix.md) 系统中都支持的 [utility](shell.md#Utility)（不含 [POSIX utilities](shell.md#Utilities)），默认以 [Debian](debian.md) 为例，各家标准各不相同，具体的特例应记录在具体笔记中。
 
 > [Debian Manpages](https://manpages.debian.org/)
+>
+> [Bash Builtins](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html)
 
-## Utility Lists
+## Utility Index
 
 ### Users
 
 <!-- prettier-ignore -->
-
 |                   命令                   |                  操作                   |
 | :--------------------------------------: | :-------------------------------------: |
 |     [`useradd`](<debian.md#`useradd`>)     |                添加用户               |
@@ -174,7 +175,7 @@ sudo passwd jerry
 
 ### `sudo`
 
-[`sudo`](https://manpages.debian.org/trixie/sudo/sudo.8.en.html) 用于以其他用户身份执行命令。当未指定 user 的时候，默认以 root 用户执行命令。
+[`sudo`](https://manpages.debian.org/trixie/sudo/sudo.8.en.html)（/ˈsuːduː/）用于以其他用户身份执行命令。当未指定 user 的时候，默认以 root 用户执行命令。
 
 ```bash
 sudo [-u user] <command>
@@ -218,18 +219,18 @@ systemctl [option...] <command> [unit...]
 
 - [option](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#OPTIONS)
 - [command](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#COMMANDS)
-    - [Parameter Syntax](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Parameter_Syntax)
-    - [Unit Commands](<debian.md#`systemctl` Unit Commands>)
-    - [Unit File Commands](<debian.md#`systemctl` Unit File Commands>)
-    - [Machine Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Machine_Commands)
-    - [Job Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Job_Commands)
-    - [Environment Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Environment_Commands)
-    - [Manager State Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Manager_State_Commands)
-    - [System Commands](<debian.md#`systemctl` System Commands>)
+  - [Parameter Syntax](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Parameter_Syntax)
+  - [Unit Commands](<debian.md#`systemctl` Unit Commands>)
+  - [Unit File Commands](<debian.md#`systemctl` Unit File Commands>)
+  - [Machine Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Machine_Commands)
+  - [Job Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Job_Commands)
+  - [Environment Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Environment_Commands)
+  - [Manager State Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Manager_State_Commands)
+  - [System Commands](<debian.md#`systemctl` System Commands>)
 
 ### `systemctl` Unit Commands
 
-`systemctl` [Unit Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_Commands_(Introspection_and_Modification))（单元命令）
+`systemctl` [Unit Commands](<https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_Commands_(Introspection_and_Modification)>)（单元命令）
 
 ```bash
 # 查看状态
@@ -317,8 +318,6 @@ which cd
 # 查看当前用户
 whoami
 ```
-
-
 
 # FAQ
 

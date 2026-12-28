@@ -1848,9 +1848,9 @@ let person2 = new Person("李四", 22);
 
 ```
 my-folder1/
-  │
-  ├── my-folder2/
-  └── my-python.py
+│
+├── my-folder2/
+└── my-python.py
 ```
 
 ```

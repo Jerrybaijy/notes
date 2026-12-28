@@ -12,7 +12,7 @@ tags:
 
 # Overview
 
-[**Ubuntu**](https://ubuntu.com/) 是一个 [Linux](linux.md) 发行版，属于 [Debian](debian.md) 系的衍生版。
+[**Ubuntu**](https://ubuntu.com/)（/ʊˈbʊntuː/）是一个 [Linux](linux.md) 发行版，属于 [Debian](debian.md) 系的衍生版。
 
 > [Docs](https://docs.ubuntu.com/)
 >

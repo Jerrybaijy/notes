@@ -67,21 +67,20 @@ CLI 中的命令工具来自于3个方面：
 - 系统工具
 - 用户自装的 CLI 程序
 
-## 笔记归属
+## 命令归属
 
 在记笔记时，CLI [utility](shell.md#Utility) 可能来自多个来源，应该将命令记录在最基础的来源上，以便形成递归式管理。应按照以下优先级记录：
 
 **关于命令**：
 
 1. Shell 命令
-    1. [POSIX](shell.md#POSIX) 中的 utility 优先记录在 [shell utilities](shell.md#Utilities) 中
+    1. [POSIX](shell.md#POSIX) 中的 [Standard Utility](<shell.md#Standard Utility>) 优先记录在 [Shell Utilities](shell.md#Utilities) 中
     2. 具体 shell 扩展的  utility  记录在具体 shell 中
 2. 系统提供的外部  utility
     1. 大部分命令记录在 [Debian Utilitis](<debian.md#Utilities>) 中
-    2. 有独立项目的（如 [curl](curl.md)），记录在独立笔记中。
+    2. 有独立项目的（如 [`curl`](curl.md)），记录在独立笔记中。
     3. 具体 Linux 发行版特有的  utility  记录在具体 Linux 发行版中
     4. macOS 特有的  utility 记录在 macOS 中
-    5. 独立的 utility 项目，记录在单独的笔记中
 
 **关于其它问题**：
 
