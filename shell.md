@@ -1453,6 +1453,7 @@ echo $?
 | [`continue`](shell.md#`continue`) | 重新执行 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
 | [`break`](shell.md#`break`) | 退出 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
 | [`return`](shell.md#`return`) | 结束函数或 [`.`](shell.md#dot) 脚本 |
+| [`exec`](shell.md#`exec`) | 重定向当前 shell 后续命令的标准输出<br />执行 utility 以后，关闭当前 shell |
 
 ## `.`<a id="dot"></a>
 
@@ -1613,8 +1614,8 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 [`exec`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_21) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于：
 
-- 在当前 shell 执行 [Redirection](shell.md#Redirection)，后续命令的标准输出都进重定向。
-- 在当前 shell 执行一个 utility，结束以后，当前 shell 会关闭。
+- [Redirection](shell.md#Redirection) 当前 shell 后续命令的标准输出。
+- 执行 utility 以后，关闭当前 shell。
 
 > [`exec` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#exec)
 
@@ -1632,7 +1633,18 @@ exec echo "hello"
 
 ### `exec $SHELL`
 
-`$SHELL` 展开后得到一个可执行文件路径，作为 `utility`，这将关闭当前
+`$SHELL` 展开后得到一个可执行文件路径，作为 `utility`，这将关闭当前 shell，同时拉起一个新 shell。
+
+如 `git-push.sh` 示例：
+
+```sh
+git add .
+git commit -m "Daily preservation"
+git push
+exec $SHELL
+```
+
+如果没有 `exec $SHELL`，脚本结束后会直接关闭当前 shell 窗口。
 
 ## `exit`
 
