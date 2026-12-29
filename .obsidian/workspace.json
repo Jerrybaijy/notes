@@ -178,7 +178,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "bash",
+                "query": "code-ge",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -297,10 +297,12 @@
       "bases:新建数据库": false
     }
   },
-  "active": "55b8db479d884564",
+  "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
     "debian.md",
+    "linux.md",
     "shell.md",
+    "vmware-workstation.md",
     "unix.md",
     "computer.md",
     "crystal-disk-info.md",
@@ -308,8 +310,6 @@
     "assets/image-20261228143017051.png",
     "bash.md",
     "ubuntu.md",
-    "linux.md",
-    "vmware-workstation.md",
     "assets/image-20261226213329707.png",
     "assets/image-20261226213154705.png",
     "assets/image-20261226213134425.png",

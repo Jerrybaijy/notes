@@ -498,7 +498,7 @@ done
 [**Function Definition Command**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_05)（函数定义命令），是一种 [compound command](<shell.md#Compound Command>)，
 
 ```sh
-fname() compound-command [io-redirect ...]
+<function-name>() <compound-command> [io-redirect ...]
 ```
 
 ```sh
@@ -1014,10 +1014,8 @@ bash my-sh.sh 1 2 3
 
 ### Variable Assignment
 
-[Variable Assignment 4.23](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)（变量分配），即变量赋值。
+[4.23 Variable Assignment](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html)（变量分配），即变量赋值。
 
-> [Variable Assignments](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_02)
->
 > [Variable Assignments](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_02)
 
 > [!CAUTION]
@@ -1295,6 +1293,8 @@ Utility
 [**Special Built-In Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)（特殊内建实用程序），是具有特殊性质的 [Built-In Utility](<shell.md#Built-In Utility>)。
 
 > [Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15) | [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+>
+> [Bash Butiins on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html)
 
 它与 [Regular Built-In Utility](<shell.md#Regular Built-In Utility>) 在两个方面有所[不同](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_15)：
 
@@ -1387,7 +1387,7 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 
 ## Exit Status
 
-[**Exit Status**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_04)（退出状态），用于描述 [utility](shell.md#Utility) 应返回给调用程序或 shell 的值，以及导致这些值返回的条件。
+[**Exit Status**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_04)（退出状态），用于描述 [utility](shell.md#Utility) 应返回给调用程序或 shell 的值，以及导致这些值返回的条件。类似[编程语言的布尔值](code-general.md#布尔值)，但0和1相反。
 
 默认的退出状态：
 
@@ -1444,16 +1444,43 @@ echo $?
 | :--------------------------------------: | :-------------------------------------: |
 | [`chmod`](shell.md#`chmod`) | 修改文件的 [file mode bit](<shell.md#File Mode Bit>) |
 | [`chown`](shell.md#`chown`) | 修改文件的归属权 |
-|   [`echo`](<shell.md#`echo`>)   |                  输出                   |
+|   [`echo`](<shell.md#`echo`>)   |                  将 string 打印到标准输出   |
 | [`export`](<shell.md#`export`>) |          将变量导出为环境变量           |
 |   [`type`](<shell.md#`type`>)   |              获取命令类型               |
 | [`command`](shell.md#`command`) | 绕过同名函数或别名 |
 | [`.`](shell.md#dot) | 在当前 Shell 环境中执行指定文件 |
+| [`:`](shell.md#colon) | 空命令 |
 | [`exit`](shell.md#`exit`) | 使 shell 退出其当前执行环境 |
 | [`continue`](shell.md#`continue`) | 重新执行 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
 | [`break`](shell.md#`break`) | 退出 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
 | [`return`](shell.md#`return`) | 结束函数或 [`.`](shell.md#dot) 脚本 |
 | [`exec`](shell.md#`exec`) | 重定向当前 shell 后续命令的标准输出<br />执行 utility 以后，关闭当前 shell |
+| [`set`](shell.md#`set`) | 设置当前 shell 的规则和 [Positional Parameter](<shell.md#Positional Parameter>) |
+| [`shift`](shell.md#`shift`) | 偏移 [Positional Parameter](<shell.md#Positional Parameter>) |
+| [`unset`](shell.md#`unset`) | 取消 [Variable Assignment](shell.md#Variable Assignment) 和 [Function Definition](shell.md#Function Definition Command) |
+| [`eval`](shell.md#`eval`) | 通过拼接参数构造命令 |
+| [`readonly`](shell.md#`readonly`) | 给变量打上只读标记 |
+| [`times`](shell.md#`times`) | 输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间 |
+| [`trap`](shell.md#`trap`) | 修改捕获信号的动作 |
+
+## `:`<a id="colon"></a>
+
+[`:`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_17)（colon）是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，它是一个 null utility（空命令），除了返回 0 退出状态外，无其它语义。
+
+> [`:` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html)
+
+```sh
+: [argument...]
+```
+
+```sh
+if false
+then
+    :   # 这里必须放一条命令，用 colon 占位
+else
+    echo ok
+fi
+```
 
 ## `.`<a id="dot"></a>
 
@@ -1474,7 +1501,7 @@ echo $?
 
 ## `cat`
 
-[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) utility 用于链接并打印文件内容。
+[`cat`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html) 用于链接并打印文件内容。
 
 > [`cat` on Debian](https://manpages.debian.org/trixie/coreutils/cat.1.en.html)
 
@@ -1540,7 +1567,7 @@ command ls
 
 ### 基础实现
 
-[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) utility 用于复制文件或目录。
+[`cp`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html) 用于复制文件或目录。
 
 > [`cp` on Debian](https://manpages.debian.org/trixie/coreutils/cp.1.en.html)
 
@@ -1562,7 +1589,7 @@ cp -R my-dir my-dir2
 
 ## `chmod`
 
-[`chmod`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html)（change mode）utility 用于修改某个文件的 [file mode bit](<shell.md#File Mode Bit>)。
+[`chmod`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html)（change mode）用于修改某个文件的 [file mode bit](<shell.md#File Mode Bit>)。
 
 > [`chmod` on Debian](https://manpages.debian.org/trixie/coreutils/chmod.1.en.html)
 
@@ -1580,22 +1607,24 @@ chmod u+x my-sh.sh
 
 ## `chown`
 
-[`chown`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html)（change ownnership）utility 用于修改某个文件的归属权。
+[`chown`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html)（change ownnership）用于修改某个文件的归属权。
 
 > [`chown` on Debian](https://manpages.debian.org/trixie/coreutils/chown.1.en.html)
 
 ## `echo`
 
-[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) utility 用于为标准输出写入参数。
+### `echo`
+
+[`echo`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/echo.html) 用于将 string 打印到标准输出。
 
 > [`echo` on Debian](https://manpages.debian.org/trixie/coreutils/echo.1.en.html)
 
-### 基础实现
-
-`echo` utility 用于在标准输出（终端）上打印文本。
+```sh
+echo [string...]
+```
 
 ```sh
-echo "输出文本"
+echo "输出文本" # 输出文本
 ```
 
 ### `echo -e`
@@ -1607,6 +1636,22 @@ echo -e "\033[1;32m输出文本\033[0m"
 ```
 
 ![image-20261113205258042](assets/image-20261113205258042.png)
+
+## `eval`
+
+[`eval`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_20) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于通过拼接参数构造命令。即把传给它的参数拼接成一条命令，再交给 shell 重新解析、执行一次。相当于多一轮 shell 解析。
+
+> [`eval` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#eval)
+
+```sh
+eval [argument...]
+```
+
+```sh
+arg1="echo"
+arg2="hello"
+eval $arg1 $arg2 # hello
+```
 
 ## `exec`
 
@@ -1694,7 +1739,7 @@ export PATH="/usr/local/bin:$PATH"
 
 ## `find`
 
-[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) utility 用于查找文件。
+[`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 用于查找文件。
 
 > [`find` on Debian](https://manpages.debian.org/trixie/findutils/find.1.en.html)
 
@@ -1708,7 +1753,7 @@ find . -name jquery* -print # 查找当前目录下所有文件名以jquery开�
 
 ## `grep`
 
-[`grep`](shell.md#`grep`) utility 用于在文件中搜索文本，默认情况下会输出文本所在的行。
+[`grep`](shell.md#`grep`) 用于在文件中搜索文本，默认情况下会输出文本所在的行。
 
 > [`grep` on Debian](https://manpages.debian.org/trixie/grep/grep.1.en.html)
 
@@ -1733,7 +1778,7 @@ grep "^I" test.txt
 
 ## `ls`
 
-[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) utility 用于列出目录中的内容。
+[`ls`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html) 用于列出目录中的内容。
 
 > [`ls` on Debian](https://manpages.debian.org/trixie/coreutils/ls.1.en.html)
 
@@ -1841,7 +1886,7 @@ man man
 
 ## `mkdir`
 
-[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) utility 用于创建目录。
+[`mkdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html) 用于创建目录。
 
 > [`mkdir` on Debian](https://manpages.debian.org/trixie/coreutils/mkdir.1.en.html)
 
@@ -1867,7 +1912,7 @@ mkdir -p my-dir/my-dir1/my-dir2
 
 ## `mv`
 
-[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) utility 用于移动文件或目录。
+[`mv`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html) 用于移动文件或目录。
 
 > [`mv` on Debian](https://manpages.debian.org/trixie/coreutils/mv.1.en.html)
 
@@ -1901,7 +1946,7 @@ cp -R my-dir my-dir2
 
 ## `pwd`
 
-[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) utility 用于返回当前工作目录的绝对路径。
+[`pwd`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pwd.html) 用于返回当前工作目录的绝对路径。
 
 > [`pwd` on Debian](https://manpages.debian.org/trixie/coreutils/pwd.1.en.html)
 
@@ -1912,6 +1957,30 @@ pwd
 # /home/jerry
 ```
 
+## `readonly`
+
+[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_24) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于给变量打上只读标记：之后不能再 [Variable Assignment](<shell.md#Variable Assignment>)、也不能 [`unset`](shell.md#`unset`) 删除。
+
+> [`readonly` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#readonly)
+
+```sh
+readonly <name>[=word]...
+ 
+readonly -p
+```
+
+```sh
+# 声明只读变量
+readonly my-var=10
+
+# 也可以分开声明
+my-var=10
+readonly my-var
+
+my-var=20   # 报错，不能修改
+unset my-var # 报错，不能删除
+```
+
 ## `return`
 
 [`return`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_25) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于结束函数或 [`.`](shell.md#dot) 脚本，用法同[编程语言中的 `return`](code-general.md#跳转结构)。
@@ -1920,7 +1989,7 @@ pwd
 
 ## `rm`
 
-[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) utility 用于删除文件或非空目录。
+[`rm`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html) 用于删除文件或非空目录。
 
 > [`rm` on Debian](https://manpages.debian.org/trixie/coreutils/rm.1.en.html)
 
@@ -1946,7 +2015,7 @@ rmdir -r my-dir # 删除非空目录 my-dir
 
 ## `rmdir`
 
-[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) utility 用于删除**空目录**。
+[`rmdir`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rmdir.html) 用于删除**空目录**。
 
 > [`rmdir` on Debian](https://manpages.debian.org/trixie/coreutils/rmdir.1.en.html)
 
@@ -1974,9 +2043,94 @@ sed -i 's/<source-content>/<new-content>/g' '<file>'
 sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件中的 aaa 替换成 bbb
 ```
 
+## `set`
+
+### `set`
+
+[`set`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_26) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于设置当前 shell 的规则和 [Positional Parameter](<shell.md#Positional Parameter>)。
+
+> [`set` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#set)
+
+```sh
+set [-abCefhmnuvx] [-o option] [argument...]
+ 
+set [+abCefhmnuvx] [+o option] [argument...]
+ 
+set -- [argument...]
+ 
+set -o
+ 
+set +o
+```
+
+```sh
+set # 打印 shell 变量
+```
+
+#### 设置 shell 的规则
+
+```sh
+set -u
+echo "$not_exist"
+# 展开未定义的参数时会报错
+
+set +u
+# 关闭这个规则
+```
+
+#### 设置 shell 的 Positional Parameter
+
+```sh
+set -- [positional-parameter...]
+
+set -- orange grape
+echo "$1" # orange
+echo "$2" # grape
+
+set --    # 清空全部位置参数
+echo "$1" # 空
+```
+
+## `shift`
+
+[`shift`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_27) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于偏移 [Positional Parameter](<shell.md#Positional Parameter>)。即把位置参数 `$1, $2, $3 …` 整体往前挪。`shift n` 丢弃前 `n` 个位置参数；不带 `n` 等价 `shift 1`。
+
+> [`shift` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#shift)
+
+```sh
+shift [n]
+```
+
+```sh
+set -- a b c d
+echo "$1 $2 $3" # a b c
+
+shift
+echo "$1 $2 $3" # b c d
+
+shift 2
+echo "$1" # d
+```
+
+## `times`
+
+[`times`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_28) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间。
+
+> [`times` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#times)
+
+```sh
+times
+```
+
+```sh
+times
+# 0m0.026s 0m0.009s
+# 0m0.003s 0m0.002s
+```
+
 ## `touch`
 
-[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) utility 用于创建或修改文件。
+[`touch`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/touch.html) 用于创建或修改文件。
 
 > [`touch` on Debian](https://manpages.debian.org/trixie/coreutils/touch.1.en.html)
 
@@ -1989,6 +2143,33 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 touch <file...>
 # e.g.
 touch my-file.txt
+```
+
+## `trap`
+
+[`trap`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_29) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于修改捕获信号的动作；当收到信号，执行预设动作。
+
+> [`trap` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#trap)
+
+```sh
+trap n [condition...]
+ 
+trap -p [condition...]
+ 
+trap [action condition...]
+```
+
+```sh
+# INT 即按下 Ctrl+C 信号
+
+# 修改 INT 信号的预设动作为 echo "got ctrl+c" 
+trap 'echo "got ctrl+c"' INT
+Ctrl + C # 按 Ctrl+C 时打印 got ctrl+c，而不是直接退出
+
+# 恢复 INT 默认行为
+trap - INT
+# 忽略 INT
+trap '' INT
 ```
 
 ## `type`
@@ -2020,9 +2201,31 @@ type -a grep
 # grep is /bin/grep
 ```
 
+## `unset`
+
+[`unset`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_30) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于取消 [Variable Assignment](<shell.md#Variable Assignment>) 和 [Function Definition](<shell.md#Function Definition Command>)。
+
+> [`unset` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#unset)
+
+```sh
+unset [-fv] <name...>
+```
+
+```sh
+# 变量
+var=hello
+unset var
+echo "$var" # 空
+
+# 函数
+foo() { echo hi; }
+unset foo
+foo # 找不到命令
+```
+
 ## `vi`
 
-[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) utility 用于启动 vi 文本编辑器。
+[`vi`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/vi.html) 用于启动 vi 文本编辑器。
 
 ### 基础实现
 
