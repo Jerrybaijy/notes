@@ -123,6 +123,13 @@ set +o posix
 
 [**Character String**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_63)（字符串），一个连续字符序列，以（包含）第一个空字节结束。
 
+## Name
+
+[**Name**](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/basedefs/V1_chap03.html#tag_03_216) 是一个 [Word](shell.md#Word)。规范：
+
+- 仅由下划线、数字和字母组成
+- 第一个字符不是数字
+
 ## 文本单元
 
 **文本单元**是自己创造的概念，是在 shell 命令处理过程中，不同阶段的单元。
@@ -151,30 +158,10 @@ Fields：被用作 utility 名称及其 argument
 
 ## File Mode Bit
 
-[**File Mode Bit**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_145)（文件模式位），用于设置文件的权限。
+[**File Mode Bit**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_145)（文件模式位），用于表示文件的权限。
 
 - 查看权限：[`ls -l`](shell.md#`ls -l`)
 - 修改权限：[`chmod`](shell.md#`chmod`)
-
-| Who |   含义   |
-| :-: | :------: |
-| `u` |  所有者  |
-| `g` |  所属组  |
-| `o` | 其他用户 |
-| `a` | 所有用户 |
-
-| Operator |      含义      |
-| :------: | :------------: |
-|   `+`    |    添加权限    |
-|   `-`    |    删除权限    |
-|   `=`    | 覆盖为指定权限 |
-
-| Permission |            含义             |
-| :--------: | :-------------------------: |
-|    `r`     |             读              |
-|    `w`     |             写              |
-|    `x`     | 执行；目录中表示进入 / 查找 |
-|    `-`     |           无权限            |
 
 ## Pattern Matching Notation
 
@@ -898,7 +885,6 @@ db/{sql,migrations,backup}
 Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 <!-- prettier-ignore -->
-
 | Control Operator |      名称      | 作用                                                   |
 | :--------------: | :------------: | :----------------------------------------------------- |
 |        `|`        | 管道符                                                 | 将左侧命令的标准输出连接到右侧命令的标准输入 |
@@ -917,7 +903,6 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 [**Redirection Operator**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_304)（重定向操作符），是执行 [Redirection](shell.md#Redirection) 的 [Operator](shell.md#Operator)。
 
 <!-- prettier-ignore -->
-
 | Redirection Operator |             名称             | 作用                                                          |
 | :------------------: | :--------------------------: | :------------------------------------------------------------ |
 |         `<`          |          输入重定向          | 将文件作为命令的标准输入                                      |
@@ -938,15 +923,17 @@ Shell 内部使用的 end-of-input indicator 也被视为 control operator。
 
 # Parameter
 
-> [Parameters and Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)
-
 ## Parameter
 
-[Parameter](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)（形参），是存储值的实体，引入字符为 `$`。Parameter 有三种类型：
+[**Parameter**](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/basedefs/V1_chap03.html#tag_03_216)（形参），是存储值的实体，引入字符为 `$`。Parameter 有三种类型：
+
+> [Parameters and Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)
 
 - [Positional Parameter](<shell.md#Positional Parameter>)
 - [Special Parameter](<shell.md#Special Parameter>)
 - [Variable](shell.md#Variable)
+
+[规范](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05)：可以用 [Name](shell.md#Name)、数字或 [Special Parameter](<shell.md#Special Parameter>) 表示
 
 ## Positional Parameter
 
@@ -1010,7 +997,15 @@ bash my-sh.sh 1 2 3
 
 ## Variable
 
-[**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)（变量），是一个 [Parameter](shell.md#Parameter)。
+[**Variable**](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/basedefs/V1_chap03.html#tag_03_216)（变量），是一个命名的 [Parameter](shell.md#Parameter)。
+
+> [Shell Variables](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_05_03)
+
+变量名：符合 [Parameter](shell.md#Parameter) 的规范。
+
+> [!WARNING]
+>
+> 变量名不能有 `-`
 
 ### Variable Assignment
 
@@ -1023,7 +1018,7 @@ bash my-sh.sh 1 2 3
 > 在 shell 中进行变量赋值时，`=` 两侧不能有空格。
 
 ```sh
-varname=value
+<var-name>=<var-value>
 ```
 
 变量分配：
@@ -1130,7 +1125,6 @@ echo "Hello, \"World\"!" # Hello, "World"!
 - [Escape Character](shell.md#Escape Character)、[Single-Quotes](shell.md#Single-Quotes)：表示字面含义
 
 <!-- prettier-ignore -->
-
 |                                     Special Quoting Character                                      |   名称   |     POSIX 状态     |                                  作用                                  |
 | :------------------------------------------------------------------------------------------------: | :------: | :----------------: | :--------------------------------------------------------------------: |
 |                                                 `|`     |   竖线 / 管道符    |                                必须引用                                | 管道操作符，连接命令并传递标准输出 |
@@ -1272,13 +1266,13 @@ Utility
 
 [**Standard Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_356)（标准实用程序），是 [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的全部 [Utility](shell.md#Utility)。
 
-> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：不含 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 的  [Standard Utility](<shell.md#Standard Utility>) 列表
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：不含 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 的 [Standard Utility](<shell.md#Standard Utility>) 列表
 >
 > [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
 
 - [Built-In Utility](<shell.md#Built-In Utility>)
-    - [Special Built-In Utility](<shell.md#Special Built-In Utility>)
-    - [Regular Built-In Utility](<shell.md#Regular Built-In Utility>)
+  - [Special Built-In Utility](<shell.md#Special Built-In Utility>)
+  - [Regular Built-In Utility](<shell.md#Regular Built-In Utility>)
 - 非内建 Standard Utility
 
 ### Built-In Utility
@@ -1307,7 +1301,7 @@ Utility
 
 > [Regular Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap01.html#tag_18_06)：POSIX.1-2024 没有具体清单，且表述和 [POSIX.1-2017](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap01.html#tag_17_06) 差很多。
 
-对于具体的 shell，Regular Built-In Utility 可以是 POSIX  [Standard Utility](<shell.md#Standard Utility>)，也可以是外部扩展的 utility。
+对于具体的 shell，Regular Built-In Utility 可以是 POSIX [Standard Utility](<shell.md#Standard Utility>)，也可以是外部扩展的 utility。
 
 ### Intrinsic Utility
 
@@ -1319,7 +1313,7 @@ Utility
 
 [**Declaration Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)（声明实用程序），是一种用于声明的 [Utility](shell.md#Utility)，它可以接收会产生变量赋值的参数，并且这些赋值会保留在当前 shell 环境中。
 
-以下 [Standard Utility](<shell.md#Standard Utility>) 属于 Declaration Utility：：[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/export.html)、[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/readonly.html)，以及在特定条件下的 [`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html)。
+以下 [Standard Utility](<shell.md#Standard Utility>) 属于 Declaration Utility：[`export`](shell.md#`export`)、[`readonly`](shell.md#`readonly`)，以及在特定条件下的 [`command`](shell.md#`command`)。
 
 ## Argument
 
@@ -1350,7 +1344,7 @@ Utility
 
 #### Option 的位置
 
-虽然一部分 Shell 对选项的位置兼容宽松，但 POSIX 标准是选项应当放在 operand 前面：
+虽然一部分 Shell 对选项的位置兼容宽松，但 POSIX 标准是选项应当放在 [operand](shell.md#Operand) 前面：
 
 ```sh
 # POSIX 标准，选项放在操作数前面
@@ -1383,7 +1377,7 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 
 ### Operand
 
-[**Operand**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_242)，
+[**Operand**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_242)，操作数
 
 ## Exit Status
 
@@ -1408,12 +1402,12 @@ echo $?
 
 ## Utility Index
 
-此处列出常用的 utilities
+此处列出 [Standard Utility](<shell.md#Standard Utility>) 的分组 index
 
-### Directory and File
+### 目录与文件
 
 <!-- prettier-ignore -->
-|                   命令                   |                  操作                   |
+|                   Utility                   |                  作用                   |
 | :--------------------------------------: | :-------------------------------------: |
 |     [`cd`](<shell.md#`cd`>)     |                切换目录                 |
 |    [`pwd`](<shell.md#`pwd`>)    |       返回当前工作目录的绝对路径        |
@@ -1424,43 +1418,123 @@ echo $?
 |     [`rm`](<shell.md#`rm`>)     | `rm` 删除文件<br />`rm -r` 删除非空目录 |
 |     [`cp`](<shell.md#`cp`>)     |   `cp` 复制文件<br />`cp -R` 复制目录   |
 |     [`mv`](<shell.md#`mv`>)     |             移动文件或目录              |
-|    [`sed`](<shell.md#`sed`>)    |                流编辑器                 |
 |   [`find`](<shell.md#`find`>)   |                查找文件                 |
 |   [`cat`](<shell.md#`cat`>)   |           连接并打印文件内容            |
 |    [`vi`](<shell.md#`vi`>)    |                vi 编辑器                |
+| [`chown`](shell.md#`chown`) | 修改文件的归属权 |
+| [`chmod`](shell.md#`chmod`) | 修改文件的 [File Mode Bit](<shell.md#File Mode Bit>) |
+| [`umask`](shell.md#`umask`) | 查看 / 设置当前进程的文件创建掩码 |
+| [`.`](shell.md#dot) | 在当前 Shell 环境中执行指定文件 |
 
-### Text
+### 文本与数据
 
 <!-- prettier-ignore -->
-|                   命令                   |                  操作                   |
+|                   Utility                   |                  作用                 |
 | :--------------------------------------: | :-------------------------------------: |
+| [`echo`](<shell.md#`echo`>) | 将 string 打印到标准输出 |
 |   [`grep`](<shell.md#`grep`>)   |                文本搜索                 |
 |   [`sed`](<shell.md#`sed`>)   |                流编辑器                 |
 
-### Others
+### 进程与任务
 
 <!-- prettier-ignore -->
-|                   命令                   |                  操作                   |
+|                   Utility                   |                  作用                 |
 | :--------------------------------------: | :-------------------------------------: |
-| [`chmod`](shell.md#`chmod`) | 修改文件的 [file mode bit](<shell.md#File Mode Bit>) |
-| [`chown`](shell.md#`chown`) | 修改文件的归属权 |
-|   [`echo`](<shell.md#`echo`>)   |                  将 string 打印到标准输出   |
-| [`export`](<shell.md#`export`>) |          将变量导出为环境变量           |
-|   [`type`](<shell.md#`type`>)   |              获取命令类型               |
-| [`command`](shell.md#`command`) | 绕过同名函数或别名 |
-| [`.`](shell.md#dot) | 在当前 Shell 环境中执行指定文件 |
-| [`:`](shell.md#colon) | 空命令 |
-| [`exit`](shell.md#`exit`) | 使 shell 退出其当前执行环境 |
+|   [`bg`](shell.md#`bg`)   |     把作业放到后台继续运行               |
+| [`fg`](shell.md#`fg`) | 把作业放到前台继续运行 |
+| [`jobs`](shell.md#`jobs`) | 显示当前 shell 的 job status |
+| [`kill`](shell.md#`kill`) | 发送信号给进程 / 作业 |
+| [`wait`](shell.md#`wait`) | 等待进程完成 |
+
+### 跳转
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
 | [`continue`](shell.md#`continue`) | 重新执行 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
-| [`break`](shell.md#`break`) | 退出 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
-| [`return`](shell.md#`return`) | 结束函数或 [`.`](shell.md#dot) 脚本 |
+|    [`break`](shell.md#`break`)    | 退出 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
+|   [`return`](shell.md#`return`)   |             结束函数或 [`.`](shell.md#dot) 脚本              |
+| [`command`](shell.md#`command`) | 绕过同名函数或别名 |
+| [`exit`](shell.md#`exit`) | 使 shell 退出其当前执行环境 |
 | [`exec`](shell.md#`exec`) | 重定向当前 shell 后续命令的标准输出<br />执行 utility 以后，关闭当前 shell |
-| [`set`](shell.md#`set`) | 设置当前 shell 的规则和 [Positional Parameter](<shell.md#Positional Parameter>) |
-| [`shift`](shell.md#`shift`) | 偏移 [Positional Parameter](<shell.md#Positional Parameter>) |
-| [`unset`](shell.md#`unset`) | 取消 [Variable Assignment](shell.md#Variable Assignment) 和 [Function Definition](shell.md#Function Definition Command) |
+
+### Utility
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+| [`man`](<shell.md#`man`>) | 在线查看手册 |
+| [`type`](<shell.md#`type`>) | 获取 utility 类型 |
+|   [`alias`](<shell.md#`alias`>)   |              别名               |
+| [`unalias`](<shell.md#`unalias`>) | 删除别名 |
+| [`hash`](<shell.md#`hash`>) | 维护当前 shell 的 utility 位置缓存表 |
+| [`getopts`](shell.md#`getopts`) | 解析 utility 的 option |
+
+### 命令
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`fc`](<shell.md#`fc`>)   |   处理 shell 命令历史               |
 | [`eval`](shell.md#`eval`) | 通过拼接参数构造命令 |
+
+### 用户、系统状态与终端控制
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+| [`who`](<shell.md#`who`>) | 列出登录用户信息 |
+|   [`uname`](<shell.md#`uname`>)   |          列出系统信息             |
+
+### 用户通信与 UUCP 工具
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`示例`](<shell.md#`示例`>)   |                作用               |
+
+### 软件开发工具
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`示例`](<shell.md#`示例`>)   |                作用               |
+
+### SCCS 版本控制系统工具
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`示例`](<shell.md#`示例`>)   |                作用               |
+
+### 打印与格式化输出
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`示例`](<shell.md#`示例`>)   |                作用               |
+
+### 压缩归档
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+|   [`示例`](<shell.md#`示例`>)   |                作用               |
+
+### 其它
+
+<!-- prettier-ignore -->
+|                   Utility                   |                  作用                 |
+| :--------------------------------------: | :-------------------------------------: |
+| [`:`](shell.md#colon) | 空命令 |
+| [`export`](<shell.md#`export`>) |          将变量导出为环境变量           |
+| [`read`](<shell.md#`read`>) | 将标准输入赋值给变量 |
 | [`readonly`](shell.md#`readonly`) | 给变量打上只读标记 |
+| [`set`](shell.md#`set`) | 设置当前 shell 的规则和 [Positional Parameter](<shell.md#Positional Parameter>) |
+| [`unset`](shell.md#`unset`) | 取消 [Variable Assignment](shell.md#Variable Assignment) 和 [Function Definition](shell.md#Function Definition Command) |
+| [`shift`](shell.md#`shift`) | 偏移当前 shell 的 [Positional Parameter](<shell.md#Positional Parameter>) |
 | [`times`](shell.md#`times`) | 输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间 |
+| [`ulimit`](shell.md#`ulimit`) | 查看或设置当前 shell 进程的资源限制 |
 | [`trap`](shell.md#`trap`) | 修改捕获信号的动作 |
 
 ## `:`<a id="colon"></a>
@@ -1491,6 +1565,37 @@ fi
 # e.g.
 . ~/.bashrc
 # 让 .bashrc 文件中的内容在当前 Shell 环境中立即生效
+```
+
+## `alias`
+
+[`alias`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/alias.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于创建、重定义、打印别名；别名会在 shell 解析阶段替换命令词。
+
+> [`alias` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html)
+
+```sh
+alias [alias-name[=string]...]
+```
+
+```sh
+alias ll='ls -l'
+alias          # 列出全部别名
+alias ll       # 只看 ll 的定义
+```
+
+## `bg`
+
+[`bg`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/bg.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于把暂停（stopped）的作业放到后台继续运行。
+
+> [`bg` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#bg)
+
+```sh
+bg [job-id...]
+```
+
+```sh
+# 先按 Ctrl+Z 暂停前台任务
+bg %1
 ```
 
 ## `break`
@@ -1537,7 +1642,7 @@ cd my-dir
 
 ### 基础实现
 
-[`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于绕过同名函数或别名。
+[`command`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，在特定条件下也是一个 [Declaration Utility](<shell.md#Declaration Utility>)，用于绕过同名函数或别名。
 
 > [`command` on Debian](https://manpages.debian.org/trixie/ivtools-dev/Command.3u.en.html)
 
@@ -1589,21 +1694,66 @@ cp -R my-dir my-dir2
 
 ## `chmod`
 
-[`chmod`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html)（change mode）用于修改某个文件的 [file mode bit](<shell.md#File Mode Bit>)。
+### `chmod`
+
+[`chmod`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html)（change mode）用于修改文件的 [File Mode Bit](<shell.md#File Mode Bit>)。
 
 > [`chmod` on Debian](https://manpages.debian.org/trixie/coreutils/chmod.1.en.html)
 
 ```sh
-chmod [-R] mode file...
+chmod [-R] <mode> <file...>
 
-# mode
-[who...][operator][perm symbol]
-```
-
-```sh
+# e.g.
 chmod u+x my-sh.sh
 # 为当前用户添加 my-sh.sh 的执行权限
 ```
+
+- `mode`：要切换到的 [File Mode Bit](<shell.md#File Mode Bit>)，可以是 [_Symbolic Mode Expression_](<shell.md#Symbolic Mode Expression>) 或*非负八进制整数*。
+
+### Symbolic Mode Expression
+
+**Symbolic Mode Expression**（符号模式表达式），是 [`chmod`](shell.md#`chmod`) 的一种 [operand](shell.md#Operand)，`chmod` 页面的 [Grammar for chmod](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html#tag_20_17_13_01) 详细说明了它的语法。
+
+> [Symbolic Mode Expression Symbol](<shell.md#Symbolic Mode Expression Symbol>)
+
+```sh
+[who...][operator][permission...]
+# e.g.
+u+x
+```
+
+### Symbolic Mode Expression Symbol
+
+\*_Symbolic Mode Expression Symbols_（符号模式表达式符号），这是自己创建的概念，是 [Symbolic Mode Expression](<shell.md#Symbolic Mode Expression>) 的各部分的符号，在 `chmod` 页面的 [EXTENDED DESCRIPTION](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html#tag_20_17_13) 中有详细说明。
+
+#### Who Symbols
+
+<!-- prettier-ignore -->
+| Who |   含义   |
+| :-: | :------: |
+| `u` |  所有者  |
+| `g` |  所属组  |
+| `o` | 其他用户 |
+| `a` | 所有用户 |
+
+#### Operator Symbols
+
+<!-- prettier-ignore -->
+| Operator |      含义      |
+| :------: | :------------: |
+|   `+`    |    添加权限    |
+|   `-`    |    删除权限    |
+|   `=`    | 覆盖为指定权限 |
+
+#### Permission Symbols
+
+<!-- prettier-ignore -->
+| Permission |            含义             |
+| :--------: | :-------------------------: |
+|    `r`     |             读              |
+|    `w`     |             写              |
+|    `x`     | 执行；目录中表示进入 / 查找 |
+|    `-`     |           无权限            |
 
 ## `chown`
 
@@ -1639,7 +1789,7 @@ echo -e "\033[1;32m输出文本\033[0m"
 
 ## `eval`
 
-[`eval`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_20) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于通过拼接参数构造命令。即把传给它的参数拼接成一条命令，再交给 shell 重新解析、执行一次。相当于多一轮 shell 解析。
+[`eval`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_20) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于通过拼接参数构造命令。即把传给它的参数拼接成一条命令，再交给 shell 重新解析、执行一次。相当于多一轮 shell 解析。
 
 > [`eval` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#eval)
 
@@ -1657,7 +1807,7 @@ eval $arg1 $arg2 # hello
 
 ### `exec`
 
-[`exec`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_21) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于：
+[`exec`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_21) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于：
 
 - [Redirection](shell.md#Redirection) 当前 shell 后续命令的标准输出。
 - 执行 utility 以后，关闭当前 shell。
@@ -1693,13 +1843,13 @@ exec $SHELL
 
 ## `exit`
 
-[`exit`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_22) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于使 shell 退出其当前执行环境。
+[`exit`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_22) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于使 shell 退出其当前执行环境。
 
 > [`exit` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#exit)
 
 ## `export`
 
-[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于设置变量的导出属性，属于 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 和 [Declaration Utility](<shell.md#Declaration Utility>)。
+[`export`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，同时也是一个 [Declaration Utility](<shell.md#Declaration Utility>)，用于设置变量的导出属性。
 
 > [`export` on Debian](https://manpages.debian.org/trixie/libafterimage-dev/export.3x.en.html)
 
@@ -1737,6 +1887,41 @@ export PATH="/usr/local/bin:$PATH"
   # (然后会提示您输入密码/PAT)
   ```
 
+## `fc`
+
+[`fc`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/fc.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于处理 shell 命令历史。
+
+> [`fc` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#fc)
+
+```sh
+fc [-r] [-e editor] [first [last]]
+
+fc -l [-nr] [first [last]]
+
+fc -s [old=new] [first]
+```
+
+```sh
+fc -l        # 列出历史
+fc 10        # 编辑第 10 条历史命令，保存后自动执行
+fc -e - 10   # 直接执行第 10 条（不打开编辑器）
+```
+
+## `fg`
+
+[`fg`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/fg.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于把已暂停的后台作业调到前台继续运行。
+
+> [`fg` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#fg)
+
+```sh
+fg [job-id]
+```
+
+```sh
+fg %1
+fg   # 不带参数，取默认作业
+```
+
 ## `find`
 
 [`find`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html) 用于查找文件。
@@ -1749,6 +1934,25 @@ export PATH="/usr/local/bin:$PATH"
 find <dir> <option> <matching-text> <action>
 # e.g.
 find . -name jquery* -print # 查找当前目录下所有文件名以jquery开头的文件，并打印路径
+```
+
+## `getopts`
+
+[`getopts`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/getopts.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于解析 utility 的 option。
+
+> [`getopts` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#getopts)
+
+```sh
+getopts <optstring-name> [param...]
+```
+
+```sh
+while getopts ab: opt; do
+    case "$opt" in
+        a) echo "option a" ;;
+        b) echo "option b, arg: $OPTARG" ;;
+    esac
+done
 ```
 
 ## `grep`
@@ -1774,6 +1978,56 @@ netstat -an | grep "LISTEN"
 
 # 结合正则表达式，搜索以 "I" 开头的行
 grep "^I" test.txt
+```
+
+## `hash`
+
+[`hash`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/hash.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于维护当前 shell 的 utility 位置缓存表：记住外部 utility 在 PATH 里找到的路径，避免每次都扫描 PATH。
+
+> [`hash` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#hash)
+
+```sh
+hash [utility...]
+```
+
+```sh
+hash          # 列出已经缓存的外部命令路径
+hash ls       # 主动搜索 ls 并加入缓存
+hash -r       # 清空全部缓存
+```
+
+## `jobs`
+
+[`jobs`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/jobs.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于显示当前 shell 的 job status。
+
+> [`jobs` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#jobs)
+
+```sh
+jobs [-l|-p] [job-id...]
+```
+
+```sh
+jobs
+jobs -l   # 附带 PID
+```
+
+## `kill`
+
+[`kill`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/kill.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于发送信号给进程 / 作业；默认发送 `TERM`（终止信号）。
+
+> [`kill` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#kill)
+
+```sh
+kill [-s signal-name] <pid...>
+kill -l [exit-status]
+kill [-signal-name] <pid...>
+kill [-signal-number] <pid...>
+```
+
+```sh
+kill 1234
+kill -INT 1234
+kill %1
 ```
 
 ## `ls`
@@ -1810,6 +2064,8 @@ ls -a my-dir
 `ls -l` 用于以详细长格式列出目录或文件的元数据。
 
 > [File Mode Bit](<shell.md#File Mode Bit>)
+>
+> [Symbolic Mode Expression Symbol](<shell.md#Symbolic Mode Expression Symbol>)
 
 ```sh
 ls -l [operand...]
@@ -1827,6 +2083,8 @@ ls -l
 | 字段          | 文件类型 + 权限 | 硬链接数 | 所有者  | 所属组  | 大小        | 最后修改时间   | 文件名        |
 | `muy-dir`     | `drwxr-xr-x`    | `2`      | `jerry` | `jerry` | `4096` 字节 | `Dec 22 00:25` | `muy-dir`     |
 | `my-file.txt` | `-rw-r--r--`    | `1`      | `jerry` | `jerry` | `0` 字节    | `Dec 22 00:25` | `my-file.txt` |
+
+`muy-dir` 详解：
 
 ```
 d  rwx  r-x  r-x
@@ -1848,6 +2106,8 @@ d  rwx  r-x  r-x
 | 第 8 位  | `r`  | 其他用户读权限                                                                                                                       |
 | 第 9 位  | `-`  | 其他用户没有写权限                                                                                                                   |
 | 第 10 位 | `x`  | 其他用户可进入 / 访问目录                                                                                                            |
+
+`my-file.txt` 详解：
 
 ```
 -  rw-  r--  r--
@@ -1957,28 +2217,50 @@ pwd
 # /home/jerry
 ```
 
+## `read`
+
+[`read`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/read.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于从标准输入读取一行，拆分后赋值给变量。
+
+> [`read` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#read)
+
+```sh
+read [-r] [-d delim] <var...>
+```
+
+```sh
+# 赋值给单个变量
+read my_var # 执行此命令，然后手动输入 my_var 的值为 hello
+echo "$my_var" # hello
+
+# 将标准输入按 IFS 拆分，赋值给单个变量
+read my_var_1 my_var_2 my_var_3  # 执行此命令，然后手动输入 apple orange banana
+echo "$my_var_1" # apple
+echo "$my_var_2" # orange
+echo "$my_var_3" # banana
+```
+
 ## `readonly`
 
-[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_24) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于给变量打上只读标记：之后不能再 [Variable Assignment](<shell.md#Variable Assignment>)、也不能 [`unset`](shell.md#`unset`) 删除。
+[`readonly`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_24) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，同时也是一个 [Declaration Utility](shell.md#Declaration Utility)，用于给变量打上只读标记：之后不能再 [Variable Assignment](<shell.md#Variable Assignment>)、也不能 [`unset`](shell.md#`unset`) 删除。
 
 > [`readonly` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#readonly)
 
 ```sh
 readonly <name>[=word]...
- 
+
 readonly -p
 ```
 
 ```sh
 # 声明只读变量
-readonly my-var=10
+readonly my_var=10
 
 # 也可以分开声明
-my-var=10
-readonly my-var
+my_var=10
+readonly my_var
 
-my-var=20   # 报错，不能修改
-unset my-var # 报错，不能删除
+my_var=20   # 报错，不能修改
+unset my_var # 报错，不能删除
 ```
 
 ## `return`
@@ -2053,13 +2335,13 @@ sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件�
 
 ```sh
 set [-abCefhmnuvx] [-o option] [argument...]
- 
+
 set [+abCefhmnuvx] [+o option] [argument...]
- 
+
 set -- [argument...]
- 
+
 set -o
- 
+
 set +o
 ```
 
@@ -2093,7 +2375,7 @@ echo "$1" # 空
 
 ## `shift`
 
-[`shift`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_27) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于偏移 [Positional Parameter](<shell.md#Positional Parameter>)。即把位置参数 `$1, $2, $3 …` 整体往前挪。`shift n` 丢弃前 `n` 个位置参数；不带 `n` 等价 `shift 1`。
+[`shift`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_27) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于偏移当前 shell 的 [Positional Parameter](<shell.md#Positional Parameter>)。即把位置参数 `$1, $2, $3 …` 整体往前挪。`shift n` 丢弃前 `n` 个位置参数；不带 `n` 等价 `shift 1`。
 
 > [`shift` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#shift)
 
@@ -2114,7 +2396,7 @@ echo "$1" # d
 
 ## `times`
 
-[`times`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_28) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间。
+[`times`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_28) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间。
 
 > [`times` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#times)
 
@@ -2147,22 +2429,22 @@ touch my-file.txt
 
 ## `trap`
 
-[`trap`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_29) 是一个 [Special Built-In Utility](shell.md#Special Built-In Utility)，用于修改捕获信号的动作；当收到信号，执行预设动作。
+[`trap`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_29) 是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)，用于修改捕获信号的动作；当收到信号，执行预设动作。
 
 > [`trap` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#trap)
 
 ```sh
 trap n [condition...]
- 
+
 trap -p [condition...]
- 
+
 trap [action condition...]
 ```
 
 ```sh
 # INT 即按下 Ctrl+C 信号
 
-# 修改 INT 信号的预设动作为 echo "got ctrl+c" 
+# 修改 INT 信号的预设动作为 echo "got ctrl+c"
 trap 'echo "got ctrl+c"' INT
 Ctrl + C # 按 Ctrl+C 时打印 got ctrl+c，而不是直接退出
 
@@ -2174,7 +2456,7 @@ trap '' INT
 
 ## `type`
 
-[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于获取一个命令的类型。
+[`type`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/type.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于获取一个 utility 的类型。
 
 > [`type` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#type)
 
@@ -2199,6 +2481,73 @@ type -a grep
 # grep is aliased to `grep --color=auto'
 # grep is /usr/bin/grep
 # grep is /bin/grep
+```
+
+## `ulimit`
+
+[`ulimit`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ulimit.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于查看或设置当前 shell 进程的资源限制。
+
+> [`ulimit` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#ulimit)
+
+```sh
+ulimit [-H|-S] -a
+
+ulimit [-H|-S] [-c|-d|-f|-n|-s|-t|-v] [newlimit]
+```
+
+```sh
+ulimit -a       # 查看全部限制
+ulimit -f 1024  # 设置文件大小上限
+```
+
+## `umask`
+
+[`umask`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/umask.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于查看 / 设置当前进程的文件创建掩码，决定新建文件、目录默认要关掉哪些权限。
+
+> [`umask` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#umask)
+
+```sh
+umask [-S] [mask]
+```
+
+```sh
+umask          # 输出掩码
+umask -S       # 符号形式输出
+umask 022      # 设置掩码
+```
+
+## `unalias`
+
+[`unalias`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/unalias.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于删除别名。
+
+> [`unalias` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#unalias)
+
+```sh
+unalias <alias-name...>
+unalias -a
+```
+
+```sh
+unalias ll          # 删除 ll 别名
+unalias -a          # 删除全部别名
+```
+
+## `uname`
+
+[`uname`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/uname.html) 用于列出系统信息。
+
+> [`uname` on Debian](https://manpages.debian.org/trixie/coreutils/uname.1.en.html)
+
+```sh
+uname [option...]
+```
+
+```sh
+uname          # 内核名
+uname -s       # 内核名
+uname -a       # 全部信息
+uname -r       # 内核版本
+uname -m       # 机器硬件名
 ```
 
 ## `unset`
@@ -2291,6 +2640,38 @@ i
 - `:wq`: save and exit
 - `:set nu`: show line number
 - `:set nonu`: close line number
+
+## `wait`
+
+[`wait`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/wait.html) 是一个 [Intrinsic Utility](<shell.md#Intrinsic Utility)，用于等待进程完成。
+
+> [`wait` on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#wait)
+
+```sh
+wait [pid...]
+```
+
+```sh
+sleep 5 & # [1] 3292，休眠5秒，放到后台执行
+wait "$!" # [1]+  Done  sleep 5，等待上一个后台进程完成
+echo $?   # 0，打印最后一条命令的退出状态
+```
+
+## `who`
+
+[`who`](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/who.html) 用于列出当前登录到系统的用户信息。
+
+> [`who` on Debian](https://manpages.debian.org/trixie/coreutils/who.1.en.html)
+
+```sh
+who [option...] [file | arg1 arg2]
+```
+
+```sh
+who      # 列出系统上所有登录会话
+who am i # 只看自己当前终端登录会话，等价 who -m
+who -a   # 等价于 who -b -d --login -p -r -t -T -u
+```
 
 # Job Control
 

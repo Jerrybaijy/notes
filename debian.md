@@ -103,7 +103,7 @@ tags:
 ### Users
 
 <!-- prettier-ignore -->
-|                   命令                   |                  操作                   |
+|                   Utility                   |                  作用                  |
 | :--------------------------------------: | :-------------------------------------: |
 |     [`useradd`](<debian.md#`useradd`>)     |                添加用户               |
 | [`adduser`](<debian.md#`adduser`>) | 添加用户（Debian 系） |
@@ -115,7 +115,7 @@ tags:
 ### Others
 
 <!-- prettier-ignore -->
-|                   命令                   |                  操作                   |
+|                   Utility                   |                  作用                 |
 | :--------------------------------------: | :-------------------------------------: |
 | [`getent`](debian.md#`getent`) | 获取 entries |
 

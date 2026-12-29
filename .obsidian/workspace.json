@@ -144,7 +144,7 @@
             }
           }
         ],
-        "currentTab": 7
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -202,8 +202,7 @@
               "title": "书签"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -223,7 +222,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "vmware-workstation.md",
+                "file": "linux.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -297,12 +296,12 @@
       "bases:新建数据库": false
     }
   },
-  "active": "b7f8989d35ed3ef0",
+  "active": "1fc6d9b6b91979a5",
   "lastOpenFiles": [
-    "debian.md",
-    "linux.md",
     "shell.md",
     "vmware-workstation.md",
+    "debian.md",
+    "linux.md",
     "unix.md",
     "computer.md",
     "crystal-disk-info.md",
