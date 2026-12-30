@@ -74,7 +74,7 @@ CLI 中的命令工具来自于3个方面：
 **关于命令**：
 
 1. Shell 命令
-    1. [POSIX](shell.md#POSIX) 中的 [Standard Utility](<shell.md#Standard Utility>) 优先记录在 [Shell Utilities](shell.md#Utilities) 中
+    1. [POSIX](shell.md#POSIX) 中的 [Standard Utility](<shell.md#Standard Utility>) 优先记录在 [POSIX Standard Utilities](<shell.md#POSIX Standard Utilities>) 中
     2. 具体 shell 扩展的  utility  记录在具体 shell 中
 2. 系统提供的外部  utility
     1. 大部分命令记录在 [Debian Utilitis](<debian.md#Utilities>) 中

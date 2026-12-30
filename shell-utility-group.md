@@ -1,4 +1,8 @@
+此条目列出了全部 [POSIX Standard Utility](<shell.md#Standard Utility>)，最初用于整理 POSIX Utility Index。
+
 # Utilities
+
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)
 
 1. [admin](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/admin.html)
 2. [alias](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/alias.html)
@@ -158,6 +162,8 @@
 
 # Special Built-In Utilities
 
+> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
+
 1. [break](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_16)
 2. [colon](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_17)
 3. [continue](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_18)
@@ -176,6 +182,8 @@
 
 # POSIX Standard Utilities 分组
 
+> [Standard Utility](<shell.md#Standard Utility>)
+
 ## 目录与文件
 
 1. `cd`
@@ -188,7 +196,7 @@
 8. `cp`
 9. `mv`
 10. `find`
-11. `cat`
+11. ~~`cat`~~
 12. `more`
 13. `ex`
 14. `vi`
@@ -213,26 +221,26 @@
 
 ## 文本与数据
 
-1. `awk`
-2. `bc`
-3. `cmp`
-4. `comm`
-5. `csplit`
-6. `cut`
-7. `diff`
-8. `echo`
-9. `ed`
-10. `expand`
-11. `expr`
-12. `fold`
-13. `grep`
-14. `head`
-15. `join`
-16. `nl`
-17. `od`
-18. `paste`
-19. `printf`
-20. `sed`
+1. `echo`
+2. `grep`
+3. ~~`sed`~~
+4. `awk`
+5. `bc`
+6. `cmp`
+7. `comm`
+8. `csplit`
+9. `cut`
+10. `diff`
+11. `ed`
+12. `expand`
+13. `expr`
+14. `fold`
+15. `head`
+16. `join`
+17. `nl`
+18. `od`
+19. `paste`
+20. `printf`
 21. `sort`
 22. `split`
 23. `tail`
@@ -248,7 +256,7 @@
 2. `fg`
 3. `jobs`
 4. `kill`
-5. `wait`
+5. ~~`wait`~~
 6. `at`
 7. `batch`
 8. `crontab`
@@ -270,7 +278,7 @@
 3. `return`
 4. `command`
 5. `exit`
-6. `exec`
+6. ~~`exec`~~
 
 ## Utility
 
@@ -279,17 +287,17 @@
 3. `alias`
 4. `unalias`
 5. `hash`
-6. `getopts`
+6. ~~`getopts`~~
 
 ## 命令
 
 1. `fc`
-2. `eval`
+2. ~~`eval`~~
 
 ## 用户、系统状态与终端控制
 
 1. `who`
-2. `uname`
+2. ~~`uname`~~
 3. `cal`
 4. `date`
 5. `id`
@@ -368,7 +376,7 @@
 7. `shift`
 8. `times`
 9. `ulimit`
-10. `trap`
+10. ~~`trap`~~
 11. `asa`
 12. `env`
 13. `false`

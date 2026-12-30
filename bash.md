@@ -16,18 +16,24 @@ tags:
 > - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/html_node/index.html)
 > - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/bash.html)：One page
 >
-> [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Core GNU utilities
+> [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)：Core GNU utilities
 >
 > - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/html_node/index.html)
 > - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/coreutils.html)：One page
+
+# Install
+
+> [Installing Bash](https://www.gnu.org/software/bash/manual/html_node/Installing-Bash.html)
 
 # Utilities
 
 除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](shell.md#Utility)，此处列出常用 utilities。
 
-> [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)：Bash builtin utilities
+> [Bourne Shell Builtins](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html)
 >
-> [Special Builtins](https://www.gnu.org/software/bash/manual/html_node/Special-Builtins.html)
+> - [Special Builtins](https://www.gnu.org/software/bash/manual/html_node/Special-Builtins.html)
+>
+> [Bash Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html)：Bash builtin utilities
 >
 > [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/html_node/index.html)：Core GNU utilities
 

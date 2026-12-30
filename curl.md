@@ -5,6 +5,8 @@ tags:
   - dev
   - utility
   - unix
+  - shell
+  - linux
 ---
 
 # Overview

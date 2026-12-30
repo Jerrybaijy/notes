@@ -14,9 +14,11 @@ tags:
 
 > [GNU Manuals Online](https://www.gnu.org/manual/manual.html)
 >
-> [GNU coreutils - Core GNU utilities](https://www.gnu.org/software/coreutils/manual/)
+> - [GNU coreutils - Core GNU utilities](https://www.gnu.org/software/coreutils/manual/)
 >
-> [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
+> - [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
+>
+> [GNU 软件](https://www.gnu.org/software/)
 
 # 相关条目
 

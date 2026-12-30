@@ -100,11 +100,12 @@ tags:
 
 ## Utility Index
 
-### Users
+### 用户
 
 <!-- prettier-ignore -->
 |                   Utility                   |                  作用                  |
 | :--------------------------------------: | :-------------------------------------: |
+| [`last`](<debian.md#`last`>) | 显示最近登录用户信息 |
 |     [`useradd`](<debian.md#`useradd`>)     |                添加用户               |
 | [`adduser`](<debian.md#`adduser`>) | 添加用户（Debian 系） |
 | [`passwd`](debian.md#`passwd`) | 修改密码 |
@@ -112,7 +113,7 @@ tags:
 | [`sudo`](debian.md#`sudo`) | 以其他用户身份执行命令 |
 | [`usermod`](debian.md#`usermod`) | 修改用户账户文件 |
 
-### Others
+### 其它
 
 <!-- prettier-ignore -->
 |                   Utility                   |                  作用                 |
@@ -159,6 +160,16 @@ getent [option...] <database-key...>
 # e.g.
 getent group sudo
 # 查看 sudo 组的用户
+```
+
+## `last`
+
+[`last`](https://manpages.debian.org/unstable/util-linux/last.1.en.html) 用于显示最近登录用户信息。
+
+```sh
+last [options] [username...] [tty...]
+
+lastb [options] [username...] [tty...]
 ```
 
 ## `passwd`
