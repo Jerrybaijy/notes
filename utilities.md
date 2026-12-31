@@ -98,8 +98,9 @@ tags:
 |                Utility                |                 作用                 |
 | :-----------------------------------: | :----------------------------------: |
 |     [`man`](utilities.md#`man`)     |             在线查看手册             |
-|    [`type`](utilities.md#`type`)    |          获取 utility 类型           |
+| [`tldr`](tldr-pages.md) | 更简洁的 [`man`](utilities.md#`man`) |
 |     [`help`](utilities.md#`help`)     |          Shell 内置命令帮助          |
+|    [`type`](utilities.md#`type`)    |          获取 utility 类型           |
 |   [`alias`](utilities.md#`alias`)   |                 别名                 |
 | [`unalias`](utilities.md#`unalias`) |               删除别名               |
 |    [`hash`](utilities.md#`hash`)    | 维护当前 shell 的 utility 位置缓存表 |

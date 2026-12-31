@@ -1581,13 +1581,6 @@ echo "Hello World!" > my-file.txt
   cd '/media/jerry/VMware Tools'
   ```
 
-## 在 shell 中获取帮助
-
-- [`tldr`](tldr-pages.md)：第三方
-- [`help`](bash.md#`help`)：Bash 环境
-- [`man`](utilities.md#``man`)：POSIX
-- [`type`](utilities.md#`type`)：POSIX
-
 ## Shell Utility 优先级
 
 Utility 查找顺序大致：special built‑in → shell function → regular built‑in → PATH 外部 utility

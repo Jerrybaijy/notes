@@ -195,7 +195,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "shell",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -316,16 +316,16 @@
   },
   "active": "efaffc4e9f441a7e",
   "lastOpenFiles": [
+    "shell.md",
+    "utilities.md",
+    "unix.md",
     "coreutils.md",
     "gnu.md",
     "vmware-workstation.md",
     "markdown.md",
-    "utilities.md",
     "debian.md",
     "ubuntu.md",
     "bash.md",
-    "shell.md",
-    "unix.md",
     "curl.md",
     "linux.md",
     "computer.md",
