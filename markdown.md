@@ -154,7 +154,6 @@ tags:
 
 - 缩进：轻微影响，一般缩进2个空格。
   - 缩进代码块缩进4个空格
-
 - 空行：仅对*新段落*和*列表的松紧*有影响。
 
 ## 块
@@ -1052,16 +1051,29 @@ Markdown 支持两种样式的链接：*内联*和*引用*。都支持创建链�
 这是让 AI 根据所给图片，自动生成 markdown 格式的表格的提示词：
 
 - 改成 markdown 格式
+- 不要修改表格中的内容
 - 所有单元格内容和管道符之间只保留一个空格，不需要对齐管道符
 - 第二行的格式为 `| :---: |`（注意只有三个 `-`），以确保所有内容居中显示
 - 最后以代码块形式给我 markdown 源码
 - 以下是示范
 
   > ```markdown
-  > | 标题 | 标题 | 标题 |
+  > | 表头 | 表头 | 表头 |
   > | :--: | :--: | :--: |
   > | 内容 | 内容 | 内容 |
   > ```
+
+## Prettier 对表格的影响
+
+在使用 [Prettier](prettier) 格式化 Markdown 时，表格源码会很乱，可以使用 [`prettier-ignore`](prettier.md#`prettier-ignore`)：在 Markdown 表格的前面添加注释 `<!-- prettier-ignore -->`
+
+```markdown
+<!-- prettier-ignore -->
+| 操作 | Typora 快捷键 |
+| :---: | :---: |
+| ==系统== |  |
+| 偏好设置 | <kbd>Ctrl</kbd> + <kbd>,</kbd> |
+```
 
 # 块引用
 
@@ -1287,17 +1299,15 @@ John Gruber 的原始设计文档中概述了 Markdown 的**基本语法**，后
 
 可以在 Markdown 文件顶部使用 YAML Front Matter 嵌入元数据，详见 [`yaml | YAML Front Matter`](yaml.md#YAML Front Matter) 笔记。
 
-# 其它
+# FAQ
 
-## 格式化
-
-在使用 Prettier 格式化 Markdown 时，可以在 Markdown 表格的前面添加注释 `<!-- prettier-ignore -->`，从而让 Prettier 在格式化这个文件时，忽略这个表格。
+## Prettier 对 Markdown 的影响
 
 - 默认缩进2个空格。
 - 不会格式化 `<img>` 的缩进，目前手动调整。
 - 会把部分 `*斜体*` 自动格式化为 `_斜体_`。
 - 同级列表项之间的空行不会删除。
-- 表格源码会很乱，使用 `<!-- prettier-ignore -->`，详见 `prettier | 忽略代码`。
+- [Prettier 对表格的影响](<markdown.md#Prettier 对表格的影响>)
 - 会强制把围栏代码块中的 `JSON` 语言的缩进量设置为2个空格，其它语言正常。
 - 代码块内部不能有连续空行，否则会把行首的 `#` 误认为是标题。
 - 不会格式化*内联 HTML 代码*的缩进。

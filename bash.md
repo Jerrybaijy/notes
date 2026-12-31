@@ -23,8 +23,10 @@ tags:
 
 > [Index of Shell Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Builtin-Index.html)
 
-# Utilities
+# Bash Utilities
 
-除 [POSIX Standard Utilities](<shell.md#Standard Utility>) 以外，Bash 有很多扩展的 [utilities](shell.md#Utility)，此处列出常用 utilities。
+与 Bash 有关的 [Utility](shell.md#Utility) 都记录在 [Utilities](utilities.md) 中。
 
-> [Index of Shell Builtin Commands](https://www.gnu.org/software/bash/manual/html_node/Builtin-Index.html)
+> [Bash Built-In Utilities](https://www.gnu.org/software/bash/manual/html_node/Builtin-Index.html)
+
+# 相关条目

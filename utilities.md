@@ -11,47 +11,48 @@ tags:
 
 # Overview
 
-此条目中的 [Utility](shell.md#Utility) 以 [Debian](debian.md) 发行版和 [Bash](bash.md) shell 为例，其它特例应记录在相关笔记中。
+此条目中的 [Utility](shell.md#Utility)：
 
-> Debian
+- 以 [Debian](debian.md) 发行版和 [Bash](bash.md) shell 为例，其它应记录在相关笔记中（如 Dash）。
+- 有独立项目的 Utility（如 [`curl`](curl.md)），记录在独立笔记中。
+- 所有 Utility 的定义链接均指向 Debian [Manpages](https://manpages.debian.org/)，不同来源的链接均在引用中体现。
+
+> [Debian Utilities](<debian.md#Debian Utilities>)
 >
-> - [Manpages](https://manpages.debian.org/)：搜外部 utility
+> - [Manpages](https://manpages.debian.org/)
 > - [Bash Built-In Utilities on Debian](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html)
 >
-> GNU
+> [GNU Utilities](<debian.md#Debian Utilities>)
 >
 > - [Bash Built-In Utilities](https://www.gnu.org/software/bash/manual/html_node/Builtin-Index.html)
 > - [GNU core utilities](https://www.gnu.org/software/coreutils/manual/html_node/)
 > - [GNU Softwares](https://www.gnu.org/software/)
 >
-> POSIX
+> [POSIX Standard Utilities](<shell.md#Standard Utility>)
 >
-> - [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：不含 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 的 [Standard Utility](<shell.md#Standard Utility>) 列表
+> - [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)
 > - [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
-
-所有术语定义的链接均指向 Debian 文档，不同来源的链接均在引用中体现。
 
 # Utility Index
 
 ## 目录与文件
 
 <!-- prettier-ignore -->
-
 |              Utility              |                         作用                         |
 | :-------------------------------: | :--------------------------------------------------: |
-|    [`cd`](<utilities.md#`cd`>)    |                       切换目录                       |
-|   [`pwd`](<utilities.md#`pwd`>)   |              返回当前工作目录的绝对路径              |
-| [`mkdir`](<utilities.md#`mkdir`>) |                       创建目录                       |
-| [`rmdir`](<utilities.md#`rmdir`>) |                      删除空目录                      |
-|    [`ls`](<utilities.md#`ls`>)    |                     列出目录内容                     |
+|     [`cd`](utilities.md#`cd`)     |                       切换目录                       |
+|    [`pwd`](utilities.md#`pwd`)    |              返回当前工作目录的绝对路径              |
+|  [`mkdir`](utilities.md#`mkdir`)  |                       创建目录                       |
+|  [`rmdir`](utilities.md#`rmdir`)  |                      删除空目录                      |
+|     [`ls`](utilities.md#`ls`)     |                     列出目录内容                     |
 |   [`stat`](utilities.md#`stat`)   |                  显示指定文件的信息                  |
-| [`touch`](<utilities.md#`touch`>) |                    创建或修改文件                    |
-|    [`rm`](<utilities.md#`rm`>)    |       `rm` 删除文件<br />`rm -r` 删除非空目录        |
-|    [`cp`](<utilities.md#`cp`>)    |         `cp` 复制文件<br />`cp -R` 复制目录          |
-|    [`mv`](<utilities.md#`mv`>)    |                    移动文件或目录                    |
-|  [`find`](<utilities.md#`find`>)  |                       查找文件                       |
-|   [`cat`](<utilities.md#`cat`>)   |                  连接并打印文件内容                  |
-|    [`vi`](<utilities.md#`vi`>)    |                      vi 编辑器                       |
+|  [`touch`](utilities.md#`touch`)  |                    创建或修改文件                    |
+|     [`rm`](utilities.md#`rm`)     |       `rm` 删除文件<br />`rm -r` 删除非空目录        |
+|     [`cp`](utilities.md#`cp`)     |         `cp` 复制文件<br />`cp -R` 复制目录          |
+|     [`mv`](utilities.md#`mv`)     |                    移动文件或目录                    |
+|   [`find`](utilities.md#`find`)   |                       查找文件                       |
+|    [`cat`](utilities.md#`cat`)    |                  连接并打印文件内容                  |
+|     [`vi`](utilities.md#`vi`)     |                      vi 编辑器                       |
 |  [`chown`](utilities.md#`chown`)  |                   修改文件的归属权                   |
 |  [`chmod`](utilities.md#`chmod`)  | 修改文件的 [File Mode Bit](<shell.md#File Mode Bit>) |
 |  [`umask`](utilities.md#`umask`)  |          查看 / 设置当前进程的文件创建掩码           |
@@ -61,18 +62,16 @@ tags:
 ## 文本与数据
 
 <!-- prettier-ignore -->
-
-|             Utility             |           作用           |
-| :-----------------------------: | :----------------------: |
-| [`echo`](<utilities.md#`echo`>) | 将 string 打印到标准输出 |
-| [`grep`](<utilities.md#`grep`>) |         文本搜索         |
-|  [`sed`](<utilities.md#`sed`>)  |         流编辑器         |
-|       [`curl`](<curl.md>)       | 与网络服务器进行数据交换 |
+|            Utility            |           作用           |
+| :---------------------------: | :----------------------: |
+| [`echo`](utilities.md#`echo`) | 将 string 打印到标准输出 |
+| [`grep`](utilities.md#`grep`) |         文本搜索         |
+|  [`sed`](utilities.md#`sed`)  |         流编辑器         |
+|      [`curl`](curl.md>)       | 与网络服务器进行数据交换 |
 
 ## 进程与任务
 
 <!-- prettier-ignore -->
-
 |            Utility            |             作用             |
 | :---------------------------: | :--------------------------: |
 |   [`bg`](utilities.md#`bg`)   |    把作业放到后台继续运行    |
@@ -84,100 +83,99 @@ tags:
 ## 跳转
 
 <!-- prettier-ignore -->
-
-|                Utility                |                             作用                             |
-| :-----------------------------------: | :----------------------------------------------------------: |
-| [`continue`](utilities.md#`continue`) | 重新执行 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
-|    [`break`](utilities.md#`break`)    | 退出 [for](shell.md#The for Loop)、[while](shell.md#The while Loop) 和 [until](shell.md#The until Loop) 循环 |
-|   [`return`](utilities.md#`return`)   |             结束函数或 [`.`](shell.md#dot) 脚本              |
-|  [`command`](utilities.md#`command`)  |                      绕过同名函数或别名                      |
-|     [`exit`](utilities.md#`exit`)     |                 使 shell 退出其当前执行环境                  |
-|     [`exec`](utilities.md#`exec`)     | 重定向当前 shell 后续命令的标准输出<br />执行 utility 以后，关闭当前 shell |
+| Utility | 作用 |
+| :---: | :---: |
+| [`continue`](utilities.md#`continue`) | 重新执行 [for](<shell.md#The for Loop>)、[while](<shell.md#The while Loop>) 和 [until](<shell.md#The until Loop>) 循环 |
+| [`break`](utilities.md#`break`) | 退出 [for](<shell.md#The for Loop>)、[while](<shell.md#The while Loop>) 和 [until](<shell.md#The until Loop>) 循环 |
+| [`return`](utilities.md#`return`) | 结束函数或 [`.`](shell.md#dot) 脚本 |
+| [`command`](utilities.md#`command`) | 绕过同名函数或别名 |
+| [`exit`](utilities.md#`exit`) | 使 shell 退出其当前执行环境 |
+| [`exec`](utilities.md#`exec`) | 重定向当前 shell 后续命令的标准输出<br />执行 utility 以后，关闭当前 shell |
 
 ## Utility
 
 <!-- prettier-ignore -->
-
 |                Utility                |                 作用                 |
 | :-----------------------------------: | :----------------------------------: |
-|     [`man`](<utilities.md#`man`>)     |             在线查看手册             |
-|    [`type`](<utilities.md#`type`>)    |          获取 utility 类型           |
+|     [`man`](utilities.md#`man`)     |             在线查看手册             |
+|    [`type`](utilities.md#`type`)    |          获取 utility 类型           |
 |     [`help`](utilities.md#`help`)     |          Shell 内置命令帮助          |
-|   [`alias`](<utilities.md#`alias`>)   |                 别名                 |
-| [`unalias`](<utilities.md#`unalias`>) |               删除别名               |
-|    [`hash`](<utilities.md#`hash`>)    | 维护当前 shell 的 utility 位置缓存表 |
+|   [`alias`](utilities.md#`alias`)   |                 别名                 |
+| [`unalias`](utilities.md#`unalias`) |               删除别名               |
+|    [`hash`](utilities.md#`hash`)    | 维护当前 shell 的 utility 位置缓存表 |
 |  [`getopts`](utilities.md#`getopts`)  |        解析 utility 的 option        |
 
 ## 命令
 
 <!-- prettier-ignore -->
-
-|            Utility            |         作用         |
-| :---------------------------: | :------------------: |
-|  [`fc`](<utilities.md#`fc`>)  | 处理 shell 命令历史  |
+| Utility | 作用 |
+| :---: | :---: |
+| [`fc`](utilities.md#`fc`) | 处理 shell 命令历史 |
 | [`eval`](utilities.md#`eval`) | 通过拼接参数构造命令 |
 
 ## 用户、系统状态与终端控制
 
 <!-- prettier-ignore -->
-
-|              Utility              |         作用         |
-| :-------------------------------: | :------------------: |
-|   [`who`](<utilities.md#`who`>)   | 显示当前登录用户信息 |
-| [`uname`](<utilities.md#`uname`>) |     显示系统信息     |
+|               Utility               |           作用           |
+| :---------------------------------: | :----------------------: |
+|     [`who`](utilities.md#`who`)     |   显示当前登录用户信息   |
+|  [`whoami`](utilities.md#`whoami`)  |      打印当前用户名      |
+|    [`last`](utilities.md#`last`)    |   显示最近登录用户信息   |
+| [`useradd`](utilities.md#`useradd`) |         添加用户         |
+| [`adduser`](utilities.md#`adduser`) | 添加用户（utilities 系） |
+|  [`passwd`](utilities.md#`passwd`)  |         修改密码         |
+|      [`su`](utilities.md#`su`)      |     切换用户或组 ID      |
+|    [`sudo`](utilities.md#`sudo`)    |  以其他用户身份执行命令  |
+| [`usermod`](utilities.md#`usermod`) |     修改用户账户文件     |
+|  [`getent`](utilities.md#`getent`)  |       获取 entries       |
+|   [`uname`](utilities.md#`uname`)   |       显示系统信息       |
 
 ## 用户通信与 UUCP 工具
 
 <!-- prettier-ignore -->
-
-|             Utility             | 作用 |
-| :-----------------------------: | :--: |
-| [`示例`](<utilities.md#`示例`>) | 作用 |
+| Utility | 作用 |
+| :---: | :---: |
+| [`示例`](utilities.md#`示例`) | 作用 |
 
 ## 软件开发工具
 
 <!-- prettier-ignore -->
-
-|             Utility             | 作用 |
-| :-----------------------------: | :--: |
-| [`示例`](<utilities.md#`示例`>) | 作用 |
+| Utility | 作用 |
+| :---: | :---: |
+| [`示例`](utilities.md#`示例`) | 作用 |
 
 ## SCCS 版本控制系统工具
 
 <!-- prettier-ignore -->
-
-|             Utility             | 作用 |
-| :-----------------------------: | :--: |
-| [`示例`](<utilities.md#`示例`>) | 作用 |
+| Utility | 作用 |
+| :---: | :---: |
+| [`示例`](utilities.md#`示例`) | 作用 |
 
 ## 打印与格式化输出
 
 <!-- prettier-ignore -->
-
-|             Utility             | 作用 |
-| :-----------------------------: | :--: |
-| [`示例`](<utilities.md#`示例`>) | 作用 |
+| Utility | 作用 |
+| :---: | :---: |
+| [`示例`](utilities.md#`示例`) | 作用 |
 
 ## 压缩归档
 
 <!-- prettier-ignore -->
-
-|             Utility             | 作用 |
-| :-----------------------------: | :--: |
-| [`示例`](<utilities.md#`示例`>) | 作用 |
+| Utility | 作用 |
+| :---: | :---: |
+| [`示例`](utilities.md#`示例`) | 作用 |
 
 ## 其它
 
 <!-- prettier-ignore -->
-
 |                Utility                |                             作用                             |
 | :-----------------------------------: | :----------------------------------------------------------: |
 |       [`:`](utilities.md#colon)       |                            空命令                            |
-|  [`export`](<utilities.md#`export`>)  |                     将变量导出为环境变量                     |
-|    [`read`](<utilities.md#`read`>)    |                     将标准输入赋值给变量                     |
+|   [`export`](utilities.md#`export`)   |                     将变量导出为环境变量                     |
+|     [`read`](utilities.md#`read`)     |                     将标准输入赋值给变量                     |
 | [`readonly`](utilities.md#`readonly`) |                      给变量打上只读标记                      |
 |      [`set`](utilities.md#`set`)      | 设置当前 shell 的规则和 [Positional Parameter](<shell.md#Positional Parameter>) |
-|    [`unset`](utilities.md#`unset`)    | 取消 [Variable Assignment](shell.md#Variable Assignment) 和 [Function Definition](shell.md#Function Definition Command) |
+|    [`unset`](utilities.md#`unset`)    | 取消 [Variable Assignment](<shell.md#Variable Assignment>) 和 [Function Definition](<shell.md#Function Definition Command>) |
 |    [`shift`](utilities.md#`shift`)    | 偏移当前 shell 的 [Positional Parameter](<shell.md#Positional Parameter>) |
 |    [`times`](utilities.md#`times`)    |    输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间    |
 |   [`ulimit`](utilities.md#`ulimit`)   |             查看或设置当前 shell 进程的资源限制              |
@@ -214,6 +212,24 @@ fi
 . ~/.bashrc
 # 让 .bashrc 文件中的内容在当前 Shell 环境中立即生效
 ```
+
+# `adduser`
+
+[`adduser`](https://manpages.debian.org/trixie/adduser/adduser.8.en.html) 用于添加或操作用户。
+
+> [!CAUTION]
+>
+> `adduser` 只适用于 Debian 系
+>
+> [`useradd`](utilities.md#`useradd`) 更通用
+
+```bash
+sudo adduser jerry
+```
+
+# `addgroup`
+
+[`addgroup`](https://manpages.debian.org/trixie/adduser/addgroup.8.en.html) 用于添加或操作组，与 [`adduser`](utilities.md#`adduser`) 用法相同。
 
 # `alias`
 
@@ -258,10 +274,8 @@ bg %1
 
 > [`cat` on POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html)
 
-## 基础实现
-
 ```sh
-cat <file>
+cat [option...] [file...]
 # e.g.
 cat my-file.txt # 在终端打印 my-file.txt 的内容
 ```
@@ -286,6 +300,19 @@ cd my-dir
 
 不指定 `<dir>` 时将进入当前用户的 home 目录，等同于 `cd ~`。
 
+# `chsh`
+
+[`chsh`](https://manpages.debian.org/trixie/passwd/chsh.1.en.html)（change login shell），用于[修改 login shell](<unix.md#修改 Login Shell>)。
+
+```sh
+chsh [options] [login]
+```
+
+```sh
+chsh -s /bin/bash
+# 修改 login shell 为 bash
+```
+
 # `command`
 
 ## 基础实现
@@ -304,6 +331,8 @@ command ls
 
 ## `command -option`
 
+<!-- prettier-ignore -->
+
 | Option |                             作用                             |
 | :----: | :----------------------------------------------------------: |
 |  `-v`  | 输出 utility 的解析结果；如果是 builtin、函数等，输出命令名；如果是可执行文件，输出路径 |
@@ -318,7 +347,7 @@ command ls
 
 # `cp`
 
-## 基础实现
+## `cp`
 
 [`cp`](https://manpages.debian.org/trixie/coreutils/cp.1.en.html) 用于复制文件或目录。
 
@@ -377,7 +406,6 @@ u+x
 ### Who Symbols
 
 <!-- prettier-ignore -->
-
 | Who  |   含义   |
 | :--: | :------: |
 | `u`  |  所有者  |
@@ -388,7 +416,6 @@ u+x
 ### Operator Symbols
 
 <!-- prettier-ignore -->
-
 | Operator |      含义      |
 | :------: | :------------: |
 |   `+`    |    添加权限    |
@@ -579,7 +606,7 @@ fg   # 不带参数，取默认作业
 
 > [`find` on POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/find.html)
 >
-> [`find` on GNU Software](https://www.gnu.org/software/findutils/manual/html_node)
+> [`find` on GNU Software](https://www.gnu.org/software/findutils/manual/html_node)
 
 ## 基础实现
 
@@ -587,6 +614,17 @@ fg   # 不带参数，取默认作业
 find <dir> <option> <matching-text> <action>
 # e.g.
 find . -name jquery* -print # 查找当前目录下所有文件名以jquery开头的文件，并打印路径
+```
+
+# `getent`
+
+[`getent`](https://manpages.debian.org/trixie/manpages/getent.1.en.html) 用于从 Name Service Switch libraries 获取 entries。
+
+```bash
+getent [option...] <database-key...>
+# e.g.
+getent group sudo
+# 查看 sudo 组的用户
 ```
 
 # `getopts`
@@ -702,6 +740,16 @@ kill -INT 1234
 kill %1
 ```
 
+# `last`
+
+[`last`](https://manpages.debian.org/unstable/util-linux/last.1.en.html) 用于显示最近登录用户信息。
+
+```sh
+last [options] [username...] [tty...]
+
+lastb [options] [username...] [tty...]
+```
+
 # `ls`
 
 [`ls`](https://manpages.debian.org/trixie/coreutils/ls.1.en.html) 用于列出目录中的内容。
@@ -750,6 +798,7 @@ ls -l
 # -rw-r--r-- 1 jerry jerry    0 Dec 22 00:25 my-file.txt
 ```
 
+<!-- prettier-ignore -->
 | 列号          | 1               | 2        | 3       | 4       | 5           | 6              | 7             |
 | :------------ | :-------------- | :------- | :------ | :------ | :---------- | :------------- | :------------ |
 | 字段          | 文件类型 + 权限 | 硬链接数 | 所有者  | 所属组  | 大小        | 最后修改时间   | 文件名        |
@@ -766,6 +815,7 @@ d  rwx  r-x  r-x
 └──────────────── 文件类型
 ```
 
+<!-- prettier-ignore -->
 | 位置     | 字符 | 含义                                                         |
 | :------- | :--- | :----------------------------------------------------------- |
 | 第 1 位  | `d`  | **文件类型**：目录。`d` 表示目录，`-` 表示普通文件，`l` 表示符号链接，`b` 表示块设备，`c` 表示字符设备，`p` 表示管道，`s` 表示套接字 |
@@ -788,6 +838,8 @@ d  rwx  r-x  r-x
 │  └───────────── 文件所有者权限
 └──────────────── 文件类型
 ```
+
+<!-- prettier-ignore -->
 
 | 位置     | 字符 | 含义                                                         |
 | :------- | :--- | :----------------------------------------------------------- |
@@ -874,6 +926,16 @@ mv my-file.txt my-file1.txt
 cp -R <dir> <target-dir>
 # e.g.
 cp -R my-dir my-dir2
+```
+
+# `passwd`
+
+[`passwd`](https://manpages.debian.org/trixie/passwd/passwd.1.en.html) 用于修改用户密码。
+
+```bash
+passwd [option] [login]
+# e.g.
+sudo passwd jerry
 ```
 
 # `pwd`
@@ -1097,6 +1159,102 @@ stat -c %w my-file.txt
 
 - `%w`：格式符，创建时间
 
+# `su`
+
+[`su`](https://manpages.debian.org/trixie/util-linux/su.1.en.html) 用于切换用户或组 ID。
+
+```bash
+su [option...] [user [argument...]]
+# e.g.
+su - jerry
+```
+
+- `-`：即 `--login`，将 shell 作为登录 shell 启动。
+- `user`：欲切换到的用户，缺省时为 `root`。
+
+# `sudo`
+
+## `sudo`
+
+[`sudo`](https://manpages.debian.org/trixie/sudo/sudo.8.en.html)（/ˈsuːduː/）用于以其他用户身份执行命令。当未指定 user 的时候，默认以 root 用户执行命令。
+
+```bash
+sudo [-u user] <command>
+# e.g.
+sudo apt update
+```
+
+## 将普通用户加入 sudo 组
+
+```bash
+# 将 jerry 加入 sudo 组
+sudo usermod -aG sudo jerry
+# 查看 sudo 组的用户
+getent group sudo
+# 重新登录生效
+logout
+```
+
+# `systemctl`
+
+## `systemctl`
+
+[`systemctl`](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html) 用于检查和控制 [systemd(1)](https://manpages.debian.org/trixie/manpages-zh/systemd.1.zh_CN.html) 系统与服务管理器的状态。
+
+```bash
+systemctl [option...] <command> [unit...]
+```
+
+- [option](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#OPTIONS)
+- [command](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#COMMANDS)
+    - [Parameter Syntax](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Parameter_Syntax)
+    - [Unit Commands](<utilities.md#`systemctl` Unit Commands>)
+    - [Unit File Commands](<utilities.md#`systemctl` Unit File Commands>)
+    - [Machine Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Machine_Commands)
+    - [Job Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Job_Commands)
+    - [Environment Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Environment_Commands)
+    - [Manager State Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Manager_State_Commands)
+    - [System Commands](<utilities.md#`systemctl` System Commands>)
+
+## `systemctl` Unit Commands
+
+`systemctl` [Unit Commands](<https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_Commands_(Introspection_and_Modification)>)（单元命令）
+
+```bash
+# 查看状态
+sudo systemctl status [pattern...|pid...]
+# 启动
+sudo systemctl start <pattern...>
+# 停止
+sudo systemctl stop <pattern...>
+# 重启
+sudo systemctl restart <pattern...>
+```
+
+## `systemctl` Unit File Commands
+
+`systemctl` [Unit File Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#Unit_File_Commands)（单元文件命令）
+
+```bash
+# 查看开机启动
+sudo systemctl is-enabled <unit...>
+# 设置开机启动
+sudo systemctl enable <unit...|path...>
+# 禁用开机启动
+sudo systemctl disable <unit...>
+```
+
+## `systemctl` System Commands
+
+[System Commands](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html#System_Commands)（系统命令）
+
+```bash
+# 关机
+sudo systemctl poweroff
+# 重启
+sudo systemctl reboot
+```
+
 # `times`
 
 [`times`](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#times) 用于输出 shell 自身、以及它所创建子进程累计占用的 CPU 时间。它是一个 [Bash Built-In Utility](bash.md#Bash Built-In Utility)，同时也是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)。
@@ -1275,6 +1433,38 @@ unset foo
 foo # 找不到命令
 ```
 
+# `useradd`
+
+[`useradd`](https://manpages.debian.org/trixie/passwd/useradd.8.en.html) 用于创建新用户或更新默认新用户信息。它是一个通用的低级实用程序。在 Debian 系上，管理员通常使用 [`adduser`](utilities.md#`adduser`) 来替代。
+
+```bash
+useradd [option] <login>
+# e.g.
+sudo useradd -m jerry
+# 创建 jerry 用户
+```
+
+# `usermod`
+
+[`usermod`](https://manpages.debian.org/trixie/passwd/usermod.8.en.html) 用于修改用户账户文件。
+
+```bash
+usermod [option...] <login>
+```
+
+```bash
+sudo usermod -aG sudo jerry
+# 将 jerry 加入 sudo 组（重新登录生效）
+```
+
+```bash
+sudo usermod -aG docker jerry
+# 将 jerry 加入 docker 组（重新登录生效）
+```
+
+- 默认情况下，只有 `root` 用户或使用 `sudo` 前缀才能运行某些命令，如 `docker`。将当前用户加入 `docker` 组以后，可以不使用 `sudo` 来执行 `docker` 命令。
+- 修改用户组以后，需重新登录，使用户组生效。
+
 # `vi`
 
 [`vi`](https://manpages.debian.org/trixie/vim/vi.1.en.html) 用于启动 vi 文本编辑器。
@@ -1362,6 +1552,19 @@ wait "$!" # [1]+  Done  sleep 5，等待上一个后台进程完成
 echo $?   # 0，打印最后一条命令的退出状态
 ```
 
+# `which`
+
+[`which`](https://manpages.debian.org/trixie/gnu-which/which.1.en.html) 用于定位 [utility](shell.md#Utility) 的路径。
+
+```bash
+which [-a] filename ...
+```
+
+```bash
+which cd
+# 查看 cd 的路径
+```
+
 # `who`
 
 [`who`](https://manpages.debian.org/trixie/coreutils/who.1.en.html) 用于显示当前登录到系统的用户信息。
@@ -1378,4 +1581,15 @@ who am i # 只看自己当前终端登录会话，等价 who -m
 who -a   # 等价于 who -b -d --login -p -r -t -T -u
 ```
 
-# 
+# `whoami`
+
+[`whoami`](https://manpages.debian.org/trixie/coreutils/whoami.1.en.html) 用于打印当前用户名。
+
+```sh
+whoami [option...]
+```
+
+```bash
+# 查看当前用户名
+whoami
+```

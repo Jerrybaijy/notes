@@ -55,39 +55,6 @@ tags:
 | ==其它== |  |
 | 向上/下翻一条命令 | <kbd>↑</kbd> \| <kbd>↓</kbd> |
 
-# CLI 命令工具
-
-**CLI 命令工具**，性质等同于 shell 中的 [utility](shell.md#Utility)。
-
-## 命令来源
-
-CLI 中的命令工具来自于3个方面：
-
-- Shell
-- 系统工具
-- 用户自装的 CLI 程序
-
-## 命令归属
-
-在记笔记时，CLI [utility](shell.md#Utility) 可能来自多个来源，应该将命令记录在最基础的来源上，以便形成递归式管理。应按照以下优先级记录：
-
-**关于命令**：
-
-1. Shell 命令
-    1. [POSIX](shell.md#POSIX) 中的 [Standard Utility](<shell.md#Standard Utility>) 优先记录在 [POSIX Standard Utilities](<shell.md#POSIX Standard Utilities>) 中
-    2. 具体 shell 扩展的  utility  记录在具体 shell 中
-2. 系统提供的外部  utility
-    1. 大部分命令记录在 [Debian Utilitis](<debian.md#Utilities>) 中
-    2. 有独立项目的（如 [`curl`](curl.md)），记录在独立笔记中。
-    3. 具体 Linux 发行版特有的  utility  记录在具体 Linux 发行版中
-    4. macOS 特有的  utility 记录在 macOS 中
-
-**关于其它问题**：
-
-1. 通用 Unix 问题优先记录在 [Unix](unix.md) 中
-2. 通用 Linux 问题记录在 [Linux](linux.md) 中
-3. 具体问题记录在具体笔记中
-
 # 相关条目
 
 - [命令提示符](unix.md#命令提示符)

@@ -150,18 +150,19 @@ Fields：被用作 utility 名称及其 argument
 
 默认文件描述符编号：
 
-| File Descriptor |                                              作用                                               |
-| :-------------: | :---------------------------------------------------------------------------------------------: |
-|        0        | [标准输入](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_354) |
-|        1        | [标准输出](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_355) |
-|        2        |                                            标准错误                                             |
+<!-- prettier-ignore -->
+| File Descriptor | 作用 |
+| :---: | :---: |
+| 0 | [标准输入](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_354) |
+| 1 | [标准输出](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_355) |
+| 2 | 标准错误 |
 
 ## File Mode Bit
 
 [**File Mode Bit**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_145)（文件模式位），用于表示文件的权限。
 
-- 查看权限：[`ls -l`](shell.md#`ls -l`)
-- 修改权限：[`chmod`](shell.md#`chmod`)
+- 查看权限：[`ls -l`](utilities.md#`ls -l`)
+- 修改权限：[`chmod`](utilities.md#`chmod`)
 
 ## Pattern Matching Notation
 
@@ -654,6 +655,7 @@ my-dir
 - 赋值语句中 `=` 后面；
 - 某些重定向、参数展开等上下文中的特定位置。
 
+<!-- prettier-ignore -->
 |     写法      |             展开结果             |
 | :-----------: | :------------------------------: |
 |      `~`      |       当前用户的 home 目录       |
@@ -967,16 +969,17 @@ bash my-sh.sh 1 2 3
 
 ### Special Parameters
 
-|   Special Parameter   |                名称                |                                                                                作用                                                                                 |
-| :-------------------: | :--------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|         `$0`          |          `.sh`&#32;文件名          |                                                                          `.sh`&#32;文件名                                                                           |
-|         `$#`          |            位置参数数量            |                                          展开到&#32;[positional parameter](shell.md#Positional%20Parameter)&#32;的实际数量                                          |
-|         `$*`          |         位置参数合并字符串         |                     以一个单字符串显示所有向脚本传递的参数。 如&#32;`$*`&#32;用单引号括起来的情况、以&#32;`$1 $2 … $n`&#32;的形式输出所有参数。                     |
-|         `$$`          |         当前 Shell 进程 ID         |                                                                      脚本运行的当前进程 ID 号                                                                       |
-|         `$!`          |          最近后台进程 ID           |                                                                   后台运行的最后一个进程的 ID 号                                                                    |
-|         `$@`          |            位置参数数组            | 与&#32;`$*`&#32;相同，但是使用时加引号，并在引号中返回每个参数。 如&#32;`$@`&#32;用单引号括起来的情况、以&#32;`$1`&#32;`$2`&#32;…&#32;`$n`&#32;的形式输出所有参数。 |
-|         `$-`          |           Shell 选项标志           |                                            显示 shell 使用的当前选项，与&#32;[`set`](shell.md#%60set%60)&#32;功能相同。                                             |
-| [`$?`](shell.md#`$?`) | [退出状态](<shell.md#Exit Status>) |                                                                      显示最后命令的退出状态。                                                                       |
+<!-- prettier-ignore -->
+| Special Parameter | 名称 | 作用 |
+| :---: | :---: | :---: |
+| `$0` | `.sh` 文件名 | `.sh` 文件名 |
+| `$#` | 位置参数数量 | 展开到 [positional parameter](<shell.md#Positional Parameter>) 的实际数量 |
+| `$*` | 位置参数合并字符串 | 以一个单字符串显示所有向脚本传递的参数。 如 `$*` 用单引号括起来的情况、以 `$1 $2 … $n` 的形式输出所有参数。 |
+| `$$` | 当前 Shell 进程 ID | 脚本运行的当前进程 ID 号 |
+| `$!` | 最近后台进程 ID | 后台运行的最后一个进程的 ID 号 |
+| `$@` | 位置参数数组 | 与 `$*` 相同，但是使用时加引号，并在引号中返回每个参数。 如 `$@` 用单引号括起来的情况、以 `$1` `$2` … `$n` 的形式输出所有参数。 |
+| `$-` | Shell 选项标志 | 显示 shell 使用的当前选项，与 [`set`](<shell.md#`set`) 功能相同。 |
+| [`$?`](shell.md#`$?`) | [退出状态](<shell.md#Exit Status>) | 显示最后命令的退出状态。 |
 
 ### 基础实现
 
@@ -1056,12 +1059,13 @@ echo "Hello, $name"
 
 **Quoting Character** 是用于 [quoting](shell.md#Quoting) 的特殊字符。
 
-|           Quoting Character           |     名称     |          作用          |
-| :-----------------------------------: | :----------: | :--------------------: |
-|  [`\`](<shell.md#Escape Character>)   |   转义字符   |   转义其后的特殊字符   |
-|    [`''`](shell.md#Single-Quotes)     |  单引号引用  |  保留所有字符的字面值  |
-|    [`""`](shell.md#Double-Quotes)     |  双引号引用  | 允许特殊字符的特殊含义 |
-| [`$'`](shell.md#Dollar-Single-Quotes) | $ 单引号引用 |        特殊含义        |
+<!-- prettier-ignore -->
+| Quoting Character | 名称 | 作用 |
+| :---: | :---: | :---: |
+| [`\`](<shell.md#Escape Character>) | 转义字符 | 转义其后的特殊字符 |
+| [`''`](shell.md#Single‑Quotes) | 单引号引用 | 保留所有字符的字面值 |
+| [`""`](shell.md#Double‑Quotes) | 双引号引用 | 允许特殊字符的特殊含义 |
+| [`$'`](shell.md#Dollar‑Single‑Quotes) | $ 单引号引用 | 特殊含义 |
 
 ## Escape Character
 
@@ -1125,37 +1129,37 @@ echo "Hello, \"World\"!" # Hello, "World"!
 - [Escape Character](shell.md#Escape Character)、[Single-Quotes](shell.md#Single-Quotes)：表示字面含义
 
 <!-- prettier-ignore -->
-|                                     Special Quoting Character                                      |   名称   |     POSIX 状态     |                                  作用                                  |
-| :------------------------------------------------------------------------------------------------: | :------: | :----------------: | :--------------------------------------------------------------------: |
-|                                                 `|`     |   竖线 / 管道符    |                                必须引用                                | 管道操作符，连接命令并传递标准输出 |
-|                                                `&`                                                 |    与    |      必须引用      |                   后台执行、命令分隔或异步列表操作符                   |
-|                                                `;`                                                 |   分号   |      必须引用      |                               命令分隔符                               |
-|                                                `<`                                                 |  小于号  |      必须引用      |                            输入重定向操作符                            |
-|                                                `>`                                                 |  大于号  |      必须引用      |                            输出重定向操作符                            |
-|                                                `(`                                                 | 左圆括号 |      必须引用      |                   子 Shell、分组或语法结构的起始符号                   |
-|                                                `)`                                                 | 右圆括号 |      必须引用      |                   子 Shell、分组或语法结构的结束符号                   |
-|                                                `$`                                                 | 美元符号 |      必须引用      |                参数展开、命令替换、算术展开等的引入字符                |
-|                                              `` ` ``                                               |  反引号  |      必须引用      |                         旧式命令替换的引入字符                         |
-|                                                `\`                                                 |  反斜杠  |      必须引用      |                    转义字符，保留其后字符的字面含义                    |
-|                                                `"`                                                 |  双引号  |      必须引用      |        双引号引用边界；内部仍保留 `$`、反引号、反斜杠等特定含义        |
-|                                                `'`                                                 |  单引号  |      必须引用      |              单引号引用边界；内部字符通常全部保持字面含义              |
-|  [`<space>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_346)  |   空格   |      必须引用      |                      空白分隔符；未引用时用于分词                      |
-|   [`<tab>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_383)   |  制表符  |      必须引用      |                      空白分隔符；未引用时用于分词                      |
-| [`<newline>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_224) |  换行符  |      必须引用      |     行结束符；未引用时可作为命令分隔符，被反斜杠转义时可用于行连接     |
-|                                                `*`                                                 |   星号   | 特定上下文可能特殊 |                   文件名模式匹配中的任意字符串通配符                   |
-|                                                `?`                                                 |   问号   | 特定上下文可能特殊 |                     文件名模式匹配中的单字符通配符                     |
-|                                                `[`                                                 | 左方括号 | 特定上下文可能特殊 |                  引入括号表达式，用于匹配指定字符集合                  |
-|                                                `]`                                                 | 右方括号 | 特定上下文可能特殊 |              结束括号表达式；在特定位置也可能作为普通字符              |
-|                                                `^`                                                 |  脱字符  | 特定上下文可能特殊 | 在部分语法或实现中可能具有特殊含义；Shell 文件名模式的取反通常使用 `!` |
-|                                                `-`                                                 |  连字符  | 特定上下文可能特殊 |      可用于选项、范围表达式等；POSIX 注明它属于可移植文件名字符集      |
-|                                                `!`                                                 |  感叹号  | 特定上下文可能特殊 | 在 Shell 模式括号表达式中表示非匹配列表；也可能用于历史展开等实现扩展  |
-|                                                `#`                                                 |   井号   | 特定上下文可能特殊 |  位于 token 起始位置且未引用时，开始注释；也可出现在参数展开等语法中   |
-|                                                `~`                                                 |  波浪号  | 特定上下文可能特殊 |                    引入波浪号展开，如 `~`、`~user`                     |
-|                                                `=`                                                 |   等号   | 特定上下文可能特殊 |                  赋值、参数展开默认值等语法中的操作符                  |
-|                                                `%`                                                 |  百分号  | 特定上下文可能特殊 |           参数展开中的后缀删除操作符，如 `${parameter%word}`           |
-|                                                `{`                                                 | 左花括号 | 特定上下文可能特殊 |                   引入大括号展开、参数展开等语法结构                   |
-|                                                `,`                                                 |   逗号   | 特定上下文可能特殊 |         可用于大括号展开中的列表分隔；具体是否特殊取决于上下文         |
-|                                                `}`                                                 | 右花括号 | 特定上下文可能特殊 |                   结束参数展开、大括号展开等语法结构                   |
+| Special Quoting Character | 名称 | POSIX 状态 | 作用 |
+| :---: | :---: | :---: | :---: |
+| `|` | 竖线 / 管道符 | 必须引用 | 管道操作符，连接命令并传递标准输出 |
+| `&` | 与 | 必须引用 | 后台执行、命令分隔或异步列表操作符 |
+| `;` | 分号 | 必须引用 | 命令分隔符 |
+| `<` | 小于号 | 必须引用 | 输入重定向操作符 |
+| `>` | 大于号 | 必须引用 | 输出重定向操作符 |
+| `(` | 左圆括号 | 必须引用 | 子 Shell、分组或语法结构的起始符号 |
+| `)` | 右圆括号 | 必须引用 | 子 Shell、分组或语法结构的结束符号 |
+| `$` | 美元符号 | 必须引用 | 参数展开、命令替换、算术展开等的引入字符 |
+| `` ` `` | 反引号 | 必须引用 | 旧式命令替换的引入字符 |
+| `` \ `` | 反斜杠 | 必须引用 | 转义字符，保留其后字符的字面含义 |
+| `"` | 双引号 | 必须引用 | 双引号引用边界；内部仍保留 `$`、反引号、反斜杠等特定含义 |
+| `'` | 单引号 | 必须引用 | 单引号引用边界；内部字符通常全部保持字面含义 |
+| [`<space>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_346) | 空格 | 必须引用 | 空白分隔符；未引用时用于分词 |
+| [`<tab>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_383) | 制表符 | 必须引用 | 空白分隔符；未引用时用于分词 |
+| [`<newline>`](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_224) | 换行符 | 必须引用 | 行结束符；未引用时可作为命令分隔符，被反斜杠转义时可用于行连接 |
+| `*` | 星号 | 特定上下文可能特殊 | 文件名模式匹配中的任意字符串通配符 |
+| `?` | 问号 | 特定上下文可能特殊 | 文件名模式匹配中的单字符通配符 |
+| `[` | 左方括号 | 特定上下文可能特殊 | 引入括号表达式，用于匹配指定字符集合 |
+| `]` | 右方括号 | 特定上下文可能特殊 | 结束括号表达式；在特定位置也可能作为普通字符 |
+| `^` | 脱字符 | 特定上下文可能特殊 | 在部分语法或实现中可能具有特殊含义；Shell 文件名模式的取反通常使用 `!` |
+| `-` | 连字符 | 特定上下文可能特殊 | 可用于选项、范围表达式等；POSIX 注明它属于可移植文件名字符集 |
+| `!` | 感叹号 | 特定上下文可能特殊 | 在 Shell 模式括号表达式中表示非匹配列表；也可能用于历史展开等实现扩展 |
+| `#` | 井号 | 特定上下文可能特殊 | 位于 token 起始位置且未引用时，开始注释；也可出现在参数展开等语法中 |
+| `~` | 波浪号 | 特定上下文可能特殊 | 引入波浪号展开，如 `~`、`~user` |
+| `=` | 等号 | 特定上下文可能特殊 | 赋值、参数展开默认值等语法中的操作符 |
+| `%` | 百分号 | 特定上下文可能特殊 | 参数展开中的后缀删除操作符，如 `${parameter%word}` |
+| `{` | 左花括号 | 特定上下文可能特殊 | 引入大括号展开、参数展开等语法结构 |
+| `,` | 逗号 | 特定上下文可能特殊 | 可用于大括号展开中的列表分隔；具体是否特殊取决于上下文 |
+| `}` | 右花括号 | 特定上下文可能特殊 | 结束参数展开、大括号展开等语法结构 |
 
 # Redirection
 
@@ -1194,30 +1198,31 @@ echo "Hello, World!" > my-file.txt
 
 ## Reserved Words
 
-|    Reserved Word    |     名称      | POSIX 状态 |                        作用                        |
-| :-----------------: | :-----------: | :--------: | :------------------------------------------------: |
-| [`!`](shell.md#`!`) |    逻辑非     |  强制识别  |                        取反                        |
-|         `{`         |   分组开始    |  强制识别  |           开始分组命令；必须以 `}` 结束            |
-|         `}`         |   分组结束    |  强制识别  |              结束 `{ ... }` 分组命令               |
-|       `case`        |   case 开始   |  强制识别  |                开始 `case` 选择结构                |
-|        `do`         |  循环体开始   |  强制识别  |        开始 `for`、`while`、`until` 循环体         |
-|       `done`        |   循环结束    |  强制识别  |         结束 `for`、`while`、`until` 循环          |
-|       `elif`        |   elif 分支   |  强制识别  |            `if` 结构中的“否则如果”分支             |
-|       `else`        |   else 分支   |  强制识别  |               `if` 结构中的默认分支                |
-|       `esac`        |   case 结束   |  强制识别  |                  结束 `case` 结构                  |
-|        `fi`         |    if 结束    |  强制识别  |                   结束 `if` 结构                   |
-|        `for`        |   for 循环    |  强制识别  |                  开始 `for` 循环                   |
-|        `if`         |    if 条件    |  强制识别  |                  开始条件判断结构                  |
-|        `in`         | 词表/模式列表 |  强制识别  |   用于 `for` 循环的词表，也用于 `case` 模式列表    |
-|       `then`        |   then 分支   |  强制识别  |         `if` 条件成立后执行的命令列表开始          |
-|       `until`       |  until 循环   |  强制识别  |            开始条件为假时继续执行的循环            |
-|       `while`       |  while 循环   |  强制识别  |            开始条件为真时继续执行的循环            |
-|        `[[`         | 扩展条件开始  |  可选识别  |               扩展条件表达式开始标记               |
-|        `]]`         | 扩展条件结束  |  可选识别  |               扩展条件表达式结束标记               |
-|     `function`      |   函数定义    |  可选识别  |                   函数定义关键字                   |
-|     `namespace`     | 命名空间定义  |  可选识别  |    命名空间定义关键字，主要见于特定 shell 扩展     |
-|      `select`       |  交互式菜单   |  可选识别  |                   交互式菜单循环                   |
-|       `time`        |     计时      |  可选识别  | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
+<!-- prettier-ignore -->
+| Reserved Word | 名称 | POSIX 状态 | 作用 |
+| :---: | :---: | :---: | :---: |
+| [`!`](shell.md#`!`) | 逻辑非 | 强制识别 | 取反 |
+| `{` | 分组开始 | 强制识别 | 开始分组命令；必须以 `}` 结束 |
+| `}` | 分组结束 | 强制识别 | 结束 `{ ... }` 分组命令 |
+| `case` | case 开始 | 强制识别 | 开始 `case` 选择结构 |
+| `do` | 循环体开始 | 强制识别 | 开始 `for`、`while`、`until` 循环体 |
+| `done` | 循环结束 | 强制识别 | 结束 `for`、`while`、`until` 循环 |
+| `elif` | elif 分支 | 强制识别 | `if` 结构中的“否则如果”分支 |
+| `else` | else 分支 | 强制识别 | `if` 结构中的默认分支 |
+| `esac` | case 结束 | 强制识别 | 结束 `case` 结构 |
+| `fi` | if 结束 | 强制识别 | 结束 `if` 结构 |
+| `for` | for 循环 | 强制识别 | 开始 `for` 循环 |
+| `if` | if 条件 | 强制识别 | 开始条件判断结构 |
+| `in` | 词表/模式列表 | 强制识别 | 用于 `for` 循环的词表，也用于 `case` 模式列表 |
+| `then` | then 分支 | 强制识别 | `if` 条件成立后执行的命令列表开始 |
+| `until` | until 循环 | 强制识别 | 开始条件为假时继续执行的循环 |
+| `while` | while 循环 | 强制识别 | 开始条件为真时继续执行的循环 |
+| `[[` | 扩展条件开始 | 可选识别 | 扩展条件表达式开始标记 |
+| `]]` | 扩展条件结束 | 可选识别 | 扩展条件表达式结束标记 |
+| `function` | 函数定义 | 可选识别 | 函数定义关键字 |
+| `namespace` | 命名空间定义 | 可选识别 | 命名空间定义关键字，主要见于特定 shell 扩展 |
+| `select` | 交互式菜单 | 可选识别 | 交互式菜单循环 |
+| `time` | 计时 | 可选识别 | 计时关键字；特定情况下也可能按 `time` 实用程序处理 |
 
 ## `!`<a id="bang"></a>
 
@@ -1266,14 +1271,16 @@ Utility
 
 [**Standard Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_356)（标准实用程序），是 [Shell & Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/xcu.html) 中描述的全部 [Utility](shell.md#Utility)。实际上就是 [POSIX](shell.md#POSIX) 中提到的全部 Utility。
 
-> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：不含 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 的 [Standard Utility](<shell.md#Standard Utility>) 列表
->
-> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)
-
 - [Built-In Utility](<shell.md#Built-In Utility>)
   - [Special Built-In Utility](<shell.md#Special Built-In Utility>)
   - [Regular Built-In Utility](<shell.md#Regular Built-In Utility>)
 - 非内建 Standard Utility
+
+**Standard Utilities**：
+
+> [Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/utilities.html)：不含 [Special Built-In Utility](<shell.md#Special Built-In Utility>) 的 [Standard Utility](<shell.md#Standard Utility>) 列表，共155个
+>
+> [2.15 Special Built-In Utilities](https://pubs.opengroup.org/onlinepubs/9799919799/idx/shell.html)：共15个
 
 ### Built-In Utility
 
@@ -1313,7 +1320,7 @@ Utility
 
 [**Declaration Utility**](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_100)（声明实用程序），是一种用于声明的 [Utility](shell.md#Utility)，它可以接收会产生变量赋值的参数，并且这些赋值会保留在当前 shell 环境中。
 
-以下 [Standard Utility](<shell.md#Standard Utility>) 属于 Declaration Utility：[`export`](shell.md#`export`)、[`readonly`](shell.md#`readonly`)，以及在特定条件下的 [`command`](shell.md#`command`)。
+以下 [Standard Utility](<shell.md#Standard Utility>) 属于 Declaration Utility：[`export`](utilities.md#`export`)、[`readonly`](utilities.md#`readonly`)，以及在特定条件下的 [`command`](utilities.md#`command`)。
 
 ## Argument
 
@@ -1385,6 +1392,8 @@ POSIX 规定：每个 utility 各自文档说明自己支持哪些选项、含�
 
 默认的退出状态：
 
+<!-- prettier-ignore -->
+
 | Exit Status | 作用 |
 | :---------: | :--: |
 |      0      | 成功 |
@@ -1399,6 +1408,13 @@ false
 echo $?
 # 1
 ```
+
+## Utility 来源
+
+- Shell [Built-In Utility](<shell.md#Built-In Utility>)
+- 外部 Utility
+  - 随系统提供的外部 Utility
+  - 用户自装的外部 Utility
 
 # Job Control
 
@@ -1569,8 +1585,8 @@ echo "Hello World!" > my-file.txt
 
 - [`tldr`](tldr-pages.md)：第三方
 - [`help`](bash.md#`help`)：Bash 环境
-- [`man`](shell.md#``man`)：POSIX
-- [`type`](shell.md#`type`)：POSIX
+- [`man`](utilities.md#``man`)：POSIX
+- [`type`](utilities.md#`type`)：POSIX
 
 ## Shell Utility 优先级
 

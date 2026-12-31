@@ -1177,7 +1177,7 @@ Typora 支持 Mermaid、Sequence 和 Flowchart 三种[图表](https://support.ty
 
 - [安装故障排除指南](https://github.com/obgnail/typora_plugin/issues/847)
 
-# 其它
+# FAQ
 
 ## 帮助
 

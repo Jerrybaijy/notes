@@ -21,6 +21,16 @@ tags:
 > - [Bash](bash.md)
 > - [Coreutils](coreutils.md)：GNU core utilities
 
+# GNU Utilities
+
+与 GNU 有关的 [Utility](shell.md#Utility) 都记录在 [Utilities](utilities.md) 中。
+
+> [Bash Built-In Utilities](https://www.gnu.org/software/bash/manual/html_node/Builtin-Index.html)
+>
+> [GNU core utilities](https://www.gnu.org/software/coreutils/manual/html_node/)
+>
+> [GNU Softwares](https://www.gnu.org/software/)
+
 # 相关条目
 
 - [Bash](bash.md)

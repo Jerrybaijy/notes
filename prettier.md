@@ -60,9 +60,13 @@ coverage
 
 ### `prettier-ignore`
 
-`prettier-ignore` 用于忽略代码片段。
+`prettier-ignore` 用于让 Prettier 在格式化文件时，忽略代码片段。
 
-**语法**：将 `prettier-ignore` 加入到语言的注释中。
+**语法**：将 `<!-- prettier-ignore -->` 加入到语言的注释中。以 Markdown 为例：
+
+> [!CAUTION]
+>
+> `<!-- prettier-ignore -->` 要紧邻代码，中间无空行。
 
 ```markdown
 <!-- prettier-ignore -->

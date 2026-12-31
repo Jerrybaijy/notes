@@ -25,6 +25,23 @@
             }
           },
           {
+            "id": "213b1648ab4df2d6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "bash.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "bash"
+            }
+          },
+          {
             "id": "efaffc4e9f441a7e",
             "type": "leaf",
             "state": {
@@ -93,40 +110,6 @@
             }
           },
           {
-            "id": "f626462003b6c0a8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "ubuntu.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "ubuntu"
-            }
-          },
-          {
-            "id": "213b1648ab4df2d6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "bash.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "bash"
-            }
-          },
-          {
             "id": "a363c09916ddb004",
             "type": "leaf",
             "state": {
@@ -178,7 +161,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -212,7 +195,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "gnu",
+                "query": "shell",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -236,7 +219,8 @@
               "title": "书签"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -256,7 +240,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "debian.md",
+                "file": "utilities.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -330,23 +314,24 @@
       "bases:新建数据库": false
     }
   },
-  "active": "6c61f58ad7f12d16",
+  "active": "efaffc4e9f441a7e",
   "lastOpenFiles": [
     "coreutils.md",
-    "shell.md",
-    "utilities.md",
     "gnu.md",
+    "vmware-workstation.md",
+    "markdown.md",
+    "utilities.md",
+    "debian.md",
+    "ubuntu.md",
     "bash.md",
+    "shell.md",
     "unix.md",
     "curl.md",
-    "vmware-workstation.md",
-    "debian.md",
     "linux.md",
     "computer.md",
     "crystal-disk-info.md",
     "memtest86.md",
     "assets/image-20261228143017051.png",
-    "ubuntu.md",
     "assets/image-20261226213329707.png",
     "assets/image-20261226213154705.png",
     "assets/image-20261226213134425.png",
@@ -367,7 +352,6 @@
     "dpkg.md",
     "apt.md",
     "snap.md",
-    "winget.md",
     "assets/未确认 23208.crdownload",
     "assets/未确认 119159.crdownload",
     "其它格式未转换/claude-code/settings.json",
