@@ -91,7 +91,7 @@ tags:
 
 1. 通用配置详见[配置 Linux](<linux.md#配置 Linux>)
 2. SSH 公钥
-    1. 如果是 Ubuntu Desktop，使用 `apt` 安装 [openssh-server](openssh.md#openssh-server)。
+    1. 如果是 Ubuntu Desktop，使用 `apt` [安装 openssh-server](<openssh.md#安装 openssh-server>)。
 3. Desktop
    1. Dock
        1. [窗口遮挡时不隐藏 Dock 栏](<debian.md#窗口遮挡时不隐藏 Dock 栏>)

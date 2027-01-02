@@ -331,19 +331,19 @@ tags:
 
 - 得到和原来一模一样的虚拟机。
 
-# 虚拟嵌套
+# 嵌套虚拟化
 
-- 当想在虚拟机 Windows11 中运行 Docker 时，涉及到虚拟嵌套。
-- `编辑虚拟机设置` > `处理器` > 开启 `虚拟化 Interl VT-x/EPT 或 AMD-V/RVI(V)`
+- 条件允许时应优先使用 [Hyper-V](hyper-v.md#嵌套虚拟化)
 
-  <img src="assets/image-20250225120444161.png" alt="image-20250225120444161" style="zoom:50%;" />
+- 此方法适用于开启 VMware Workstation 的[嵌套虚拟化](virtuala-machine.md#嵌套虚拟化)。
 
-- 如果主机未关闭 `基于虚拟化的安全性`，VMware 会报错。
+- 在宿主机中关闭 [`基于虚拟化的安全性`](<windows.md#基于虚拟化的安全性（VBS）>)，否则 VMware 会报错。
 
   <img src="assets/image-20250225115608956.png" alt="image-20250225115608956" style="zoom:50%;" />
 
-- 此时应在宿主机中关闭 [`基于虚拟化的安全性`](<windows.md#基于虚拟化的安全性（VBS）>)。
-- 正常开启 CPU 虚拟化即可。
+- `编辑虚拟机设置` > `处理器` > 开启 `虚拟化 Interl VT-x/EPT 或 AMD-V/RVI(V)`
+
+    <img src="assets/image-20250225120444161.png" alt="image-20250225120444161" style="zoom:50%;" />
 
 # FAQ
 

@@ -34,23 +34,23 @@ sudo apt upgrade
 sudo apt full-upgrade
 
 # 安装新软件包
-sudo apt install <package_name>
+sudo apt install <package>
 # 安装本地软件包
-sudo apt install path/to/package/<package_name>
+sudo apt install path/to/package/<package>
 
 # 查看已安装的软件包
 apt list --installed
 
 # 搜索软件包
-apt search <package_name>
+apt search <package>
 
 # 查看软件包信息
-apt show <package_name>
+apt show <package>
 
 # 删除已安装的软件包（保留配置文件）
-sudo apt remove <package_name>
+sudo apt remove <package>
 # 删除已安装的软件包（包括配置文件）
-sudo apt purge <package_name>
+sudo apt purge <package>
 # 删除不再需要的依赖包
 sudo apt autoremove
 ```

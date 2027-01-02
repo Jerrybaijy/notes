@@ -4,7 +4,7 @@ author: Jerry.Baijy
 tags:
   - dev
   - code-language
-  - 交易
+  - trading
 ---
 
 # Pine Script 基础

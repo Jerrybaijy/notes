@@ -110,6 +110,7 @@ tags:
    1. 解挂 CD 光驱
 3. SSH 公钥
     1. [发送主机 SSH 公钥至虚拟机](openssh.md#登录服务器)
+    1. 再做系统时，还应创建客户机的 SSH 密钥对
 4. 更新系统
 5. [VMware Tools](<vmware-workstation.md#在 Linux 中安装 VMware Tools>)
 6. 配置系统

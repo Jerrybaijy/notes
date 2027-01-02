@@ -10,7 +10,7 @@ tags:
 
 # Overview
 
-Network 是[计算机基础](computer)的一部分。
+Network 是[计算机基础](computer.md)的一部分。
 
 # TCP/IP 四层模型
 
@@ -222,12 +222,16 @@ IPv6 取消了私有 IP 和 NAT，设备可以直接分配全球唯一的 IP 地
 
 ### 获取自己的 IP
 
-```bash
-# 查看本机网卡的内网 IP
-ip addr  # Linux
-ipconfig # Windows
+使用 [`ip`](utilities.md#`ip`) 获取本机网卡 IP：
 
-# 查看本机公网 IP
+```bash
+ip -br addr # Bash
+ipconfig    # PowerShell
+```
+
+使用 [`curl`](curl.md) 获取本机公网 IP：
+
+```bash
 curl ifconfig.me    #默认
 curl -4 ifconfig.me # IPv4
 ```
@@ -312,7 +316,7 @@ curl -4 ifconfig.me # IPv4
 # 网络调试工具
 
 - `ping`：测试连通性
-- `curl` / `Postman`：API 调试
+- [`curl`](curl.md) / [Postman](postman.md)：API 调试
 - `netstat` / `ss`：查看端口占用
 - `tcpdump` / `Wireshark`：抓包分析
 - `dig` / `nslookup`：DNS 解析查询

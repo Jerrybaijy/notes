@@ -10,7 +10,7 @@ tags:
 
 ## Web3
 
-**Web3**（或称 Web3.0）是**基于区块链技术的下一代互联网框架**，旨在构建一个 **去中心化、用户主导数据主权、价值自由流通** 的网络生态系统。
+**Web3**（或称 Web3.0）是**基于区块链技术的下一代互联网框架**，旨在构建一个 **去中心化、用户主导数据主权、价值自由流通**的网络生态系统。
 
 相较于 Web1.0（信息可读）和 Web2.0（用户生成内容 + 平台垄断），Web3 的核心理念包括：
 
@@ -61,6 +61,9 @@ Web3 的底层技术架构分为四层，结合区块链、密码学与分布式
 ## Wallet
 
 在 Web3 生态中，钱包中保存着可以让你控制资产的关键信息：私钥。
+
+- [MetaMask](mdtamask.md)
+- [Binance Wallet](<binance.md#Binance Wallet>)
 
 Web3 钱包并不直接存储加密货币（加密货币都存储在区块链中），只用来管理和交易加密货币。
 
@@ -115,31 +118,6 @@ Web3 钱包并不直接存储加密货币（加密货币都存储在区块链中
 - **托管钱包**：由第三方服务商管理，操作简便，适合初学者，无需担心私钥管理，但依赖服务商安全稳定，如 Binance 交易所钱包。
 - **多签钱包**：需多个签名才能执行交易，安全性强，适用于团队和伙伴间资产管理，如 Gnosis Safe。
 
-## Binance Wallet
-
-### 创建钱包
-
-目前只能在币安 App 中创建币安钱包：**币安 App** > **首页** > **钱包**
-
-### 备份与恢复钱包
-
-创建币安钱包时，将生成3个密钥分片：
-
-- 分片1：由币安保管
-- 分片2：存储在用户的设备上（注意清除设备缓存有可能丢失此备份）
-- 分片3：使用您输入的恢复密码进行加密，然后备份至二维码或者云存储：
-  - 生成二维码，并设置恢复密码，将二维码存放至其它设备
-  - 备份至 Google Drive，并设置恢复密码
-
-恢复钱包：
-
-- 登录币安
-- 使用二维码或 Google Drive 备份的文件，再加上相应的恢复密码
-
-## MetaMask
-
-- 可在 **设置 > 安全与隐私** 找到私钥助记词。
-
 # Web3 技术栈
 
 ## 智能合约
@@ -162,7 +140,7 @@ Parachain 是 Polkadot（波卡）生态的核心概念。平行链通过插槽�
 
 ## CoinMarketCap
 
-[CoinMarketCap](https://coinmarketcap.com/)（简称 CMC）是全球领先的加密货币**数据聚合平台**，2020年被币安收购。
+[**CoinMarketCap**](https://coinmarketcap.com/)（简称 CMC）是全球领先的加密货币**数据聚合平台**，2020年被币安收购。
 
 - **平台定位**：加密货币市场的“**道琼斯指数**”，提供全球代币价格、市值、交易所数据的综合看板。
 - **独特优势**：交易所储备金证明
@@ -175,7 +153,7 @@ Parachain 是 Polkadot（波卡）生态的核心概念。平行链通过插槽�
 
 ## CoinGecko
 
-[CoinGecko](https://www.coingecko.com/) 是**独立**的加密货币**数据聚合平台**。
+[**CoinGecko**](https://www.coingecko.com/) 是**独立**的加密货币**数据聚合平台**。
 
 - **平台定位**：长尾代币与社区指标
 - **独特优势**：Trust Score 交易所评级
@@ -189,7 +167,7 @@ Parachain 是 Polkadot（波卡）生态的核心概念。平行链通过插槽�
 
 ## CoinGlass
 
-[CoinGlass](https://www.coinglass.com/) 是全球领先的加密货币**数据聚合平台**。
+[**CoinGlass**](https://www.coinglass.com/) 是全球领先的加密货币**数据聚合平台**。
 
 **特色备忘**：
 
@@ -197,13 +175,13 @@ Parachain 是 Polkadot（波卡）生态的核心概念。平行链通过插槽�
 
 ## RootData
 
-[RootData](https://cn.rootdata.com/) 是一个专注于 Web3 领域的**数据聚合平台**，更适合研究项目整体。
+[**RootData**](https://cn.rootdata.com/) 是一个专注于 Web3 领域的**数据聚合平台**，更适合研究项目整体。
 
 包括项目简介、团队背景、融资历史、代币信息、社交媒体链接等，支持按类别（如 DeFi、NFT、GameFi）、生态链（如 Solana、Polygon）、融资阶段等多维度筛选。
 
 ## DefiLlama
 
-[DefiLlama](https://defillama.com/) 是全球领先的 **DeFi 数据聚合与分析平台**，专注 **TVL 与协议收入**。
+[**DefiLlama**](https://defillama.com/) 是全球领先的 **DeFi 数据聚合与分析平台**，专注 **TVL 与协议收入**。
 
 - **平台定位**：DeFi 生态垂直数据中枢，专注跨链 TVL 与协议收入
 - **独特优势**：空投机会追踪
@@ -212,7 +190,7 @@ Parachain 是 Polkadot（波卡）生态的核心概念。平行链通过插槽�
 
 ## Dune Analytics
 
-[Dune Analytics](https://dune.com/discover/content/popular) 是一个区块链数据分析工具。
+[**Dune Analytics**](https://dune.com/discover/content/popular) 是一个区块链数据分析工具。
 
 - **定位**：区块链数据的“SQL 实验室”，支持自定义查询
 - **独特优势**：开源仪表盘社区
@@ -353,14 +331,6 @@ Cookie.fun 专注于 **AI Agent 赛道** 的实时数据分析平台，提供市
 # 元宇宙
 
 # 供应链管理
-
-# 选币
-
-## 维度
-
-- Alpha 里最便宜的
-- Benjieming 的撸毛之旅
-- KAITO Yaps 里排名靠前的项目
 
 # 选项目
 

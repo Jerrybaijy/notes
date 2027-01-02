@@ -26,9 +26,24 @@ tags:
 [`dpkg`](https://manpages.debian.org/unstable/dpkg/dpkg.1.en.html) 用于管理 Debian 的 package。
 
 ```sh
-dpkg [option...] command
+dpkg [option...] <command>
 ```
 
 ```sh
-sudo dpkg -i <package-name.deb>
+# 查看已安装的包
+dpkg -l
+# 查看是否安装了某个包
+dpkg -l | grep <package>
+
+# 查看包的 status
+dpkg -s <package>
+
+# 安装 deb 包
+sudo dpkg -i <package>
+
+# remove 包（保留配置）
+dpkg -r <package>
+
+# purge 包（不保留配置）
+dpkg -p <package>
 ```

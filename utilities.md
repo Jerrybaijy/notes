@@ -46,18 +46,40 @@ tags:
 |  [`rmdir`](utilities.md#`rmdir`)  |                      删除空目录                      |
 |     [`ls`](utilities.md#`ls`)     |                     列出目录内容                     |
 |   [`stat`](utilities.md#`stat`)   |                  显示指定文件的信息                  |
+|   [`file`](utilities.md`file`)    |                     获取文件类型                     |
 |  [`touch`](utilities.md#`touch`)  |                    创建或修改文件                    |
 |     [`rm`](utilities.md#`rm`)     |       `rm` 删除文件<br />`rm -r` 删除非空目录        |
 |     [`cp`](utilities.md#`cp`)     |         `cp` 复制文件<br />`cp -R` 复制目录          |
 |     [`mv`](utilities.md#`mv`)     |                    移动文件或目录                    |
 |   [`find`](utilities.md#`find`)   |                       查找文件                       |
 |    [`cat`](utilities.md#`cat`)    |                  连接并打印文件内容                  |
-|     [`vi`](utilities.md#`vi`)     |                      vi 编辑器                       |
+|   [`more`](utilities.md#`more`)   |                  早期交互式分页查看                  |
+|   [`less`](utilities.md#`less`)   |                    交互式分页查看                    |
+|   [`head`](utilities.md#`head`)   |                   输出文件开头部分                   |
+|   [`tail`](utilities.md#`tail`)   |                   输出文件结尾部分                   |
+|     [`vi`](utilities.md#`vi`)     |                    vi 文本编辑器                     |
+|         [`nano`](nano.md)         |                   nano 文本编辑器                    |
+|     [`wc`](utilities.md#`wc`)     |            统计文件的行数、单词数、字节数            |
+|   [`diff`](utilities.md#`diff`)   |                  对比两个文件的差异                  |
+|   [`sort`](utilities.md#`sort`)   |                   对文本行进行排序                   |
+|   [`uniq`](utilities.md#`uniq`)   |                    去除相邻重复行                    |
 |  [`chown`](utilities.md#`chown`)  |                   修改文件的归属权                   |
 |  [`chmod`](utilities.md#`chmod`)  | 修改文件的 [File Mode Bit](<shell.md#File Mode Bit>) |
 |  [`umask`](utilities.md#`umask`)  |          查看 / 设置当前进程的文件创建掩码           |
 |      [`.`](utilities.md#dot)      |           在当前 Shell 环境中执行指定文件            |
 | [`source`](utilities.md#`source`) |           在当前 Shell 环境中执行指定文件            |
+|     [`ln`](utilities.md#`ln`)     |                   创建软 / 硬链接                    |
+|     [`du`](utilities.md#`du`)     |             统计文件或目录占用的磁盘空间             |
+
+## 压缩归档
+
+<!-- prettier-ignore -->
+| Utility | 作用 |
+| :---: | :---: |
+| [`tar`](utilities.md#`tar`) | 打包、解包归档文件 |
+| [`gzip`](utilities.md#`gzip`) | 压缩或解压文件 |
+| [`zip`](utilities.md#`zip`) | 压缩 |
+| [`unzip`](utilities.md#`unzip`) | 解压 |
 
 ## 文本与数据
 
@@ -67,7 +89,6 @@ tags:
 | [`echo`](utilities.md#`echo`) | 将 string 打印到标准输出 |
 | [`grep`](utilities.md#`grep`) |         文本搜索         |
 |  [`sed`](utilities.md#`sed`)  |         流编辑器         |
-|      [`curl`](curl.md>)       | 与网络服务器进行数据交换 |
 
 ## 进程与任务
 
@@ -97,6 +118,8 @@ tags:
 <!-- prettier-ignore -->
 |                Utility                |                 作用                 |
 | :-----------------------------------: | :----------------------------------: |
+| [`dpkg`](dpkg.md) | 包管理底层工具 |
+| [`apt`](apt.md) | 包管理器 |
 |     [`man`](utilities.md#`man`)     |             在线查看手册             |
 | [`tldr`](tldr-pages.md) | 更简洁的 [`man`](utilities.md#`man`) |
 |     [`help`](utilities.md#`help`)     |          Shell 内置命令帮助          |
@@ -114,22 +137,35 @@ tags:
 | [`fc`](utilities.md#`fc`) | 处理 shell 命令历史 |
 | [`eval`](utilities.md#`eval`) | 通过拼接参数构造命令 |
 
+## 网络
+
+<!-- prettier-ignore -->
+| Utility | 作用 |
+| :---: | :---: |
+| [`ping`](utilities.md#`ping`) | 网络连通性测试 |
+| [`curl`](curl.md) | HTTP 请求 |
+| [`ip`](utilities.md#`ip`) | 显示或操作路由、网络设备、接口和隧道 |
+| [`ssh`](openssh.md) | 远程登录 |
+
 ## 用户、系统状态与终端控制
 
 <!-- prettier-ignore -->
-|               Utility               |           作用           |
-| :---------------------------------: | :----------------------: |
-|     [`who`](utilities.md#`who`)     |   显示当前登录用户信息   |
-|  [`whoami`](utilities.md#`whoami`)  |      打印当前用户名      |
-|    [`last`](utilities.md#`last`)    |   显示最近登录用户信息   |
-| [`useradd`](utilities.md#`useradd`) |         添加用户         |
-| [`adduser`](utilities.md#`adduser`) | 添加用户（utilities 系） |
-|  [`passwd`](utilities.md#`passwd`)  |         修改密码         |
-|      [`su`](utilities.md#`su`)      |     切换用户或组 ID      |
-|    [`sudo`](utilities.md#`sudo`)    |  以其他用户身份执行命令  |
-| [`usermod`](utilities.md#`usermod`) |     修改用户账户文件     |
-|  [`getent`](utilities.md#`getent`)  |       获取 entries       |
-|   [`uname`](utilities.md#`uname`)   |       显示系统信息       |
+|                 Utility                 |                             作用                             |
+| :-------------------------------------: | :----------------------------------------------------------: |
+|       [`who`](utilities.md#`who`)       |                     显示当前登录用户信息                     |
+|    [`whoami`](utilities.md#`whoami`)    |                        打印当前用户名                        |
+|      [`last`](utilities.md#`last`)      |                     显示最近登录用户信息                     |
+|   [`useradd`](utilities.md#`useradd`)   |                           添加用户                           |
+|   [`adduser`](utilities.md#`adduser`)   |                   添加用户（utilities 系）                   |
+|    [`passwd`](utilities.md#`passwd`)    |                           修改密码                           |
+|        [`su`](utilities.md#`su`)        |                       切换用户或组 ID                        |
+|      [`sudo`](utilities.md#`sudo`)      |                    以其他用户身份执行命令                    |
+|   [`usermod`](utilities.md#`usermod`)   |                       修改用户账户文件                       |
+|    [`getent`](utilities.md#`getent`)    |                         获取 entries                         |
+| [`systemctl`](utilities.md#`systemctl`) | 检查和控制 [systemd(1)](https://manpages.debian.org/trixie/manpages-zh/systemd.1.zh_CN.html) 系统与服务管理器的状态 |
+|     [`uname`](utilities.md#`uname`)     |                         显示系统信息                         |
+|  [`hostname`](utilities.md#`hostname`)  |                       查看或设置主机名                       |
+|    [`uptime`](utilities.md#`uptime`)    |                       显示系统运行时长                       |
 
 ## 用户通信与 UUCP 工具
 
@@ -153,13 +189,6 @@ tags:
 | [`示例`](utilities.md#`示例`) | 作用 |
 
 ## 打印与格式化输出
-
-<!-- prettier-ignore -->
-| Utility | 作用 |
-| :---: | :---: |
-| [`示例`](utilities.md#`示例`) | 作用 |
-
-## 压缩归档
 
 <!-- prettier-ignore -->
 | Utility | 作用 |
@@ -279,6 +308,14 @@ bg %1
 cat [option...] [file...]
 # e.g.
 cat my-file.txt # 在终端打印 my-file.txt 的内容
+```
+
+```bash
+cat                      # 不传 `<file...>` 时，从标准输入读取
+cat my-file.txt          # 输出文件内容
+cat -n my-file.txt       # 给所有行编号
+cat -b my-file.txt       # 仅给非空行编号
+cat -s my-file.txt       # 压缩连续空行，只保留一行
 ```
 
 # `cd`
@@ -439,6 +476,37 @@ u+x
 [`chown`](https://manpages.debian.org/trixie/coreutils/chown.1.en.html)（change ownnership）用于修改某个文件的归属权。
 
 > [`chown` on POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html)
+
+# `diff`
+
+[`diff`](https://manpages.debian.org/unstable/diffutils/diff.1.en.html) 用于对比两个文件的差异。
+
+```sh
+diff [option...] <file1> <file2>
+```
+
+```sh
+diff my-file.txt another.txt
+diff -u my-file.txt another.txt    # 输出 unified 格式（常用在补丁）
+diff -c my-file.txt another.txt    # 输出 context 格式
+diff -r dir1 dir2                  # 递归对比目录
+diff -i my-file.txt another.txt    # 忽略大小写差异
+```
+
+# `du`
+
+[`du`](https://manpages.debian.org/unstable/coreutils/du.1.en.html) 用于统计文件或目录占用的磁盘空间。
+
+```sh
+du [option...] [file...]
+```
+
+```sh
+du                # 默认统计当前目录中的目录
+du my-file.txt    # 列出某个文件
+du -a             # 同时列出文件，不只统计目录
+du -h             # 以易读单位展示（KB、MB、GB）
+```
 
 # `echo`
 
@@ -601,6 +669,16 @@ fg %1
 fg   # 不带参数，取默认作业
 ```
 
+# `file`
+
+[`file`](https://manpages.debian.org/unstable/file/file.1.en.html) 用于获取文件类型。
+
+```bash
+file [option...] <file...>
+# e.g.
+file my-file.txt # my-file.txt: ASCII text
+```
+
 # `find`
 
 [`find`](https://manpages.debian.org/trixie/findutils/find.1.en.html) 用于查找文件。
@@ -674,6 +752,21 @@ netstat -an | grep "LISTEN"
 grep "^I" test.txt
 ```
 
+# `gzip`
+
+[`gzip`](https://manpages.debian.org/unstable/gzip/gzip.1.en.html) 用于压缩或解压文件。
+
+```bash
+gzip [option...] <file...>
+```
+
+```bash
+gzip my-file.txt          # 默认压缩后原文件会被替换成 `.gz` 文件
+gzip -k my-file.txt       # 压缩后保留原文件
+gzip -d my-file.txt.gz    # 解压，等价于 gunzip
+gzip -l my-file.txt.gz    # 查看压缩包信息
+```
+
 # `hash`
 
 [`hash`](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#hash) 用于维护当前 shell 的 utility 位置缓存表：记住外部 utility 在 PATH 里找到的路径，避免每次都扫描 PATH。它是一个 [Bash Built-In Utility](bash.md#Bash Built-In Utility)，同时也是一个 [Intrinsic Utility](shell.md#Intrinsic Utility)。
@@ -688,6 +781,20 @@ hash [utility...]
 hash          # 列出已经缓存的外部命令路径
 hash ls       # 主动搜索 ls 并加入缓存
 hash -r       # 清空全部缓存
+```
+
+# `head`
+
+[`head`](https://manpages.debian.org/unstable/coreutils/head.1.en.html) 用于输出文件开头部分。
+
+```bash
+head [option...] <file...>
+```
+
+```bash
+head my-file.txt         # 默认输出前 10 行
+head -n 5 my-file.txt    # 输出前 5 行
+head -c 20 my-file.txt   # 输出前 20 字节
 ```
 
 # `help`
@@ -705,6 +812,36 @@ help [-dms] [pattern]
 ```bash
 help cd
 # 在终端打印 cd 的帮助信息
+```
+
+# `hostname`
+
+[`hostname`](https://manpages.debian.org/unstable/hostname/hostname.1.en.html) 用于查看或设置主机名。
+
+```bash
+hostname [option...] [name]
+```
+
+```bash
+hostname # vm-debian-server
+sudo hostname new-hostname # 修改 hostname
+```
+
+# `ip`
+
+[`ip`](https://manpages.debian.org/unstable/iproute2/ip.8.en.html) 用于显示或操作路由、网络设备、接口和隧道。
+
+```bash
+ip [options] <object> { command | help }
+```
+
+```bash
+# 查看或管理本机网卡上的 IP 地址
+ip addr     # 完整输出
+ip -br addr # 简洁输出
+ip -4 addr  # 只看 IPv4
+ip -6 addr  # 只看 IPv6
+ip -j addr  # 以 JSON 格式输出
 ```
 
 # `jobs`
@@ -749,6 +886,50 @@ kill %1
 last [options] [username...] [tty...]
 
 lastb [options] [username...] [tty...]
+```
+
+# `less`
+
+[`less`](https://manpages.debian.org/unstable/less/less.1.en.html) 用于交互式分页查看。
+
+```bash
+less [option...] <file...>
+```
+
+常用选项：
+
+```bash
+less my-file.txt
+less -N my-file.txt      # 显示行号
+less -i my-file.txt      # 搜索忽略大小写
+less -S my-file.txt      # 不自动折行，横向滚动
+```
+
+常用交互按键：
+
+- `j` / `Enter`：向下一行
+- `k`：向上一行
+- `Space`：向下翻页
+- `b`：向上翻页
+- `/pattern`：向下搜索
+- `?pattern`：向上搜索
+- `n`：跳到下一个匹配
+- `N`：跳到上一个匹配
+- `g`：跳到文件开头
+- `G`：跳到文件末尾
+- `q`：退出
+
+# `ln`
+
+[`ln`](https://manpages.debian.org/unstable/coreutils/ln.1.en.html) 用于创建软 / 硬链接。
+
+```bash
+ln [option...] <target...> <link>
+```
+
+```bash
+ln <target...> <link>    # 硬链接
+ln -s <target...> <link> # 软链接（符号链接）
 ```
 
 # `ls`
@@ -895,6 +1076,30 @@ mkdir -p <dir>[/<parent-dir>...]
 mkdir -p my-dir/my-dir1/my-dir2
 ```
 
+# `more`
+
+[`more`](https://manpages.debian.org/unstable/util-linux/more.1.en.html) 用于交互式分页查看，早期工具，现在一般优先使用 [`less`](utilities.md#`less`)。
+
+```bash
+more [option...] <file...>
+```
+
+常用选项：
+
+```bash
+more file.txt
+more -10 file.txt     # 每次显示 10 行
+more +5 file.txt      # 从第 5 行开始显示
+```
+
+常用交互按键：
+
+- `Space`：向下翻一整页
+- `Enter`：向下一行
+- `b`：向上翻页（部分实现支持）
+- `q`：退出
+- `/pattern`：向下搜索
+
 # `mv`
 
 [`mv`](https://manpages.debian.org/trixie/coreutils/mv.1.en.html) 用于移动文件或目录。
@@ -937,6 +1142,24 @@ cp -R my-dir my-dir2
 passwd [option] [login]
 # e.g.
 sudo passwd jerry
+```
+
+# `ping`
+
+[`ping`](https://manpages.debian.org/unstable/inetutils-ping/ping.1.en.html) 用于网络连通性测试，即向网络主机发送 ICMP ECHO_REQUEST 包，等待返回 ICMP ECHO_RESPONSE。
+
+```bash
+ping [option ...] <host ...>
+# e.g.
+ping www.google.com # 注意：不带 https:// 协议前缀
+```
+
+```bash
+ping -4 <host>     # 仅 IPv4
+ping -6 <host>     # 仅 IPv6
+ping -c 4 <host>   # 发送 4 个包后停止
+ping -i 0.5 <host> # 发包间隔 0.5 秒
+ping -W 3 <host>   # 等待回复超时 3 秒
 ```
 
 # `pwd`
@@ -1050,14 +1273,16 @@ rmdir my-dir
 
 > [`sed` on POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html)
 
-## 基础实现
+```bash
+sed [option...] <script> [file...]
+```
 
 `-i`：在原文件修改；`s`：替换；`g` ：全局替换
 
-```sh
-sed -i 's/<source-content>/<new-content>/g' '<file>'
-# e.g.
-sed -i 's/aaa/bbb/g' './my-file.txt' # 将当前目录下的 my-file.txt 文件中的 aaa 替换成 bbb
+```bash
+sed 's/old/new/' my-file.txt        # 替换每行第一个匹配
+sed 's/old/new/g' my-file.txt       # 全局替换（一行内全部）
+sed -i 's/old/new/g' my-file.txt    # 直接修改原文件
 ```
 
 # `set`
@@ -1160,6 +1385,22 @@ stat -c %w my-file.txt
 
 - `%w`：格式符，创建时间
 
+# `sort`
+
+[`sort`](https://manpages.debian.org/unstable/coreutils/sort.1.en.html) 用于对文本行进行排序。
+
+```bash
+sort [option...] <file...>
+```
+
+```bash
+sort my-file.txt           # 默认按字典序排序
+sort -r my-file.txt        # 逆序排序
+sort -n my-file.txt        # 按数值排序
+sort -k2 my-file.txt       # 以第 2 个字段作为排序键
+sort -u my-file.txt        # 排序同时去重
+```
+
 # `su`
 
 [`su`](https://manpages.debian.org/trixie/util-linux/su.1.en.html) 用于切换用户或组 ID。
@@ -1255,6 +1496,39 @@ sudo systemctl poweroff
 # 重启
 sudo systemctl reboot
 ```
+
+# `tail`
+
+[`tail`](https://manpages.debian.org/unstable/coreutils/tail.1.en.html) 用于输出文件结尾部分。用法同 [`head`](utilities.md#`head`)。
+
+```bash
+tail [option...] <file...>
+```
+
+# `tar`
+
+[`tar`](https://manpages.debian.org/unstable/tar/tar.1.en.html) 用来打包、解包归档文件（本身不自带压缩，压缩是附加功能）。
+
+```bash
+tar [option...] <file...>
+```
+
+```bash
+tar -cvf archive.tar my-file.txt          # 打包
+tar -xvf archive.tar                      # 解包
+tar -czvf archive.tar.gz my-file.txt      # 打包 + gzip 压缩
+tar -xzvf archive.tar.gz                 # 解压 tar.gz
+tar -cjvf archive.tar.bz2 my-file.txt     # 打包 + bzip2 压缩
+tar -xjvf archive.tar.bz2                # 解压 tar.bz2
+tar -tvf archive.tar                      # 查看归档内文件列表
+```
+
+- `-c`：create，创建归档；
+- `-x`：extract，提取；
+- `-t`：list，查看；
+- `-v`：verbose，显示过程；
+- `-z` 对应 gzip，`-j` 对应 bzip2；
+- `-f`：指定归档文件，必须放在选项最后。
 
 # `times`
 
@@ -1412,6 +1686,21 @@ uname -r       # 内核版本
 uname -m       # 机器硬件名
 ```
 
+# `uniq`
+
+[`uniq`](https://manpages.debian.org/unstable/coreutils/uniq.1.en.html) 用于去除相邻重复行。
+
+```bash
+uniq [option...] <file...>
+```
+
+```bash
+uniq my-file.txt
+uniq -c my-file.txt    # 统计每行重复次数
+uniq -d my-file.txt    # 只输出重复过的行
+uniq -u my-file.txt    # 只输出唯一、没有重复的行
+```
+
 # `unset`
 
 [`unset`](https://manpages.debian.org/trixie/bash/bash-builtins.7.en.html#unset) 用于取消 [Variable Assignment](<shell.md#Variable Assignment>) 和 [Function Definition](<shell.md#Function Definition Command>)。它是一个 [Bash Built-In Utility](bash.md#Bash Built-In Utility)，同时也是一个 [Special Built-In Utility](<shell.md#Special Built-In Utility>)。
@@ -1465,6 +1754,38 @@ sudo usermod -aG docker jerry
 
 - 默认情况下，只有 `root` 用户或使用 `sudo` 前缀才能运行某些命令，如 `docker`。将当前用户加入 `docker` 组以后，可以不使用 `sudo` 来执行 `docker` 命令。
 - 修改用户组以后，需重新登录，使用户组生效。
+
+# `unzip`
+
+[`unzip`](https://manpages.debian.org/unstable/unzip/unzip.1.en.html) 用于解压 zip 压缩包。
+
+- 压缩配套命令是 [`zip`](utilities.md#`zip`)；
+
+```bash
+zip [option...] <zipfile> <file...>
+```
+
+```bash
+unzip out.zip                 # 默认解压到当前目录
+unzip -d ./dest out.zip       # 解压到指定目录
+unzip -l out.zip              # 列出压缩包内文件，不解压
+unzip -q out.zip              # 静默解压，不输出过程
+unzip -o out.zip              # 覆盖已有文件，不提示
+```
+
+# `uptime`
+
+[`uptime`](https://manpages.debian.org/unstable/procps/uptime.1.en.html) 用于显示系统运行时长。
+
+```bash
+uptime [option...]
+```
+
+```bash
+uptime
+uptime -p    # 以友好格式展示运行时长
+uptime -s    # 输出系统启动时间
+```
 
 # `vi`
 
@@ -1553,17 +1874,33 @@ wait "$!" # [1]+  Done  sleep 5，等待上一个后台进程完成
 echo $?   # 0，打印最后一条命令的退出状态
 ```
 
+# `wc`
+
+[`wc`](https://manpages.debian.org/unstable/coreutils/wc.1.en.html) 用于统计文件的行数、单词数、字节数。
+
+```bash
+wc [option...] <file...>
+```
+
+```bash
+wc my-file.txt       # 默认同时输出 行数、单词数、字节数
+wc -l my-file.txt    # 只统计行数
+wc -w my-file.txt    # 只统计单词数
+wc -c my-file.txt    # 只统计字节数
+wc -m my-file.txt    # 只统计字符数
+```
+
 # `which`
 
 [`which`](https://manpages.debian.org/trixie/gnu-which/which.1.en.html) 用于定位 [utility](shell.md#Utility) 的路径。
 
 ```bash
-which [-a] filename ...
+which [option...] <utility>
 ```
 
 ```bash
-which cd
-# 查看 cd 的路径
+which ls     # /usr/bin/ls
+which -a ls  # 输出全部匹配路径，不只第一个
 ```
 
 # `who`
@@ -1593,4 +1930,21 @@ whoami [option...]
 ```bash
 # 查看当前用户名
 whoami
+```
+
+# `zip`
+
+[`zip`](https://manpages.debian.org/unstable/zip/zip.1.en.html) 用于创建 zip 压缩包。
+
+- 它同时完成打包 + 压缩，不需要搭配 tar；
+- 解压配套命令是 [`unzip`](utilities.md#`unzip`)；
+
+```bash
+zip [option...] <zipfile> <file...>
+```
+
+```bash
+zip out.zip my-file.txt
+zip -r out.zip dir/        # 递归打包目录
+zip -q out.zip my-file.txt # 静默模式，不输出过程
 ```

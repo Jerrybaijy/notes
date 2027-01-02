@@ -1,13 +1,15 @@
 ---
-title: 卫大仑交易法
+title: trading
 author: Jerry.Baijy
 tags:
-  - 社会科学
-  - 经济学
-  - 交易
+  - trading
 ---
 
-> 参考：《卫大仑交易法》
+# Overview
+
+**交易**是指一切市场交易的行为。
+
+> 参考：[卫大仑交易法](https://www.youtube.com/playlist?list=PLn-z2SgqVS6YdAms_32f-dLtcZXFwpyCq)
 
 # 交易观念
 
@@ -1665,7 +1667,7 @@ tags:
 
 ## ATR
 
-ATR（Average True Range）是技术分析中的一种指标，用来衡量资产在特定时间段内的波动性。ATR 越高，表示该资产的波动性越大，反之亦然。通常使用 14天的 ATR 来衡量波动性。
+ATR（Average True Range）是技术分析中的一种指标，用来衡量资产在特定时间段内的波动性。ATR 越高，表示该资产的波动性越大，反之亦然。通常使用14天的 ATR 来衡量波动性。
 
 - 止损价格可以设置为当前价格减去1-2倍的 ATR 值。
 - 止盈价格可以设置为当前价格加上2-3倍的 ATR 值。
@@ -1797,104 +1799,3 @@ ATR（Average True Range）是技术分析中的一种指标，用来衡量资�
 - 均线：价格突（跌）破短期均线
 - 背离：跌破跌破趋势线阴线最低点
 
-# 币安
-
-## 合约账户
-
-- **保证金余额**：
-- **钱包余额**：手里剩余钱 + 投入的钱
-- **未实现盈亏**：当前仓位未实现的盈亏
-- **真实剩的钱**：`钱包余额` + `未实现盈亏` - 平仓手续费
-
-## 逐仓和全仓对比
-
-- 补仓
-  - `开仓价格` 变化
-  - `强平价格` 变化
-  - `钱包余额` 变化
-  - `保证金` 增加
-- 平仓
-  - `开仓价格` 不变
-  - `强平价格`
-    - 逐仓：不变
-    - 全仓：变化
-  - `钱包余额` 变化
-  - `保证金` 减少
-
-# 交易术语
-
-## 币本位
-
-币本位交易以**交易货币**为标的物，即涨跌都使用币作为结算标的；而 U 本位以 **USDT** 为标的物。
-
-[本节内容是 Youtube 博主的分享，旨在讨论币本位做多和做空](https://www.youtube.com/watch?v=I0_JlGA2JBs)。
-
-使用币本位合约做1个 BTC，给定条件如下：
-
-- 杠杆：n
-- 开仓价：x USDT
-- 保证金：k BTC
-- 仓位：nk BTC
-- 价格波动率：a
-
-### 做多
-
-- **当前市价（USDT）**：$\large x(1 + a)\ \text{USDT}$
-- **赚取的 USDT**：
-
-  $\large (市价-开仓价)*仓位=[x(1+a)-x]*nk=xank\ \text{USDT}$
-
-- **赚取的 BTC**：$\Large\frac{\text{赚取的 USDT}}{\text{当前市价}}=\LARGE \frac{xank}{x(1+a)}=\LARGE \frac{ank}{1+a}\ \text{BTC}$
-- **收益率**：$\Large\frac{\text{赚取的 BTC}}{\text{保证金}}=\LARGE \frac{ank}{1+a}/k=\LARGE \frac{an}{1+a}$
-  - 当 $\large\text{收益率}=-100\%$ 时，仓位（BTC 数量）爆仓
-
-    $\Large \frac{an}{1+a}=-1$
-
-    $\Large a=-\frac{1}{n+1}$
-
-    当 $\large n=1$ 时，$\large a=-50\%$，即价格下降 50%时，便会爆仓；这与 U 本位（价格跌至0）不同。
-
-  - 当 $\large\text{收益率}=100\%$ 时，仓位（BTC 数量）翻倍
-
-    $\Large \frac{an}{1+a}=1$
-
-    $\Large a=\frac{1}{n-1}$
-
-    当 $\large n=1$ 时，$\large a=+∞$，即价格波动至无穷大时，BTC 数量才会翻倍；这与 U 本位（价格翻倍）不同。
-
-### 做空
-
-- **当前市价（USDT）**：$\large x(1 + a)\ \text{USDT}$
-- **赚取的 USDT**：$\large (开仓价-市价)*仓位=[x-x(1+a)]*nk=-xank\ \text{USDT}$
-- **赚取的 BTC**：$\Large\frac{\text{赚取的 USDT}}{\text{当前市价}}=\LARGE \frac{-xank}{x(1+a)}=\LARGE -\frac{ank}{1+a}\ \text{BTC}$
-- **收益率**：$\Large\frac{\text{赚取的 BTC}}{\text{保证金}}=\LARGE -\frac{ank}{1+a}/k=\LARGE -\frac{an}{1+a}$
-  - 当 $\large\text{收益率}=-100\%$ 时，仓位（BTC 数量）爆仓
-
-    $\Large -\frac{an}{1+a}=-1$
-
-    $\Large a=\frac{1}{n-1}$
-
-    当 $\large n=1$ 时，$\large a=+∞$，即价格波动至无穷大时，才会爆仓；这与 U 本位（价格翻倍）不同。
-
-  - 当 $\large\text{收益率}=100\%$ 时，仓位（BTC 数量）翻倍
-
-    $\Large -\frac{an}{1+a}=1$
-
-    $\Large a=-\frac{1}{n+1}$
-
-    当 $\large n=1$ 时，$\large a=-50\%$，即价格下降 50%时，BTC 数量翻倍。
-
-- **套息保值**：即使用币本位做空时，无论价格涨与跌，最终折算成 USDT 的价值都是不变的。
-
-  <img src="assets/image-20250509001641899.png" alt="image-20250509001641899" style="zoom:50%;" />
-
-## 资金费率
-
-资金费率（Funding Rate）是加密货币**永续合约市场**中的平衡机制，用于调节合约价格与现货价格的偏差，通过多空双方定期支付费用实现价格平衡。
-
-资金费率的正负以合约价格为核心：
-
-- 当合约价 > 现货价：为正费率，多头向空头支付费率，抑制合约过热看涨情绪。
-- 当合约价 < 现货价：为负费率，空头向多头支付费率，缓解合约过度看跌。
-
-当资金费率为负时，可在合约市场做多单，套取资金费率。但需严格谨慎，因为此时合约市场空方强势，如果此时做多单，意味着做多者在与强势的空方做博弈。

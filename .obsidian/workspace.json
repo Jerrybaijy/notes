@@ -8,46 +8,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "c46a27468dc644aa",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "shell.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "shell"
-            }
-          },
-          {
-            "id": "213b1648ab4df2d6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "bash.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "bash"
-            }
-          },
-          {
             "id": "efaffc4e9f441a7e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "utilities.md",
+                "file": "trading.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": null,
@@ -55,113 +21,10 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "utilities"
-            }
-          },
-          {
-            "id": "2d8ccf88d35904eb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "unix.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "unix"
-            }
-          },
-          {
-            "id": "1fc6d9b6b91979a5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "linux.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "linux"
-            }
-          },
-          {
-            "id": "6c61f58ad7f12d16",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "debian.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "debian"
-            }
-          },
-          {
-            "id": "a363c09916ddb004",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "gnu.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "gnu"
-            }
-          },
-          {
-            "id": "4012185351729910",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "coreutils.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "coreutils"
-            }
-          },
-          {
-            "id": "55b8db479d884564",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "vmware-workstation.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "vmware-workstation"
+              "title": "trading"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -195,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "excel",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -240,7 +103,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "utilities.md",
+                "file": "trading.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -314,53 +177,53 @@
       "bases:新建数据库": false
     }
   },
-  "active": "efaffc4e9f441a7e",
+  "active": "b7f8989d35ed3ef0",
   "lastOpenFiles": [
-    "shell.md",
-    "utilities.md",
+    "其它格式未转换/交易/5AB11300",
+    "其它格式未转换/交易/FDC4F200",
+    "其它格式未转换/交易/36E0F200",
+    "其它格式未转换/交易/7ACDE200",
+    "其它格式未转换/交易/73E8E200",
+    "其它格式未转换/交易/AB44E200",
+    "其它格式未转换/交易/DE24A200",
+    "其它格式未转换/交易/~$留存.xlsx",
+    "其它格式未转换/交易/~$加密货币.xlsx",
+    "其它格式未转换/交易/~$加密货币交易计算.xlsx",
+    "crypto.md",
+    "web3.md",
+    "trading.md",
+    "blockchain.md",
+    "metamask.md",
+    "fantom.md",
+    "btc.md",
+    "binance.md",
+    "eth.md",
+    "vmware-workstation.md",
+    "debian.md",
+    "linux.md",
     "unix.md",
+    "shell.md",
+    "bash.md",
+    "utilities.md",
+    "server.md",
+    "network.md",
+    "nano.md",
+    "未命名 2.md",
+    "未命名 1.md",
+    "assets/image-20261231181838322.png",
+    "assets/image-20261231180515377.png",
+    "assets/image-20261231180305304.png",
+    "assets/image-20261231180142515.png",
+    "assets/image-20261231171817583.png",
+    "windows.md",
     "coreutils.md",
     "gnu.md",
-    "vmware-workstation.md",
     "markdown.md",
-    "debian.md",
-    "ubuntu.md",
-    "bash.md",
-    "curl.md",
-    "linux.md",
-    "computer.md",
-    "crystal-disk-info.md",
-    "memtest86.md",
     "assets/image-20261228143017051.png",
     "assets/image-20261226213329707.png",
     "assets/image-20261226213154705.png",
     "assets/image-20261226213134425.png",
     "assets/image-20261226212809343.png",
-    "assets/image-20261226112847781.png",
-    "assets/image-20261226093317608.png",
-    "assets/image-20261225152652972.png",
-    "assets/image-20261225152129126.png",
-    "assets/image-20261225102133884.png",
-    "shell-note-recommand.md",
-    "wsl.md",
-    "homebrew.md",
-    "pipx.md",
-    "tldr-pages.md",
-    "man-db.md",
-    "grud.md",
-    "macports.md",
-    "dpkg.md",
-    "apt.md",
-    "snap.md",
-    "assets/未确认 23208.crdownload",
-    "assets/未确认 119159.crdownload",
-    "其它格式未转换/claude-code/settings.json",
-    "其它格式未转换/claude-code",
-    "其它格式未转换/新建文件夹",
-    "其它格式未转换/微软拼音自定义短语.dat",
-    "其它格式未转换/ChsPinyinUDL.dat",
-    "其它格式未转换/typora/typora-插件备份/window.html",
-    "其它格式未转换/typora/typora-插件备份/window.html.bak",
-    "其它格式未转换/typora/typora-插件备份"
+    "assets/未确认 23208.crdownload"
   ]
 }

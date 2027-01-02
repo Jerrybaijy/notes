@@ -777,9 +777,23 @@ VK7JG-NPHTM-C97JM-9MPGT-3V66T
 - `Win + R` 输入 `msinfo32` 按 `Enter` 打开系统信息。
 - `BIOS 模式`：`UEFI` / `传统`
 
+## 开启 CPU 虚拟化
+
+- 大部分电脑默认开启
+- 查看方法
+    - 打开 `任务管理器`
+    - 切换到 `性能` 选项卡的 `CPU` 选项卡
+    - 虚拟化：已启用
+- 如果显示未开启，进入 BIOS 设置：
+    - Intel 平台：VMX
+    - AMD 平台：AMD-V
+
 ## 基于虚拟化的安全性（VBS）
 
-[`基于虚拟化的安全性（VBS）`](https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11) 使用硬件虚拟化和 Windows 虚拟机监控程序来创建独立的虚拟环境，与虚拟机相关。不同虚拟机关于是否开启 `基于虚拟化的安全性` 要求不同，有多种方法可以关闭该功能。
+[`基于虚拟化的安全性（VBS）`](https://learn.microsoft.com/zh-cn/windows-hardware/design/device-experiences/oem-vbs?view=windows-11) 使用硬件虚拟化和 Windows 虚拟机监控程序来创建独立的虚拟环境，与 VMware Workstation 的[嵌套虚拟化](virtuala-machine.md#嵌套虚拟化)有关。不同虚拟机在实现嵌套虚拟化时，对是否开启 `基于虚拟化的安全性` 的要求不同，有多种方法可以关闭该功能。
+
+- VMware 需要关闭 VBS
+- Hyper-V 不需要关闭 VBS
 
 ### 查看状态
 
@@ -927,17 +941,6 @@ reg delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" 
 2. 导航到注册表最顶端的 `HKEY_CLASSES_ROOT\CLSID`。
 3. 按 `Ctrl + F` 粘贴这串代码进行搜索。
 4. 找到后，展开它下面的 `InprocServer32` 子项，右侧会显示它关联的具体 **.dll 文件路径**。通过路径（比如在哪个软件的文件夹里）你就能瞬间锁定它的真身。
-
-## 开启 CPU 虚拟化
-
-- 大部分电脑默认开启
-- 查看方法
-  - 打开 `任务管理器`
-  - 切换到 `性能` 选项卡的 `CPU` 选项卡
-  - 虚拟化：已启用
-- 如果显示未开启，进入 BIOS 设置：
-  - Intel 平台：VMX
-  - AMD 平台：AMD-V
 
 ## 查看网卡
 
